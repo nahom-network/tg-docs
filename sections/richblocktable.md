@@ -4,7 +4,7 @@ Source: https://core.telegram.org/bots/api#richblocktable
 
 [Documentation index](../llms.txt)
 
-A table, corresponding to the HTML tag `<table>.
+A table, corresponding to the HTML tag `<table>`.
 
 | Field | Type | Description |
 | --- | --- | --- |

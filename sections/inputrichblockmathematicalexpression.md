@@ -4,7 +4,7 @@ Source: https://core.telegram.org/bots/api#inputrichblockmathematicalexpression
 
 [Documentation index](../llms.txt)
 
-A block with a mathematical expression in LaTeX format, corresponding to the custom HTML tag `<tg-math-block>.
+A block with a mathematical expression in LaTeX format, corresponding to the custom HTML tag `<tg-math-block>`.
 
 | Field | Type | Description |
 | --- | --- | --- |

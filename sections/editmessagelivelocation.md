@@ -4,12 +4,12 @@ Source: https://core.telegram.org/bots/api#editmessagelivelocation
 
 [Documentation index](../llms.txt)
 
-Use this method to edit live location messages. A location can be edited until its *live_period* expires or editing is explicitly disabled by a call to [stopMessageLiveLocation](stopmessagelivelocation.md). On success, if the edited message is not an inline message, the edited [Message](message.md) is returned, otherwise *True* is returned.
+Use this method to edit live location messages. A location can be edited until its *live_period* expires or editing is explicitly disabled by a call to [stopMessageLiveLocation](stopmessagelivelocation.md). On success, if the edited message is not an inline message, the edited [Message](message.md) is returned; otherwise, *True* is returned.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message to be edited was sent |
-| chat_id | Integer or String | Optional | Required if *inline_message_id* is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username. |
+| chat_id | Integer or String | Optional | Required if *inline_message_id* is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`. |
 | message_id | Integer | Optional | Required if *inline_message_id* is not specified. Identifier of the message to edit. |
 | inline_message_id | String | Optional | Required if *chat_id* and *message_id* are not specified. Identifier of the inline message. |
 | latitude | Float | Yes | Latitude of new location |

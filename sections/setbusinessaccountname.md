@@ -4,7 +4,7 @@ Source: https://core.telegram.org/bots/api#setbusinessaccountname
 
 [Documentation index](../llms.txt)
 
-Changes the first and last name of a managed business account. Requires the *can_change_name* business bot right. Returns *True* on success.
+Changes the first and last name of a managed business account. Requires the *can_edit_name* business bot right. Returns *True* on success.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |

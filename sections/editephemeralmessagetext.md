@@ -8,7 +8,7 @@ Use this method to edit an ephemeral text or rich message. Note that it is not g
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username` |
 | receiver_user_id | Integer | Yes | Identifier of the user who received the message |
 | ephemeral_message_id | Integer | Yes | Identifier of the ephemeral message to edit |
 | text | String | Optional | New text of the message, 1-4096 characters after entity parsing; required if *rich_message* isn't specified |

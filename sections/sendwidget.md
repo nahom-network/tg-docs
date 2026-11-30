@@ -8,7 +8,7 @@ Use this method to send a message with an [HTML widget](../external/bots/widgets
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username` |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | html | String | Yes | HTML code of the widget, 1-32768 bytes. The code must not exceed 4096 bytes when compressed by zlib with the maximum compression level. |
 | width | Integer | Optional | Width of the widget in logical pixels; omit if the widget must occupy the whole width of the message bubble. The width is clamped by the app to the range from 200 to the maximum width of the message bubble. |

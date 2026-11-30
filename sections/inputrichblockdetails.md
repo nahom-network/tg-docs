@@ -4,7 +4,7 @@ Source: https://core.telegram.org/bots/api#inputrichblockdetails
 
 [Documentation index](../llms.txt)
 
-An expandable block for details disclosure, corresponding to the HTML tag `<details>.
+An expandable block for details disclosure, corresponding to the HTML tag `<details>`.
 
 | Field | Type | Description |
 | --- | --- | --- |

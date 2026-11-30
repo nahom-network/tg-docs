@@ -4,7 +4,7 @@ Source: https://core.telegram.org/bots/api#using-a-local-bot-api-server
 
 [Documentation index](../llms.txt)
 
-The Bot API server source code is available at [telegram-bot-api](https://github.com/tdlib/telegram-bot-api). You can run it locally and send the requests to your own server instead of `https://api.telegram.org. If you switch to a local Bot API server, your bot will be able to:
+The Bot API server source code is available at [telegram-bot-api](https://github.com/tdlib/telegram-bot-api). You can run it locally and send the requests to your own server instead of `https://api.telegram.org`. If you switch to a local Bot API server, your bot will be able to:
 
 - Download files without a size limit.
 - Upload files up to 2000 MB.

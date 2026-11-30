@@ -4,7 +4,7 @@ Source: https://core.telegram.org/bots/api#keyboardbuttonpolltype
 
 [Documentation index](../llms.txt)
 
-This object represents type of a poll, which is allowed to be created and sent when the corresponding button is pressed.
+This object represents the type of a poll, which is allowed to be created and sent when the corresponding button is pressed.
 
 | Field | Type | Description |
 | --- | --- | --- |

@@ -19,6 +19,6 @@ Source: https://core.telegram.org/bots/api#november-22-2026
 
 **General**
 
-- Added the ability for bot owners to invite up to 10 users at once to private chats with the bot by pressing the link `https://t.me/botinvite/<bot_username>. The bot can send messages to the invited users.
+- Added the ability for bot owners to invite up to 10 users at once to private chats with the bot by pressing the link `https://t.me/botinvite/<bot_username>`. The bot can send messages to the invited users.
 - Added the field *inviter* to the class [WriteAccessAllowed](writeaccessallowed.md) for service messages about users invited to the private chat with the bot by the owner of the bot.
 - Replaced the field *text* with the field *blocks* in the classes [RichBlockExpandableBlockQuotation](richblockexpandableblockquotation.md) and [InputRichBlockExpandableBlockQuotation](inputrichblockexpandableblockquotation.md), allowing expandable block quotations to contain arbitrary blocks.

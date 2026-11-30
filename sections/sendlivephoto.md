@@ -9,17 +9,17 @@ Use this method to send live photos. On success, the sent [Message](message.md) 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message will be sent |
-| chat_id | Integer or String | Optional | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username; required unless the message is sent as an ephemeral reply to a callback query |
+| chat_id | Integer or String | Optional | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | direct_messages_topic_id | Integer | Optional | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
 | ephemeral_message_parameters | [EphemeralMessageParameters](ephemeralmessageparameters.md) | Optional | A JSON-serialized object containing the parameters of the ephemeral message to send |
 | live_photo | [InputFile](inputfile.md) or String | Yes | Live photo video to send. The video must be no longer than 10 seconds and must not exceed 10 MB in size. Pass a file_id as String to send a video that exists on the Telegram servers (recommended) or upload a new video using multipart/form-data. [More information on Sending Files »](sending-files.md). Sending live photos by a URL is currently unsupported. |
-| photo | [InputFile](inputfile.md) or String | Yes | The static photo to send. Pass a file_id as String to send a photo that exists on the Telegram servers (recommended) or upload a new video using multipart/form-data. [More information on Sending Files »](sending-files.md). Sending live photos by a URL is currently unsupported. |
-| caption | String | Optional | Video caption (may also be used when resending videos by *file_id*), 0-1024 characters after entities parsing |
-| parse_mode | String | Optional | Mode for parsing entities in the video caption. See [formatting options](formatting-options.md) for more details. |
+| photo | [InputFile](inputfile.md) or String | Yes | The static photo to send. Pass a file_id as String to send a photo that exists on the Telegram servers (recommended) or upload a new photo using multipart/form-data. [More information on Sending Files »](sending-files.md). Sending live photos by a URL is currently unsupported. |
+| caption | String | Optional | Live photo caption (may also be used when resending live photos by *file_id*), 0-1024 characters after entities parsing |
+| parse_mode | String | Optional | Mode for parsing entities in the live photo caption. See [formatting options](formatting-options.md) for more details. |
 | caption_entities | Array of [MessageEntity](messageentity.md) | Optional | A JSON-serialized list of special entities that appear in the caption, which can be specified instead of *parse_mode* |
 | show_caption_above_media | Boolean | Optional | Pass *True* if the caption must be shown above the message media |
-| has_spoiler | Boolean | Optional | Pass *True* if the video needs to be covered with a spoiler animation |
+| has_spoiler | Boolean | Optional | Pass *True* if the live photo needs to be covered with a spoiler animation |
 | disable_notification | Boolean | Optional | Sends the message [silently](https://telegram.org/blog/channels-2-0#silent-messages). Users will receive a notification with no sound. |
 | protect_content | Boolean | Optional | Protects the contents of the sent message from forwarding and saving |
 | allow_paid_broadcast | Boolean | Optional | Pass *True* to allow up to 1000 messages per second, ignoring [broadcasting limits](../external/bots/faq.md#how-can-i-message-all-of-my-bot-39s-subscribers-at-once) for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance. |

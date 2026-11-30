@@ -9,12 +9,12 @@ Use this method to send paid media. On success, the sent [Message](message.md) i
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message will be sent |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username. If the chat is a channel, all Telegram Star proceeds from this media will be credited to the chat's balance. Otherwise, they will be credited to the bot's balance. |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`. If the chat is a channel, all Telegram Star proceeds from this media will be credited to the chat's balance. Otherwise, they will be credited to the bot's balance. |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | direct_messages_topic_id | Integer | Optional | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
 | star_count | Integer | Yes | The number of Telegram Stars that must be paid to buy access to the media; 1-25000 |
 | media | Array of [InputPaidMedia](inputpaidmedia.md) | Yes | A JSON-serialized Array describing the media to be sent; up to 10 items |
-| payload | String | Optional | Bot-defined paid media payload, 0-128 bytes. This will not be displayed to the user, use it for your internal processes. |
+| payload | String | Optional | Bot-defined paid media payload, 0-128 bytes. This will not be displayed to the user; use it for your internal processes. |
 | caption | String | Optional | Media caption, 0-1024 characters after entities parsing |
 | parse_mode | String | Optional | Mode for parsing entities in the media caption. See [formatting options](formatting-options.md) for more details. |
 | caption_entities | Array of [MessageEntity](messageentity.md) | Optional | A JSON-serialized list of special entities that appear in the caption, which can be specified instead of *parse_mode* |

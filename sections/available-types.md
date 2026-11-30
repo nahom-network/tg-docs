@@ -4,11 +4,11 @@ Source: https://core.telegram.org/bots/api#available-types
 
 [Documentation index](../llms.txt)
 
-All types used in the Bot API responses are represented as JSON-objects.
+All types used in the Bot API responses are represented as JSON objects.
 
 It is safe to use 32-bit signed integers for storing all **Integer** fields unless otherwise noted.
 
-> **Optional** fields may be not returned when irrelevant.
+> **Optional** fields may not be returned when irrelevant.
 
 ## In this section
 

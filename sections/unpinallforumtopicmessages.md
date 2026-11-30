@@ -8,5 +8,5 @@ Use this method to clear the list of pinned messages in a forum topic in a forum
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username` |
 | message_thread_id | Integer | Yes | Unique identifier for the target message thread of the forum topic |

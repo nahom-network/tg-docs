@@ -4,7 +4,7 @@ Source: https://core.telegram.org/bots/api#setbusinessaccountusername
 
 [Documentation index](../llms.txt)
 
-Changes the username of a managed business account. Requires the *can_change_username* business bot right. Returns *True* on success.
+Changes the username of a managed business account. Requires the *can_edit_username* business bot right. Returns *True* on success.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |

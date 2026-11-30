@@ -9,7 +9,7 @@ Use this method to send a native poll. On success, the sent [Message](message.md
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message will be sent |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username. Polls can't be sent to channel direct messages chats. |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`. Polls can't be sent to channel direct messages chats. |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | question | String | Yes | Poll question, 1-300 characters |
 | question_parse_mode | String | Optional | Mode for parsing entities in the question. See [formatting options](formatting-options.md) for more details. Currently, only custom emoji entities are allowed. |
@@ -18,7 +18,7 @@ Use this method to send a native poll. On success, the sent [Message](message.md
 | is_anonymous | Boolean | Optional | *True*, if the poll needs to be anonymous, defaults to *True* |
 | type | String | Optional | Poll type, “quiz” or “regular”, defaults to “regular” |
 | allows_multiple_answers | Boolean | Optional | Pass *True* if the poll allows multiple answers, defaults to *False* |
-| allows_revoting | Boolean | Optional | Pass *True* if the poll allows to change chosen answer options, defaults to *False* for quizzes and to *True* for regular polls |
+| allows_revoting | Boolean | Optional | Pass *True* if the poll allows changing the chosen answer options, defaults to *False* for quizzes and to *True* for regular polls |
 | shuffle_options | Boolean | Optional | Pass *True* if the poll options must be shown in random order |
 | allow_adding_options | Boolean | Optional | Pass *True* if answer options can be added to the poll after creation; not supported for anonymous polls and quizzes |
 | hide_results_until_closes | Boolean | Optional | Pass *True* if poll results must be shown only after the poll closes |

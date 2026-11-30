@@ -4,7 +4,7 @@ Source: https://core.telegram.org/bots/api#userprofilephotos
 
 [Documentation index](../llms.txt)
 
-This object represent a user's profile pictures.
+This object represents a user's profile pictures.
 
 | Field | Type | Description |
 | --- | --- | --- |

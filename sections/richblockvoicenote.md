@@ -4,7 +4,7 @@ Source: https://core.telegram.org/bots/api#richblockvoicenote
 
 [Documentation index](../llms.txt)
 
-A block with a voice note, corresponding to the HTML tag `<audio>.
+A block with a voice note, corresponding to the HTML tag `<audio>`.
 
 | Field | Type | Description |
 | --- | --- | --- |

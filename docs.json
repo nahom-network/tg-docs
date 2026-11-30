@@ -2,7 +2,7 @@
   "title": "Telegram Bot API",
   "source": "https://core.telegram.org/bots/api",
   "summary": "The Bot API is an HTTP-based interface for developing Telegram bots.",
-  "updated_at": "2026-11-24T09:46:37+00:00",
+  "updated_at": "2026-11-30T19:31:55+00:00",
   "version": "10.5",
   "page_count": 650,
   "sections": [
@@ -100,7 +100,7 @@
       "title": "getWebhookInfo",
       "group": "Getting updates",
       "path": "sections/getwebhookinfo.md",
-      "description": "Use this method to get current webhook status. Requires no parameters. On success, returns a WebhookInfo object. If the bot is using getUpdates, will return an object with the url field empty."
+      "description": "Use this method to get the current webhook status. Requires no parameters. On success, returns a WebhookInfo object. If the bot is using getUpdates, it will return an object with the url field empty."
     },
     {
       "title": "WebhookInfo",
@@ -112,7 +112,7 @@
       "title": "Available types",
       "group": "Available types",
       "path": "sections/available-types.md",
-      "description": "All types used in the Bot API responses are represented as JSON-objects."
+      "description": "All types used in the Bot API responses are represented as JSON objects."
     },
     {
       "title": "BotFullInfo",
@@ -190,7 +190,7 @@
       "title": "EphemeralMessageParameters",
       "group": "Available types",
       "path": "sections/ephemeralmessageparameters.md",
-      "description": ""
+      "description": "Describes the parameters of an ephemeral message to be sent."
     },
     {
       "title": "MessageOrigin",
@@ -598,13 +598,13 @@
       "title": "GeneralForumTopicHidden",
       "group": "Available types",
       "path": "sections/generalforumtopichidden.md",
-      "description": "This object represents a service message about General forum topic hidden in the chat. Currently holds no information."
+      "description": "This object represents a service message about the General forum topic hidden in the chat. Currently holds no information."
     },
     {
       "title": "GeneralForumTopicUnhidden",
       "group": "Available types",
       "path": "sections/generalforumtopicunhidden.md",
-      "description": "This object represents a service message about General forum topic unhidden in the chat. Currently holds no information."
+      "description": "This object represents a service message about the General forum topic unhidden in the chat. Currently holds no information."
     },
     {
       "title": "SharedUser",
@@ -766,7 +766,7 @@
       "title": "UserProfilePhotos",
       "group": "Available types",
       "path": "sections/userprofilephotos.md",
-      "description": "This object represent a user's profile pictures."
+      "description": "This object represents a user's profile pictures."
     },
     {
       "title": "UserProfileAudios",
@@ -808,7 +808,7 @@
       "title": "KeyboardButtonRequestChat",
       "group": "Available types",
       "path": "sections/keyboardbuttonrequestchat.md",
-      "description": "This object defines the criteria used to request a suitable chat. Information about the selected chat will be shared with the bot when the corresponding button is pressed. The bot will be granted requested rights in the "
+      "description": "This object defines the criteria used to request a suitable chat. Information about the selected chat will be shared with the bot when the corresponding button is pressed. The bot will be granted the requested rights in "
     },
     {
       "title": "KeyboardButtonRequestManagedBot",
@@ -820,7 +820,7 @@
       "title": "KeyboardButtonPollType",
       "group": "Available types",
       "path": "sections/keyboardbuttonpolltype.md",
-      "description": "This object represents type of a poll, which is allowed to be created and sent when the corresponding button is pressed."
+      "description": "This object represents the type of a poll, which is allowed to be created and sent when the corresponding button is pressed."
     },
     {
       "title": "ReplyKeyboardRemove",
@@ -1036,7 +1036,7 @@
       "title": "UserRating",
       "group": "Available types",
       "path": "sections/userrating.md",
-      "description": "This object describes the rating of a user based on their Telegram Star spendings."
+      "description": "This object describes the rating of a user based on their Telegram Star spending."
     },
     {
       "title": "AreaPosition",
@@ -1234,7 +1234,7 @@
       "title": "Gifts",
       "group": "Available types",
       "path": "sections/gifts.md",
-      "description": "This object represent a list of gifts."
+      "description": "This object represents a list of gifts."
     },
     {
       "title": "UniqueGiftModel",
@@ -1708,13 +1708,13 @@
       "title": "getMe",
       "group": "Available methods",
       "path": "sections/getme.md",
-      "description": "A simple method for testing your bot's authentication token. Requires no parameters. Returns information about the bot in form of a BotFullInfo object."
+      "description": "A simple method for testing your bot's authentication token. Requires no parameters. Returns information about the bot in the form of a BotFullInfo object."
     },
     {
       "title": "logOut",
       "group": "Available methods",
       "path": "sections/logout.md",
-      "description": "Use this method to log out from the cloud Bot API server before launching the bot locally. You must log out the bot before running it locally, otherwise there is no guarantee that the bot will receive updates. After a su"
+      "description": "Use this method to log out from the cloud Bot API server before launching the bot locally. You must log out the bot before running it locally; otherwise, there is no guarantee that the bot will receive updates. After a s"
     },
     {
       "title": "close",
@@ -1738,7 +1738,7 @@
       "title": "Ephemeral Messages and Commands",
       "group": "Available methods",
       "path": "sections/ephemeral-messages-and-commands.md",
-      "description": "Ephemeral interactions allow a bot and an individual member of a group or supergroup chat to communicate privately on the public timeline without cluttering the chat for other members. They may disappear automatically af"
+      "description": "Ephemeral interactions allow a bot and an individual member of a chat to communicate privately on the public timeline without cluttering the chat for other members. They may disappear automatically after some time, or if"
     },
     {
       "title": "Paid Broadcasts",
@@ -1792,19 +1792,19 @@
       "title": "sendDocument",
       "group": "Available methods",
       "path": "sections/senddocument.md",
-      "description": "Use this method to send general files. On success, the sent Message is returned. Bots can currently send files of any type of up to 50 MB in size, this limit may be changed in the future."
+      "description": "Use this method to send general files. On success, the sent Message is returned. Bots can currently send files of any type of up to 50 MB in size; this limit may be changed in the future."
     },
     {
       "title": "sendVideo",
       "group": "Available methods",
       "path": "sections/sendvideo.md",
-      "description": "Use this method to send video files, Telegram clients support MPEG4 videos (other formats may be sent as Document). On success, the sent Message is returned. Bots can currently send video files of up to 50 MB in size, th"
+      "description": "Use this method to send video files; Telegram clients support MPEG4 videos (other formats may be sent as Document). On success, the sent Message is returned. Bots can currently send video files of up to 50 MB in size; th"
     },
     {
       "title": "sendAnimation",
       "group": "Available methods",
       "path": "sections/sendanimation.md",
-      "description": "Use this method to send animation files (GIF or H.264/MPEG-4 AVC video without sound). On success, the sent Message is returned. Bots can currently send animation files of up to 50 MB in size, this limit may be changed i"
+      "description": "Use this method to send animation files (GIF or H.264/MPEG-4 AVC video without sound). On success, the sent Message is returned. Bots can currently send animation files of up to 50 MB in size; this limit may be changed i"
     },
     {
       "title": "sendVoice",
@@ -1816,7 +1816,7 @@
       "title": "sendVideoNote",
       "group": "Available methods",
       "path": "sections/sendvideonote.md",
-      "description": "Use this method to send a rounded square MPEG4 video of up to 1 minute long. On success, the sent Message is returned."
+      "description": "Use this method to send a rounded square MPEG4 video up to 1 minute long. On success, the sent Message is returned."
     },
     {
       "title": "sendWidget",
@@ -1828,7 +1828,7 @@
       "title": "sendSharedWidget",
       "group": "Available methods",
       "path": "sections/sendsharedwidget.md",
-      "description": "Use this method to send again a shared widget created by the bot. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore c"
+      "description": "Use this method to resend a shared widget created by the bot. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can't"
     },
     {
       "title": "sendPaidMedia",
@@ -1840,13 +1840,13 @@
       "title": "sendMediaGroup",
       "group": "Available methods",
       "path": "sections/sendmediagroup.md",
-      "description": "Use this method to send a group of photos, live photos, videos, documents or audios as an album. Documents and audio files can be only grouped in an album with messages of the same type. On success, an Array of Message o"
+      "description": "Use this method to send a group of photos, live photos, videos, documents or audios as an album. Documents and audio files can only be grouped in an album with messages of the same type. On success, an Array of Message o"
     },
     {
       "title": "sendLocation",
       "group": "Available methods",
       "path": "sections/sendlocation.md",
-      "description": "Use this method to send point on the map. On success, the sent Message is returned."
+      "description": "Use this method to send a point on the map. On success, the sent Message is returned."
     },
     {
       "title": "sendVenue",
@@ -1972,7 +1972,7 @@
       "title": "setChatPermissions",
       "group": "Available methods",
       "path": "sections/setchatpermissions.md",
-      "description": "Use this method to set default chat permissions for all members. The bot must be an administrator in the group or a supergroup for this to work and must have the can_restrict_members administrator rights. Returns True on"
+      "description": "Use this method to set default chat permissions for all members. The bot must be an administrator in the group or a supergroup for this to work and must have the can_restrict_members administrator right. Returns True on "
     },
     {
       "title": "exportChatInviteLink",
@@ -1996,13 +1996,13 @@
       "title": "createChatSubscriptionInviteLink",
       "group": "Available methods",
       "path": "sections/createchatsubscriptioninvitelink.md",
-      "description": "Use this method to create a subscription invite link for a channel chat. The bot must have the can_invite_users administrator rights. The link can be edited using the method editChatSubscriptionInviteLink or revoked usin"
+      "description": "Use this method to create a subscription invite link for a channel chat. The bot must have the can_invite_users administrator right. The link can be edited using the method editChatSubscriptionInviteLink or revoked using"
     },
     {
       "title": "editChatSubscriptionInviteLink",
       "group": "Available methods",
       "path": "sections/editchatsubscriptioninvitelink.md",
-      "description": "Use this method to edit a subscription invite link created by the bot. The bot must have the can_invite_users administrator rights. Returns the edited invite link as a ChatInviteLink object."
+      "description": "Use this method to edit a subscription invite link created by the bot. The bot must have the can_invite_users administrator right. Returns the edited invite link as a ChatInviteLink object."
     },
     {
       "title": "revokeChatInviteLink",
@@ -2146,19 +2146,19 @@
       "title": "editForumTopic",
       "group": "Available methods",
       "path": "sections/editforumtopic.md",
-      "description": "Use this method to edit name and icon of a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the "
+      "description": "Use this method to edit the name and icon of a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have "
     },
     {
       "title": "closeForumTopic",
       "group": "Available methods",
       "path": "sections/closeforumtopic.md",
-      "description": "Use this method to close an open topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights, unless it is the creator of the t"
+      "description": "Use this method to close an open topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right, unless it is the creator of the to"
     },
     {
       "title": "reopenForumTopic",
       "group": "Available methods",
       "path": "sections/reopenforumtopic.md",
-      "description": "Use this method to reopen a closed topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights, unless it is the creator of the"
+      "description": "Use this method to reopen a closed topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right, unless it is the creator of the "
     },
     {
       "title": "deleteForumTopic",
@@ -2176,31 +2176,31 @@
       "title": "editGeneralForumTopic",
       "group": "Available methods",
       "path": "sections/editgeneralforumtopic.md",
-      "description": "Use this method to edit the name of the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights. Returns True on "
+      "description": "Use this method to edit the name of the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. Returns True on s"
     },
     {
       "title": "closeGeneralForumTopic",
       "group": "Available methods",
       "path": "sections/closegeneralforumtopic.md",
-      "description": "Use this method to close an open 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights. Returns True on success"
+      "description": "Use this method to close an open 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. Returns True on success."
     },
     {
       "title": "reopenGeneralForumTopic",
       "group": "Available methods",
       "path": "sections/reopengeneralforumtopic.md",
-      "description": "Use this method to reopen a closed 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights. The topic will be aut"
+      "description": "Use this method to reopen a closed 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. The topic will be auto"
     },
     {
       "title": "hideGeneralForumTopic",
       "group": "Available methods",
       "path": "sections/hidegeneralforumtopic.md",
-      "description": "Use this method to hide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights. The topic will be automatica"
+      "description": "Use this method to hide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. The topic will be automatical"
     },
     {
       "title": "unhideGeneralForumTopic",
       "group": "Available methods",
       "path": "sections/unhidegeneralforumtopic.md",
-      "description": "Use this method to unhide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator rights. Returns True on success."
+      "description": "Use this method to unhide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. Returns True on success."
     },
     {
       "title": "unpinAllGeneralForumTopicMessages",
@@ -2266,7 +2266,7 @@
       "title": "setMySettings",
       "group": "Available methods",
       "path": "sections/setmysettings.md",
-      "description": "Use this method to change settings of the bot. Settings that aren't specified remain unchanged. Returns True on success."
+      "description": "Use this method to change the settings of the bot. Settings that aren't specified remain unchanged. Returns True on success."
     },
     {
       "title": "setMyCommands",
@@ -2404,31 +2404,31 @@
       "title": "readBusinessMessage",
       "group": "Available methods",
       "path": "sections/readbusinessmessage.md",
-      "description": "Marks incoming message as read on behalf of a business account. Requires the can_read_messages business bot right. Returns True on success."
+      "description": "Marks an incoming message as read on behalf of a business account. Requires the can_read_messages business bot right. Returns True on success."
     },
     {
       "title": "deleteBusinessMessages",
       "group": "Available methods",
       "path": "sections/deletebusinessmessages.md",
-      "description": "Delete messages on behalf of a business account. Requires the can_delete_sent_messages business bot right to delete messages sent by the bot itself, or the can_delete_all_messages business bot right to delete any message"
+      "description": "Deletes messages on behalf of a business account. Requires the can_delete_sent_messages business bot right to delete messages sent by the bot itself, or the can_delete_all_messages business bot right to delete any messag"
     },
     {
       "title": "setBusinessAccountName",
       "group": "Available methods",
       "path": "sections/setbusinessaccountname.md",
-      "description": "Changes the first and last name of a managed business account. Requires the can_change_name business bot right. Returns True on success."
+      "description": "Changes the first and last name of a managed business account. Requires the can_edit_name business bot right. Returns True on success."
     },
     {
       "title": "setBusinessAccountUsername",
       "group": "Available methods",
       "path": "sections/setbusinessaccountusername.md",
-      "description": "Changes the username of a managed business account. Requires the can_change_username business bot right. Returns True on success."
+      "description": "Changes the username of a managed business account. Requires the can_edit_username business bot right. Returns True on success."
     },
     {
       "title": "setBusinessAccountBio",
       "group": "Available methods",
       "path": "sections/setbusinessaccountbio.md",
-      "description": "Changes the bio of a managed business account. Requires the can_change_bio business bot right. Returns True on success."
+      "description": "Changes the bio of a managed business account. Requires the can_edit_bio business bot right. Returns True on success."
     },
     {
       "title": "setBusinessAccountProfilePhoto",
@@ -2500,7 +2500,7 @@
       "title": "transferGift",
       "group": "Available methods",
       "path": "sections/transfergift.md",
-      "description": "Transfers an owned unique gift to another user. Requires the can_transfer_and_upgrade_gifts business bot right. Requires can_transfer_stars business bot right if the transfer is paid. Returns True on success."
+      "description": "Transfers an owned unique gift to another user. Requires the can_transfer_and_upgrade_gifts business bot right. Requires the can_transfer_stars business bot right if the transfer is paid. Returns True on success."
     },
     {
       "title": "deleteBusinessAccountGift",
@@ -2566,19 +2566,19 @@
       "title": "editMessageText",
       "group": "Updating messages",
       "path": "sections/editmessagetext.md",
-      "description": "Use this method to edit text, rich and game messages. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned. Note that business messages that were not sent"
+      "description": "Use this method to edit text, rich and game messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sen"
     },
     {
       "title": "editMessageCaption",
       "group": "Updating messages",
       "path": "sections/editmessagecaption.md",
-      "description": "Use this method to edit captions of messages. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned. Note that business messages that were not sent by the "
+      "description": "Use this method to edit captions of messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the"
     },
     {
       "title": "editMessageMedia",
       "group": "Updating messages",
       "path": "sections/editmessagemedia.md",
-      "description": "Use this method to edit animation, audio, document, live photo, photo, or video messages, or to replace a text or a rich message with a media. If a message is part of a message album, then it can be edited only to an aud"
+      "description": "Use this method to edit animation, audio, document, live photo, photo, or video messages, or to replace a text or a rich message with media. If a message is part of a message album, then it can be edited only to an audio"
     },
     {
       "title": "editMessageLiveLocation",
@@ -2590,7 +2590,7 @@
       "title": "stopMessageLiveLocation",
       "group": "Updating messages",
       "path": "sections/stopmessagelivelocation.md",
-      "description": "Use this method to stop updating a live location message before live_period expires. On success, if the message is not an inline message, the edited Message is returned, otherwise True is returned."
+      "description": "Use this method to stop updating a live location message before live_period expires. On success, if the message is not an inline message, the edited Message is returned; otherwise, True is returned."
     },
     {
       "title": "editMessageChecklist",
@@ -2614,7 +2614,7 @@
       "title": "editMessageReplyMarkup",
       "group": "Updating messages",
       "path": "sections/editmessagereplymarkup.md",
-      "description": "Use this method to edit only the reply markup of messages. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned. Note that business messages that were not"
+      "description": "Use this method to edit only the reply markup of messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were no"
     },
     {
       "title": "stopPoll",
@@ -3112,7 +3112,7 @@
       "title": "RichBlockExpandableBlockQuotation",
       "group": "Rich messages",
       "path": "sections/richblockexpandableblockquotation.md",
-      "description": "A block quotation, corresponding to the HTML tag <blockquote> with custom attribute \"expandable\"."
+      "description": "A block quotation, corresponding to the HTML tag <blockquote> with the custom attribute \"expandable\"."
     },
     {
       "title": "RichBlockPullQuotation",
@@ -3196,7 +3196,7 @@
       "title": "RichBlockThinking",
       "group": "Rich messages",
       "path": "sections/richblockthinking.md",
-      "description": "A block with a “Thinking…” placeholder, corresponding to the custom HTML tag <tg-thinking>. The block may be used only in sendRichMessageDraft, therefore it can't be received in messages. See <https://t.me/addemoji/AIAct"
+      "description": "A block with a “Thinking…” placeholder, corresponding to the custom HTML tag <tg-thinking>. The block may be used only in sendRichMessageDraft; therefore, it can't be received in messages. See <https://t.me/addemoji/AIAc"
     },
     {
       "title": "InputRichBlockListItem",
@@ -3268,7 +3268,7 @@
       "title": "InputRichBlockExpandableBlockQuotation",
       "group": "Rich messages",
       "path": "sections/inputrichblockexpandableblockquotation.md",
-      "description": "A block quotation, corresponding to the HTML tag <blockquote> with custom attribute \"expandable\"."
+      "description": "A block quotation, corresponding to the HTML tag <blockquote> with the custom attribute \"expandable\"."
     },
     {
       "title": "InputRichBlockPullQuotation",
@@ -3352,7 +3352,7 @@
       "title": "InputRichBlockThinking",
       "group": "Rich messages",
       "path": "sections/inputrichblockthinking.md",
-      "description": "A block with a “Thinking…” placeholder, corresponding to the custom HTML tag <tg-thinking>. The block may be used only in sendRichMessageDraft, therefore it can't be received in messages. See <https://t.me/addemoji/AIAct"
+      "description": "A block with a “Thinking…” placeholder, corresponding to the custom HTML tag <tg-thinking>. The block may be used only in sendRichMessageDraft; therefore, it can't be received in messages. See <https://t.me/addemoji/AIAc"
     },
     {
       "title": "Inline mode",
@@ -3394,19 +3394,19 @@
       "title": "InlineQueryResultPhoto",
       "group": "Inline mode",
       "path": "sections/inlinequeryresultphoto.md",
-      "description": "Represents a link to a photo. By default, this photo will be sent by the user with optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the photo."
+      "description": "Represents a link to a photo. By default, this photo will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with the specified content instead of the photo."
     },
     {
       "title": "InlineQueryResultGif",
       "group": "Inline mode",
       "path": "sections/inlinequeryresultgif.md",
-      "description": "Represents a link to an animated GIF file. By default, this animated GIF file will be sent by the user with optional caption. Alternatively, you can use input_message_content to send a message with the specified content "
+      "description": "Represents a link to an animated GIF file. By default, this animated GIF file will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with the specified conte"
     },
     {
       "title": "InlineQueryResultMpeg4Gif",
       "group": "Inline mode",
       "path": "sections/inlinequeryresultmpeg4gif.md",
-      "description": "Represents a link to a video animation (H.264/MPEG-4 AVC video without sound). By default, this animated MPEG-4 file will be sent by the user with optional caption. Alternatively, you can use input_message_content to sen"
+      "description": "Represents a link to a video animation (H.264/MPEG-4 AVC video without sound). By default, this animated MPEG-4 file will be sent by the user with an optional caption. Alternatively, you can use input_message_content to "
     },
     {
       "title": "InlineQueryResultVideo",
@@ -3802,7 +3802,7 @@
       "title": "setPassportDataErrors",
       "group": "Telegram Passport",
       "path": "sections/setpassportdataerrors.md",
-      "description": "Informs a user that some of the Telegram Passport elements they provided contains errors. The user will not be able to re-submit their Passport to you until the errors are fixed (the contents of the field for which you r"
+      "description": "Informs a user that some of the Telegram Passport elements they provided contain errors. The user will not be able to re-submit their Passport to you until the errors are fixed (the contents of the field for which you re"
     },
     {
       "title": "PassportElementError",
@@ -3826,7 +3826,7 @@
       "title": "PassportElementErrorReverseSide",
       "group": "Telegram Passport",
       "path": "sections/passportelementerrorreverseside.md",
-      "description": "Represents an issue with the reverse side of a document. The error is considered resolved when the file with reverse side of the document changes."
+      "description": "Represents an issue with the reverse side of a document. The error is considered resolved when the file with the reverse side of the document changes."
     },
     {
       "title": "PassportElementErrorSelfie",
@@ -3856,7 +3856,7 @@
       "title": "PassportElementErrorTranslationFiles",
       "group": "Telegram Passport",
       "path": "sections/passportelementerrortranslationfiles.md",
-      "description": "Represents an issue with the translated version of a document. The error is considered resolved when a file with the document translation change."
+      "description": "Represents an issue with the translated version of a document. The error is considered resolved when a file with the document translation changes."
     },
     {
       "title": "PassportElementErrorUnspecified",
@@ -3880,7 +3880,7 @@
       "title": "Game",
       "group": "Games",
       "path": "sections/game.md",
-      "description": "This object represents a game. Use BotFather to create and edit games, their short names will act as unique identifiers."
+      "description": "This object represents a game. Use BotFather to create and edit games; their short names will act as unique identifiers."
     },
     {
       "title": "CallbackGame",
@@ -3892,7 +3892,7 @@
       "title": "setGameScore",
       "group": "Games",
       "path": "sections/setgamescore.md",
-      "description": "Use this method to set the score of the specified user in a game message. On success, if the message is not an inline message, the Message is returned, otherwise True is returned. Returns an error, if the new score is no"
+      "description": "Use this method to set the score of the specified user in a game message. On success, if the message is not an inline message, the Message is returned; otherwise, True is returned. Returns an error if the new score is no"
     },
     {
       "title": "getGameHighScores",

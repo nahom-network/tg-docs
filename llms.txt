@@ -40,12 +40,12 @@ Read the relevant section and follow its local links.
 - [getUpdates](sections/getupdates.md): Use this method to receive incoming updates using long polling (wiki). Returns an Array of Update objects.
 - [setWebhook](sections/setwebhook.md): Use this method to specify a URL and receive incoming updates via an outgoing webhook. Whenever there is an update for the bot, we will send an HTTPS POST request to the specified 
 - [deleteWebhook](sections/deletewebhook.md): Use this method to remove webhook integration if you decide to switch back to getUpdates. Returns True on success.
-- [getWebhookInfo](sections/getwebhookinfo.md): Use this method to get current webhook status. Requires no parameters. On success, returns a WebhookInfo object. If the bot is using getUpdates, will return an object with the url 
+- [getWebhookInfo](sections/getwebhookinfo.md): Use this method to get the current webhook status. Requires no parameters. On success, returns a WebhookInfo object. If the bot is using getUpdates, it will return an object with t
 - [WebhookInfo](sections/webhookinfo.md): Describes the current status of a webhook.
 
 ## Available types
 
-- [Available types](sections/available-types.md): All types used in the Bot API responses are represented as JSON-objects.
+- [Available types](sections/available-types.md): All types used in the Bot API responses are represented as JSON objects.
 - [BotFullInfo](sections/botfullinfo.md): This object contains full information about the bot itself.
 - [User](sections/user.md): This object represents a Telegram user or bot.
 - [Chat](sections/chat.md): This object represents a chat.
@@ -58,7 +58,7 @@ Read the relevant section and follow its local links.
 - [TextQuote](sections/textquote.md): This object contains information about the quoted part of a message that is replied to by the given message.
 - [ExternalReplyInfo](sections/externalreplyinfo.md): This object contains information about a message that is being replied to, which may come from another chat or forum topic.
 - [ReplyParameters](sections/replyparameters.md): Describes reply parameters for the message that is being sent.
-- [EphemeralMessageParameters](sections/ephemeralmessageparameters.md)
+- [EphemeralMessageParameters](sections/ephemeralmessageparameters.md): Describes the parameters of an ephemeral message to be sent.
 - [MessageOrigin](sections/messageorigin.md): This object describes the origin of a message. It can be one of
 - [MessageOriginUser](sections/messageoriginuser.md): The message was originally sent by a known user.
 - [MessageOriginHiddenUser](sections/messageoriginhiddenuser.md): The message was originally sent by an unknown user.
@@ -126,8 +126,8 @@ Read the relevant section and follow its local links.
 - [ForumTopicClosed](sections/forumtopicclosed.md): This object represents a service message about a forum topic closed in the chat. Currently holds no information.
 - [ForumTopicEdited](sections/forumtopicedited.md): This object represents a service message about an edited forum topic.
 - [ForumTopicReopened](sections/forumtopicreopened.md): This object represents a service message about a forum topic reopened in the chat. Currently holds no information.
-- [GeneralForumTopicHidden](sections/generalforumtopichidden.md): This object represents a service message about General forum topic hidden in the chat. Currently holds no information.
-- [GeneralForumTopicUnhidden](sections/generalforumtopicunhidden.md): This object represents a service message about General forum topic unhidden in the chat. Currently holds no information.
+- [GeneralForumTopicHidden](sections/generalforumtopichidden.md): This object represents a service message about the General forum topic hidden in the chat. Currently holds no information.
+- [GeneralForumTopicUnhidden](sections/generalforumtopicunhidden.md): This object represents a service message about the General forum topic unhidden in the chat. Currently holds no information.
 - [SharedUser](sections/shareduser.md): This object contains information about a user that was shared with the bot using a KeyboardButtonRequestUsers button.
 - [UsersShared](sections/usersshared.md): This object contains information about the users whose identifiers were shared with the bot using a KeyboardButtonRequestUsers button.
 - [ChatShared](sections/chatshared.md): This object contains information about a chat that was shared with the bot using a KeyboardButtonRequestChat button.
@@ -154,7 +154,7 @@ Read the relevant section and follow its local links.
 - [SuggestedPostInfo](sections/suggestedpostinfo.md): Contains information about a suggested post.
 - [SuggestedPostParameters](sections/suggestedpostparameters.md): Contains parameters of a post that is being suggested by the bot.
 - [DirectMessagesTopic](sections/directmessagestopic.md): Describes a topic of a direct messages chat.
-- [UserProfilePhotos](sections/userprofilephotos.md): This object represent a user's profile pictures.
+- [UserProfilePhotos](sections/userprofilephotos.md): This object represents a user's profile pictures.
 - [UserProfileAudios](sections/userprofileaudios.md): This object represents the audios displayed on a user's profile.
 - [File](sections/file.md): This object represents a file ready to be downloaded. The file can be downloaded via the link https://api.telegram.org/file/bot<token>/<file_path>. It is guaranteed that the link w
 - [WebAppInfo](sections/webappinfo.md): Describes a Web App.
@@ -163,7 +163,7 @@ Read the relevant section and follow its local links.
 - [KeyboardButtonRequestUsers](sections/keyboardbuttonrequestusers.md): This object defines the criteria used to request suitable users. Information about the selected users will be shared with the bot when the corresponding button is pressed. More abo
 - [KeyboardButtonRequestChat](sections/keyboardbuttonrequestchat.md): This object defines the criteria used to request a suitable chat. Information about the selected chat will be shared with the bot when the corresponding button is pressed. The bot 
 - [KeyboardButtonRequestManagedBot](sections/keyboardbuttonrequestmanagedbot.md): This object defines the parameters for the creation of a managed bot. Information about the created bot will be shared with the bot using the update managed_bot and a Message with 
-- [KeyboardButtonPollType](sections/keyboardbuttonpolltype.md): This object represents type of a poll, which is allowed to be created and sent when the corresponding button is pressed.
+- [KeyboardButtonPollType](sections/keyboardbuttonpolltype.md): This object represents the type of a poll, which is allowed to be created and sent when the corresponding button is pressed.
 - [ReplyKeyboardRemove](sections/replykeyboardremove.md): Upon receiving a message with this object, Telegram clients will remove the current custom keyboard and display the default letter-keyboard. By default, custom keyboards are displa
 - [InlineKeyboardMarkup](sections/inlinekeyboardmarkup.md): This object represents an inline keyboard that appears right next to the message it belongs to.
 - [InlineKeyboardButton](sections/inlinekeyboardbutton.md): This object represents one button of an inline keyboard. Exactly one of the fields other than text, icon_custom_emoji_id, and style must be used to specify the type of the button.
@@ -199,7 +199,7 @@ Read the relevant section and follow its local links.
 - [BusinessLocation](sections/businesslocation.md): Contains information about the location of a Telegram Business account.
 - [BusinessOpeningHoursInterval](sections/businessopeninghoursinterval.md): Describes an interval of time during which a business is open.
 - [BusinessOpeningHours](sections/businessopeninghours.md): Describes the opening hours of a business.
-- [UserRating](sections/userrating.md): This object describes the rating of a user based on their Telegram Star spendings.
+- [UserRating](sections/userrating.md): This object describes the rating of a user based on their Telegram Star spending.
 - [AreaPosition](sections/areaposition.md): Describes the position of a rectangle area on a story media or a TON wallet card.
 - [TonNft](sections/tonnft.md): This object represents an NFT in the TON blockchain.
 - [TonNftAttribute](sections/tonnftattribute.md): This object represents an attribute of an NFT in the TON blockchain.
@@ -232,7 +232,7 @@ Read the relevant section and follow its local links.
 - [ForumTopic](sections/forumtopic.md): This object represents a forum topic.
 - [GiftBackground](sections/giftbackground.md): This object describes the background of a gift.
 - [Gift](sections/gift.md): This object represents a gift that can be sent by the bot.
-- [Gifts](sections/gifts.md): This object represent a list of gifts.
+- [Gifts](sections/gifts.md): This object represents a list of gifts.
 - [UniqueGiftModel](sections/uniquegiftmodel.md): This object describes the model of a unique gift.
 - [UniqueGiftSymbol](sections/uniquegiftsymbol.md): This object describes the symbol shown on the pattern of a unique gift.
 - [UniqueGiftBackdropColors](sections/uniquegiftbackdropcolors.md): This object describes the colors of the backdrop of a unique gift.
@@ -314,12 +314,12 @@ Read the relevant section and follow its local links.
 ## Available methods
 
 - [Available methods](sections/available-methods.md): All methods in the Bot API are case-insensitive. We support GET and POST HTTP methods. Use either URL query string or application/json or application/x-www-form-urlencoded or multi
-- [getMe](sections/getme.md): A simple method for testing your bot's authentication token. Requires no parameters. Returns information about the bot in form of a BotFullInfo object.
-- [logOut](sections/logout.md): Use this method to log out from the cloud Bot API server before launching the bot locally. You must log out the bot before running it locally, otherwise there is no guarantee that 
+- [getMe](sections/getme.md): A simple method for testing your bot's authentication token. Requires no parameters. Returns information about the bot in the form of a BotFullInfo object.
+- [logOut](sections/logout.md): Use this method to log out from the cloud Bot API server before launching the bot locally. You must log out the bot before running it locally; otherwise, there is no guarantee that
 - [close](sections/close.md): Use this method to close the bot instance before moving it from one local server to another. You need to delete the webhook before calling this method to ensure that the bot isn't 
 - [sendMessage](sections/sendmessage.md): Use this method to send text messages. On success, the sent Message is returned.
 - [Formatting options](sections/formatting-options.md): The Bot API supports basic formatting for messages. You can use bold, italic, underlined, strikethrough, spoiler text, block quotations as well as inline links and pre-formatted co
-- [Ephemeral Messages and Commands](sections/ephemeral-messages-and-commands.md): Ephemeral interactions allow a bot and an individual member of a group or supergroup chat to communicate privately on the public timeline without cluttering the chat for other memb
+- [Ephemeral Messages and Commands](sections/ephemeral-messages-and-commands.md): Ephemeral interactions allow a bot and an individual member of a chat to communicate privately on the public timeline without cluttering the chat for other members. They may disapp
 - [Paid Broadcasts](sections/paid-broadcasts.md): By default, all bots are able to broadcast up to 30 messages per second to their users. Developers can increase this limit by enabling Paid Broadcasts in @BotFather - allowing thei
 - [forwardMessage](sections/forwardmessage.md): Use this method to forward messages of any kind. Service messages and messages with protected content can't be forwarded. On success, the sent Message is returned.
 - [forwardMessages](sections/forwardmessages.md): Use this method to forward multiple messages of any kind. If some of the specified messages can't be found or forwarded, they are skipped. Service messages and messages with protec
@@ -328,16 +328,16 @@ Read the relevant section and follow its local links.
 - [sendPhoto](sections/sendphoto.md): Use this method to send photos. On success, the sent Message is returned.
 - [sendLivePhoto](sections/sendlivephoto.md): Use this method to send live photos. On success, the sent Message is returned.
 - [sendAudio](sections/sendaudio.md): Use this method to send audio files, if you want Telegram clients to display them in the music player. Your audio must be in the .MP3 or .M4A format. On success, the sent Message i
-- [sendDocument](sections/senddocument.md): Use this method to send general files. On success, the sent Message is returned. Bots can currently send files of any type of up to 50 MB in size, this limit may be changed in the 
-- [sendVideo](sections/sendvideo.md): Use this method to send video files, Telegram clients support MPEG4 videos (other formats may be sent as Document). On success, the sent Message is returned. Bots can currently sen
+- [sendDocument](sections/senddocument.md): Use this method to send general files. On success, the sent Message is returned. Bots can currently send files of any type of up to 50 MB in size; this limit may be changed in the 
+- [sendVideo](sections/sendvideo.md): Use this method to send video files; Telegram clients support MPEG4 videos (other formats may be sent as Document). On success, the sent Message is returned. Bots can currently sen
 - [sendAnimation](sections/sendanimation.md): Use this method to send animation files (GIF or H.264/MPEG-4 AVC video without sound). On success, the sent Message is returned. Bots can currently send animation files of up to 50
 - [sendVoice](sections/sendvoice.md): Use this method to send audio files, if you want Telegram clients to display the file as a playable voice message. For this to work, your audio must be in an .OGG file encoded with
-- [sendVideoNote](sections/sendvideonote.md): Use this method to send a rounded square MPEG4 video of up to 1 minute long. On success, the sent Message is returned.
+- [sendVideoNote](sections/sendvideonote.md): Use this method to send a rounded square MPEG4 video up to 1 minute long. On success, the sent Message is returned.
 - [sendWidget](sections/sendwidget.md): Use this method to send a message with an HTML widget. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have prot
-- [sendSharedWidget](sections/sendsharedwidget.md): Use this method to send again a shared widget created by the bot. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automaticall
+- [sendSharedWidget](sections/sendsharedwidget.md): Use this method to resend a shared widget created by the bot. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically ha
 - [sendPaidMedia](sections/sendpaidmedia.md): Use this method to send paid media. On success, the sent Message is returned.
-- [sendMediaGroup](sections/sendmediagroup.md): Use this method to send a group of photos, live photos, videos, documents or audios as an album. Documents and audio files can be only grouped in an album with messages of the same
-- [sendLocation](sections/sendlocation.md): Use this method to send point on the map. On success, the sent Message is returned.
+- [sendMediaGroup](sections/sendmediagroup.md): Use this method to send a group of photos, live photos, videos, documents or audios as an album. Documents and audio files can only be grouped in an album with messages of the same
+- [sendLocation](sections/sendlocation.md): Use this method to send a point on the map. On success, the sent Message is returned.
 - [sendVenue](sections/sendvenue.md): Use this method to send information about a venue. On success, the sent Message is returned.
 - [sendContact](sections/sendcontact.md): Use this method to send phone contacts. On success, the sent Message is returned.
 - [sendPoll](sections/sendpoll.md): Use this method to send a native poll. On success, the sent Message is returned.
@@ -362,8 +362,8 @@ Read the relevant section and follow its local links.
 - [exportChatInviteLink](sections/exportchatinvitelink.md): Use this method to generate a new primary invite link for a chat; any previously generated primary link is revoked. The bot must be an administrator in the chat for this to work an
 - [createChatInviteLink](sections/createchatinvitelink.md): Use this method to create an additional invite link for a chat. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Th
 - [editChatInviteLink](sections/editchatinvitelink.md): Use this method to edit a non-primary invite link created by the bot. The bot must be an administrator in the chat for this to work and must have the appropriate administrator righ
-- [createChatSubscriptionInviteLink](sections/createchatsubscriptioninvitelink.md): Use this method to create a subscription invite link for a channel chat. The bot must have the can_invite_users administrator rights. The link can be edited using the method editCh
-- [editChatSubscriptionInviteLink](sections/editchatsubscriptioninvitelink.md): Use this method to edit a subscription invite link created by the bot. The bot must have the can_invite_users administrator rights. Returns the edited invite link as a ChatInviteLi
+- [createChatSubscriptionInviteLink](sections/createchatsubscriptioninvitelink.md): Use this method to create a subscription invite link for a channel chat. The bot must have the can_invite_users administrator right. The link can be edited using the method editCha
+- [editChatSubscriptionInviteLink](sections/editchatsubscriptioninvitelink.md): Use this method to edit a subscription invite link created by the bot. The bot must have the can_invite_users administrator right. Returns the edited invite link as a ChatInviteLin
 - [revokeChatInviteLink](sections/revokechatinvitelink.md): Use this method to revoke an invite link created by the bot. If the primary link is revoked, a new link is automatically generated. The bot must be an administrator in the chat for
 - [approveChatJoinRequest](sections/approvechatjoinrequest.md): Use this method to approve a chat join request. The bot must be an administrator in the chat for this to work and must have the can_invite_users administrator right. Returns True o
 - [declineChatJoinRequest](sections/declinechatjoinrequest.md): Use this method to decline a chat join request. The bot must be an administrator in the chat for this to work and must have the can_invite_users administrator right. Returns True o
@@ -387,7 +387,7 @@ Read the relevant section and follow its local links.
 - [deleteChatStickerSet](sections/deletechatstickerset.md): Use this method to delete a group sticker set from a supergroup. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. U
 - [getForumTopicIconStickers](sections/getforumtopiciconstickers.md): Use this method to get custom emoji stickers, which can be used as a forum topic icon by any user. Requires no parameters. Returns an Array of Sticker objects.
 - [createForumTopic](sections/createforumtopic.md): Use this method to create a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this t
-- [editForumTopic](sections/editforumtopic.md): Use this method to edit name and icon of a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the 
+- [editForumTopic](sections/editforumtopic.md): Use this method to edit the name and icon of a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in 
 - [closeForumTopic](sections/closeforumtopic.md): Use this method to close an open topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator r
 - [reopenForumTopic](sections/reopenforumtopic.md): Use this method to reopen a closed topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator
 - [deleteForumTopic](sections/deleteforumtopic.md): Use this method to delete a forum topic along with all its messages in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an ad
@@ -407,7 +407,7 @@ Read the relevant section and follow its local links.
 - [replaceManagedBotToken](sections/replacemanagedbottoken.md): Use this method to revoke the current token of a managed bot and generate a new one. Returns the new token as String on success.
 - [getManagedBotAccessSettings](sections/getmanagedbotaccesssettings.md): Use this method to get the access settings of a managed bot. Returns a BotAccessSettings object on success.
 - [setManagedBotAccessSettings](sections/setmanagedbotaccesssettings.md): Use this method to change the access settings of a managed bot. Returns True on success.
-- [setMySettings](sections/setmysettings.md): Use this method to change settings of the bot. Settings that aren't specified remain unchanged. Returns True on success.
+- [setMySettings](sections/setmysettings.md): Use this method to change the settings of the bot. Settings that aren't specified remain unchanged. Returns True on success.
 - [setMyCommands](sections/setmycommands.md): Use this method to change the list of the bot's commands. See this manual for more details about bot commands. Returns True on success.
 - [deleteMyCommands](sections/deletemycommands.md): Use this method to delete the list of the bot's commands for the given scope and user language. After deletion, higher level commands will be shown to affected users. Returns True 
 - [getMyCommands](sections/getmycommands.md): Use this method to get the current list of the bot's commands for the given scope and user language. Returns an Array of BotCommand objects. If commands aren't set, an empty list i
@@ -430,11 +430,11 @@ Read the relevant section and follow its local links.
 - [verifyChat](sections/verifychat.md): Verifies a chat on behalf of the organization which is represented by the bot. Returns True on success.
 - [removeUserVerification](sections/removeuserverification.md): Removes verification from a user who is currently verified on behalf of the organization represented by the bot. Returns True on success.
 - [removeChatVerification](sections/removechatverification.md): Removes verification from a chat that is currently verified on behalf of the organization represented by the bot. Returns True on success.
-- [readBusinessMessage](sections/readbusinessmessage.md): Marks incoming message as read on behalf of a business account. Requires the can_read_messages business bot right. Returns True on success.
-- [deleteBusinessMessages](sections/deletebusinessmessages.md): Delete messages on behalf of a business account. Requires the can_delete_sent_messages business bot right to delete messages sent by the bot itself, or the can_delete_all_messages 
-- [setBusinessAccountName](sections/setbusinessaccountname.md): Changes the first and last name of a managed business account. Requires the can_change_name business bot right. Returns True on success.
-- [setBusinessAccountUsername](sections/setbusinessaccountusername.md): Changes the username of a managed business account. Requires the can_change_username business bot right. Returns True on success.
-- [setBusinessAccountBio](sections/setbusinessaccountbio.md): Changes the bio of a managed business account. Requires the can_change_bio business bot right. Returns True on success.
+- [readBusinessMessage](sections/readbusinessmessage.md): Marks an incoming message as read on behalf of a business account. Requires the can_read_messages business bot right. Returns True on success.
+- [deleteBusinessMessages](sections/deletebusinessmessages.md): Deletes messages on behalf of a business account. Requires the can_delete_sent_messages business bot right to delete messages sent by the bot itself, or the can_delete_all_messages
+- [setBusinessAccountName](sections/setbusinessaccountname.md): Changes the first and last name of a managed business account. Requires the can_edit_name business bot right. Returns True on success.
+- [setBusinessAccountUsername](sections/setbusinessaccountusername.md): Changes the username of a managed business account. Requires the can_edit_username business bot right. Returns True on success.
+- [setBusinessAccountBio](sections/setbusinessaccountbio.md): Changes the bio of a managed business account. Requires the can_edit_bio business bot right. Returns True on success.
 - [setBusinessAccountProfilePhoto](sections/setbusinessaccountprofilephoto.md): Changes the profile photo of a managed business account. Requires the can_edit_profile_photo business bot right. Returns True on success.
 - [removeBusinessAccountProfilePhoto](sections/removebusinessaccountprofilephoto.md): Removes the current profile photo of a managed business account. Requires the can_edit_profile_photo business bot right. Returns True on success.
 - [setBusinessAccountGiftSettings](sections/setbusinessaccountgiftsettings.md): Changes the privacy settings pertaining to incoming gifts in a managed business account. Requires the can_change_gift_settings business bot right. Returns True on success.
@@ -446,7 +446,7 @@ Read the relevant section and follow its local links.
 - [getUniqueGift](sections/getuniquegift.md): Use this method to get information about a unique gift by its name. Returns a UniqueGift object on success.
 - [convertGiftToStars](sections/convertgifttostars.md): Converts a given regular gift to Telegram Stars. Requires the can_convert_gifts_to_stars business bot right. Returns True on success.
 - [upgradeGift](sections/upgradegift.md): Upgrades a given regular gift to a unique gift. Requires the can_transfer_and_upgrade_gifts business bot right. Additionally requires the can_transfer_stars business bot right if t
-- [transferGift](sections/transfergift.md): Transfers an owned unique gift to another user. Requires the can_transfer_and_upgrade_gifts business bot right. Requires can_transfer_stars business bot right if the transfer is pa
+- [transferGift](sections/transfergift.md): Transfers an owned unique gift to another user. Requires the can_transfer_and_upgrade_gifts business bot right. Requires the can_transfer_stars business bot right if the transfer i
 - [deleteBusinessAccountGift](sections/deletebusinessaccountgift.md): Deletes a regular gift owned by a managed business account without receiving Telegram Stars for it. Requires the can_convert_gifts_to_stars business bot right. The gift can be dele
 - [postStory](sections/poststory.md): Posts a story on behalf of a managed business account. Requires the can_manage_stories business bot right. Returns Story on success.
 - [repostStory](sections/repoststory.md): Reposts a story on behalf of a business account from another business account. Both business accounts must be managed by the same bot, and the story on the source account must have
@@ -460,15 +460,15 @@ Read the relevant section and follow its local links.
 ## Updating messages
 
 - [Updating messages](sections/updating-messages.md): The following methods allow you to change an existing message in the message history instead of sending a new one with a result of an action. This is most useful for messages with 
-- [editMessageText](sections/editmessagetext.md): Use this method to edit text, rich and game messages. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned. Note t
-- [editMessageCaption](sections/editmessagecaption.md): Use this method to edit captions of messages. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned. Note that busi
-- [editMessageMedia](sections/editmessagemedia.md): Use this method to edit animation, audio, document, live photo, photo, or video messages, or to replace a text or a rich message with a media. If a message is part of a message alb
+- [editMessageText](sections/editmessagetext.md): Use this method to edit text, rich and game messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note 
+- [editMessageCaption](sections/editmessagecaption.md): Use this method to edit captions of messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that bus
+- [editMessageMedia](sections/editmessagemedia.md): Use this method to edit animation, audio, document, live photo, photo, or video messages, or to replace a text or a rich message with media. If a message is part of a message album
 - [editMessageLiveLocation](sections/editmessagelivelocation.md): Use this method to edit live location messages. A location can be edited until its live_period expires or editing is explicitly disabled by a call to stopMessageLiveLocation. On su
-- [stopMessageLiveLocation](sections/stopmessagelivelocation.md): Use this method to stop updating a live location message before live_period expires. On success, if the message is not an inline message, the edited Message is returned, otherwise 
+- [stopMessageLiveLocation](sections/stopmessagelivelocation.md): Use this method to stop updating a live location message before live_period expires. On success, if the message is not an inline message, the edited Message is returned; otherwise,
 - [editMessageChecklist](sections/editmessagechecklist.md): Use this method to edit a checklist on behalf of a connected business account. On success, the edited Message is returned.
 - [editMessageWidgetData](sections/editmessagewidgetdata.md): Use this method to edit data of a widget in a message sent by the bot or via the bot (for inline bots). Public data of a shared widget can be changed at most once per second. On su
 - [editSharedWidgetData](sections/editsharedwidgetdata.md): Use this method to edit public data of a shared widget created by the bot. A shared widget can be edited at most once per second. On success, True is returned.
-- [editMessageReplyMarkup](sections/editmessagereplymarkup.md): Use this method to edit only the reply markup of messages. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned. N
+- [editMessageReplyMarkup](sections/editmessagereplymarkup.md): Use this method to edit only the reply markup of messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. 
 - [stopPoll](sections/stoppoll.md): Use this method to stop a poll which was sent by the bot. On success, the stopped Poll is returned.
 - [editEphemeralMessageText](sections/editephemeralmessagetext.md): Use this method to edit an ephemeral text or rich message. Note that it is not guaranteed that the user will receive the message edit event, especially if they are offline. On succ
 - [editEphemeralMessageMedia](sections/editephemeralmessagemedia.md): Use this method to edit the media of an ephemeral message. Note that it is not guaranteed that the user will receive the message edit event, especially if they are offline. On succ
@@ -557,7 +557,7 @@ Read the relevant section and follow its local links.
 - [RichBlockAnchor](sections/richblockanchor.md): A block with an anchor, corresponding to the HTML tag <a> with the attribute name.
 - [RichBlockList](sections/richblocklist.md): A list of blocks, corresponding to the HTML tag <ul> or <ol> with multiple nested tags <li>.
 - [RichBlockBlockQuotation](sections/richblockblockquotation.md): A block quotation, corresponding to the HTML tag <blockquote>.
-- [RichBlockExpandableBlockQuotation](sections/richblockexpandableblockquotation.md): A block quotation, corresponding to the HTML tag <blockquote> with custom attribute "expandable".
+- [RichBlockExpandableBlockQuotation](sections/richblockexpandableblockquotation.md): A block quotation, corresponding to the HTML tag <blockquote> with the custom attribute "expandable".
 - [RichBlockPullQuotation](sections/richblockpullquotation.md): A quotation with centered text, loosely corresponding to the HTML tag <aside>.
 - [RichBlockCollage](sections/richblockcollage.md): A collage, corresponding to the custom HTML tag <tg-collage>.
 - [RichBlockSlideshow](sections/richblockslideshow.md): A slideshow, corresponding to the custom HTML tag <tg-slideshow>.
@@ -571,7 +571,7 @@ Read the relevant section and follow its local links.
 - [RichBlockPhoto](sections/richblockphoto.md): A block with a photo, corresponding to the HTML tag <img>.
 - [RichBlockVideo](sections/richblockvideo.md): A block with a video, corresponding to the HTML tag <video>.
 - [RichBlockVoiceNote](sections/richblockvoicenote.md): A block with a voice note, corresponding to the HTML tag <audio>.
-- [RichBlockThinking](sections/richblockthinking.md): A block with a “Thinking…” placeholder, corresponding to the custom HTML tag <tg-thinking>. The block may be used only in sendRichMessageDraft, therefore it can't be received in me
+- [RichBlockThinking](sections/richblockthinking.md): A block with a “Thinking…” placeholder, corresponding to the custom HTML tag <tg-thinking>. The block may be used only in sendRichMessageDraft; therefore, it can't be received in m
 - [InputRichBlockListItem](sections/inputrichblocklistitem.md): An item of a list to be sent.
 - [InputRichBlock](sections/inputrichblock.md): This object represents a block in a rich formatted message to be sent. Currently, it can be any of the following types:
 - [InputRichBlockParagraph](sections/inputrichblockparagraph.md): A text paragraph, corresponding to the HTML tag <p>.
@@ -583,7 +583,7 @@ Read the relevant section and follow its local links.
 - [InputRichBlockAnchor](sections/inputrichblockanchor.md): A block with an anchor, corresponding to the HTML tag <a> with the attribute name.
 - [InputRichBlockList](sections/inputrichblocklist.md): A list of blocks, corresponding to the HTML tag <ul> or <ol> with multiple nested tags <li>.
 - [InputRichBlockBlockQuotation](sections/inputrichblockblockquotation.md): A block quotation, corresponding to the HTML tag <blockquote>.
-- [InputRichBlockExpandableBlockQuotation](sections/inputrichblockexpandableblockquotation.md): A block quotation, corresponding to the HTML tag <blockquote> with custom attribute "expandable".
+- [InputRichBlockExpandableBlockQuotation](sections/inputrichblockexpandableblockquotation.md): A block quotation, corresponding to the HTML tag <blockquote> with the custom attribute "expandable".
 - [InputRichBlockPullQuotation](sections/inputrichblockpullquotation.md): A quotation with centered text, loosely corresponding to the HTML tag <aside>.
 - [InputRichBlockCollage](sections/inputrichblockcollage.md): A collage, corresponding to the custom HTML tag <tg-collage>.
 - [InputRichBlockSlideshow](sections/inputrichblockslideshow.md): A slideshow, corresponding to the custom HTML tag <tg-slideshow>.
@@ -597,7 +597,7 @@ Read the relevant section and follow its local links.
 - [InputRichBlockPhoto](sections/inputrichblockphoto.md): A block with a photo, corresponding to the HTML tag <img>.
 - [InputRichBlockVideo](sections/inputrichblockvideo.md): A block with a video, corresponding to the HTML tag <video>.
 - [InputRichBlockVoiceNote](sections/inputrichblockvoicenote.md): A block with a voice note, corresponding to the HTML tag <audio>.
-- [InputRichBlockThinking](sections/inputrichblockthinking.md): A block with a “Thinking…” placeholder, corresponding to the custom HTML tag <tg-thinking>. The block may be used only in sendRichMessageDraft, therefore it can't be received in me
+- [InputRichBlockThinking](sections/inputrichblockthinking.md): A block with a “Thinking…” placeholder, corresponding to the custom HTML tag <tg-thinking>. The block may be used only in sendRichMessageDraft; therefore, it can't be received in m
 
 ## Inline mode
 
@@ -607,9 +607,9 @@ Read the relevant section and follow its local links.
 - [InlineQueryResultsButton](sections/inlinequeryresultsbutton.md): This object represents a button to be shown above inline query results. You must use exactly one of the optional fields.
 - [InlineQueryResult](sections/inlinequeryresult.md): This object represents one result of an inline query. Telegram clients currently support results of the following 20 types:
 - [InlineQueryResultArticle](sections/inlinequeryresultarticle.md): Represents a link to an article or web page.
-- [InlineQueryResultPhoto](sections/inlinequeryresultphoto.md): Represents a link to a photo. By default, this photo will be sent by the user with optional caption. Alternatively, you can use input_message_content to send a message with the spe
-- [InlineQueryResultGif](sections/inlinequeryresultgif.md): Represents a link to an animated GIF file. By default, this animated GIF file will be sent by the user with optional caption. Alternatively, you can use input_message_content to se
-- [InlineQueryResultMpeg4Gif](sections/inlinequeryresultmpeg4gif.md): Represents a link to a video animation (H.264/MPEG-4 AVC video without sound). By default, this animated MPEG-4 file will be sent by the user with optional caption. Alternatively, 
+- [InlineQueryResultPhoto](sections/inlinequeryresultphoto.md): Represents a link to a photo. By default, this photo will be sent by the user with an optional caption. Alternatively, you can use input_message_content to send a message with the 
+- [InlineQueryResultGif](sections/inlinequeryresultgif.md): Represents a link to an animated GIF file. By default, this animated GIF file will be sent by the user with an optional caption. Alternatively, you can use input_message_content to
+- [InlineQueryResultMpeg4Gif](sections/inlinequeryresultmpeg4gif.md): Represents a link to a video animation (H.264/MPEG-4 AVC video without sound). By default, this animated MPEG-4 file will be sent by the user with an optional caption. Alternativel
 - [InlineQueryResultVideo](sections/inlinequeryresultvideo.md): Represents a link to a page containing an embedded video player or a video file. By default, this video file will be sent by the user with an optional caption. Alternatively, you c
 - [InlineQueryResultAudio](sections/inlinequeryresultaudio.md): Represents a link to an MP3 audio file. By default, this audio file will be sent by the user. Alternatively, you can use input_message_content to send a message with the specified 
 - [InlineQueryResultVoice](sections/inlinequeryresultvoice.md): Represents a link to a voice recording in an .OGG container encoded with OPUS. By default, this voice recording will be sent by the user. Alternatively, you can use input_message_c
@@ -681,25 +681,25 @@ Read the relevant section and follow its local links.
 - [PassportFile](sections/passportfile.md): This object represents a file uploaded to Telegram Passport. Currently all Telegram Passport files are in JPEG format when decrypted and don't exceed 10MB.
 - [EncryptedPassportElement](sections/encryptedpassportelement.md): Describes documents or other Telegram Passport elements shared with the bot by the user.
 - [EncryptedCredentials](sections/encryptedcredentials.md): Describes data required for decrypting and authenticating EncryptedPassportElement. See the Telegram Passport Documentation for a complete description of the data decryption and au
-- [setPassportDataErrors](sections/setpassportdataerrors.md): Informs a user that some of the Telegram Passport elements they provided contains errors. The user will not be able to re-submit their Passport to you until the errors are fixed (t
+- [setPassportDataErrors](sections/setpassportdataerrors.md): Informs a user that some of the Telegram Passport elements they provided contain errors. The user will not be able to re-submit their Passport to you until the errors are fixed (th
 - [PassportElementError](sections/passportelementerror.md): This object represents an error in the Telegram Passport element which was submitted that should be resolved by the user. It should be one of:
 - [PassportElementErrorDataField](sections/passportelementerrordatafield.md): Represents an issue in one of the data fields that was provided by the user. The error is considered resolved when the field's value changes.
 - [PassportElementErrorFrontSide](sections/passportelementerrorfrontside.md): Represents an issue with the front side of a document. The error is considered resolved when the file with the front side of the document changes.
-- [PassportElementErrorReverseSide](sections/passportelementerrorreverseside.md): Represents an issue with the reverse side of a document. The error is considered resolved when the file with reverse side of the document changes.
+- [PassportElementErrorReverseSide](sections/passportelementerrorreverseside.md): Represents an issue with the reverse side of a document. The error is considered resolved when the file with the reverse side of the document changes.
 - [PassportElementErrorSelfie](sections/passportelementerrorselfie.md): Represents an issue with the selfie with a document. The error is considered resolved when the file with the selfie changes.
 - [PassportElementErrorFile](sections/passportelementerrorfile.md): Represents an issue with a document scan. The error is considered resolved when the file with the document scan changes.
 - [PassportElementErrorFiles](sections/passportelementerrorfiles.md): Represents an issue with a list of scans. The error is considered resolved when the list of files containing the scans changes.
 - [PassportElementErrorTranslationFile](sections/passportelementerrortranslationfile.md): Represents an issue with one of the files that constitute the translation of a document. The error is considered resolved when the file changes.
-- [PassportElementErrorTranslationFiles](sections/passportelementerrortranslationfiles.md): Represents an issue with the translated version of a document. The error is considered resolved when a file with the document translation change.
+- [PassportElementErrorTranslationFiles](sections/passportelementerrortranslationfiles.md): Represents an issue with the translated version of a document. The error is considered resolved when a file with the document translation changes.
 - [PassportElementErrorUnspecified](sections/passportelementerrorunspecified.md): Represents an issue in an unspecified place. The error is considered resolved when new data is added.
 
 ## Games
 
 - [Games](sections/games.md): Your bot can offer users HTML5 games to play solo or to compete against each other in groups and one-on-one chats. Create games via @BotFather using the /newgame command. Please no
 - [sendGame](sections/sendgame.md): Use this method to send a game. On success, the sent Message is returned.
-- [Game](sections/game.md): This object represents a game. Use BotFather to create and edit games, their short names will act as unique identifiers.
+- [Game](sections/game.md): This object represents a game. Use BotFather to create and edit games; their short names will act as unique identifiers.
 - [CallbackGame](sections/callbackgame.md): A placeholder, currently holds no information. Use BotFather to set up your game.
-- [setGameScore](sections/setgamescore.md): Use this method to set the score of the specified user in a game message. On success, if the message is not an inline message, the Message is returned, otherwise True is returned. 
+- [setGameScore](sections/setgamescore.md): Use this method to set the score of the specified user in a game message. On success, if the message is not an inline message, the Message is returned; otherwise, True is returned.
 - [getGameHighScores](sections/getgamehighscores.md): Use this method to get data for high score tables. Will return the score of the specified user and several of their neighbors in a game. Returns an Array of GameHighScore objects.
 - [GameHighScore](sections/gamehighscore.md): This object represents one row of the high scores table for a game.
 

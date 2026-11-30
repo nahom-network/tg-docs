@@ -4,7 +4,7 @@ Source: https://core.telegram.org/bots/api#game
 
 [Documentation index](../llms.txt)
 
-This object represents a game. Use BotFather to create and edit games, their short names will act as unique identifiers.
+This object represents a game. Use BotFather to create and edit games; their short names will act as unique identifiers.
 
 | Field | Type | Description |
 | --- | --- | --- |

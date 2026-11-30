@@ -9,5 +9,5 @@ Use this method to remove a message from the list of pinned messages in a chat. 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message will be unpinned |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username` |
 | message_id | Integer | Optional | Identifier of the message to unpin. Required if *business_connection_id* is specified. If not specified, the most recent pinned message (by sending date) will be unpinned. |

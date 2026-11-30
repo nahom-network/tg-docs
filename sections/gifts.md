@@ -4,7 +4,7 @@ Source: https://core.telegram.org/bots/api#gifts
 
 [Documentation index](../llms.txt)
 
-This object represent a list of gifts.
+This object represents a list of gifts.
 
 | Field | Type | Description |
 | --- | --- | --- |

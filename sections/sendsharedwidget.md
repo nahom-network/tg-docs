@@ -4,11 +4,11 @@ Source: https://core.telegram.org/bots/api#sendsharedwidget
 
 [Documentation index](../llms.txt)
 
-Use this method to send again a shared widget created by the bot. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can't be forwarded. On success, the sent [Message](message.md) is returned.
+Use this method to resend a shared widget created by the bot. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can't be forwarded. On success, the sent [Message](message.md) is returned.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username` |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | widget_id | String | Yes | Unique identifier of the shared widget |
 | chat_data | String | Optional | Data of the widget, which is specific to the message, 0-1024 bytes |

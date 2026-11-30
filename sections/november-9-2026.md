@@ -56,4 +56,4 @@ Source: https://core.telegram.org/bots/api#november-9-2026
 - Added the type “bank_card_number” to the class [MessageEntity](messageentity.md) for bank card numbers.
 - Added the parameters *custom_description_parse_mode* and *custom_description_entities* to the methods [verifyUser](verifyuser.md) and [verifyChat](verifychat.md).
 - Added the class [PaidMessagesWaived](paidmessageswaived.md) and the field *paid_messages_waived* to the class [Message](message.md) for service messages about the sender using a link which allows sending messages without paying Telegram Stars.
-- Added the ability to create links to topics in private chats with the bot in the format `https://t.me/<bot_username>/<message_thread_id>. Such a link opens the topic only for the user in the private chat with whom the topic exists.
+- Added the ability to create links to topics in private chats with the bot in the format `https://t.me/<bot_username>/<message_thread_id>`. Such a link opens the topic only for the user in the private chat with whom the topic exists.

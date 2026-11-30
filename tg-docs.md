@@ -1,7 +1,7 @@
 ---
 title: "Telegram Bot API"
 url: "https://core.telegram.org/bots/api"
-date: "2026-11-24T09:46:37+00:00"
+date: "2026-11-30T19:31:55+00:00"
 ---
 
 > The Bot API is an HTTP-based interface created for developers keen on building bots for Telegram.  
@@ -28,7 +28,7 @@ date: "2026-11-24T09:46:37+00:00"
 
 **General**
 
-- Added the ability for bot owners to invite up to 10 users at once to private chats with the bot by pressing the link `https://t.me/botinvite/<bot_username>. The bot can send messages to the invited users.
+- Added the ability for bot owners to invite up to 10 users at once to private chats with the bot by pressing the link `https://t.me/botinvite/<bot_username>`. The bot can send messages to the invited users.
 - Added the field *inviter* to the class [WriteAccessAllowed](https://core.telegram.org/bots/api#writeaccessallowed) for service messages about users invited to the private chat with the bot by the owner of the bot.
 - Replaced the field *text* with the field *blocks* in the classes [RichBlockExpandableBlockQuotation](https://core.telegram.org/bots/api#richblockexpandableblockquotation) and [InputRichBlockExpandableBlockQuotation](https://core.telegram.org/bots/api#inputrichblockexpandableblockquotation), allowing expandable block quotations to contain arbitrary blocks.
 
@@ -86,7 +86,7 @@ date: "2026-11-24T09:46:37+00:00"
 - Added the type “bank_card_number” to the class [MessageEntity](https://core.telegram.org/bots/api#messageentity) for bank card numbers.
 - Added the parameters *custom_description_parse_mode* and *custom_description_entities* to the methods [verifyUser](https://core.telegram.org/bots/api#verifyuser) and [verifyChat](https://core.telegram.org/bots/api#verifychat).
 - Added the class [PaidMessagesWaived](https://core.telegram.org/bots/api#paidmessageswaived) and the field *paid_messages_waived* to the class [Message](https://core.telegram.org/bots/api#message) for service messages about the sender using a link which allows sending messages without paying Telegram Stars.
-- Added the ability to create links to topics in private chats with the bot in the format `https://t.me/<bot_username>/<message_thread_id>. Such a link opens the topic only for the user in the private chat with whom the topic exists.
+- Added the ability to create links to topics in private chats with the bot in the format `https://t.me/<bot_username>/<message_thread_id>`. Such a link opens the topic only for the user in the private chat with whom the topic exists.
 
 #### August 24, 2026
 
@@ -100,7 +100,7 @@ date: "2026-11-24T09:46:37+00:00"
 - Added the field *is_compact* to the classes [RichBlockTable](https://core.telegram.org/bots/api#richblocktable) and [InputRichBlockTable](https://core.telegram.org/bots/api#inputrichblocktable).
 - Added the classes [RichBlockExpandableBlockQuotation](https://core.telegram.org/bots/api#richblockexpandableblockquotation) and [InputRichBlockExpandableBlockQuotation](https://core.telegram.org/bots/api#inputrichblockexpandableblockquotation) representing a block quotation, which can be expanded or collapsed back.
 - Added the classes [RichBlockDocument](https://core.telegram.org/bots/api#richblockdocument) and [InputRichBlockDocument](https://core.telegram.org/bots/api#inputrichblockdocument), containing a file.
-- Added support for links of the form `tg://document?id= for general file uploads in rich messages.
+- Added support for links of the form `tg://document?id=` for general file uploads in rich messages.
 
 **Ephemeral messages**
 
@@ -166,11 +166,11 @@ date: "2026-11-24T09:46:37+00:00"
 
 ### Authorizing your bot
 
-Each bot is given a unique authentication token [when it is created](https://core.telegram.org/bots/features#botfather). The token looks something like `123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11, but we'll use simply **<token>** in this document instead. You can learn about obtaining tokens and generating new ones in [this document](https://core.telegram.org/bots/features#botfather).
+Each bot is given a unique authentication token [when it is created](https://core.telegram.org/bots/features#botfather). The token looks something like `123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11`, but we'll use simply **<token>** in this document instead. You can learn about obtaining tokens and generating new ones in [this document](https://core.telegram.org/bots/features#botfather).
 
 ### Making requests
 
-All queries to the Telegram Bot API must be served over HTTPS and need to be presented in this form: `https://api.telegram.org/bot<token>/METHOD_NAME. Like this for example:
+All queries to the Telegram Bot API must be served over HTTPS and need to be presented in this form: `https://api.telegram.org/bot<token>/METHOD_NAME`. Like this for example:
 
 ```
 https://api.telegram.org/bot123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11/getMe
@@ -196,7 +196,7 @@ If you're using [**webhooks**](https://core.telegram.org/bots/api#getting-update
 
 ### Using a Local Bot API Server
 
-The Bot API server source code is available at [telegram-bot-api](https://github.com/tdlib/telegram-bot-api). You can run it locally and send the requests to your own server instead of `https://api.telegram.org. If you switch to a local Bot API server, your bot will be able to:
+The Bot API server source code is available at [telegram-bot-api](https://github.com/tdlib/telegram-bot-api). You can run it locally and send the requests to your own server instead of `https://api.telegram.org`. If you switch to a local Bot API server, your bot will be able to:
 
 - Download files without a size limit.
 - Upload files up to 2000 MB.
@@ -224,7 +224,7 @@ At most **one** of the optional fields can be present in any given update.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| update_id | Integer | The update's unique identifier. Update identifiers start from a certain positive number and increase sequentially. This identifier becomes especially handy if you're using [webhooks](https://core.telegram.org/bots/api#setwebhook), since it allows you to ignore repeated updates or to restore the correct update sequence, should they get out of order. If there are no new updates for at least a week, then identifier of the next update will be chosen randomly instead of sequentially. |
+| update_id | Integer | The update's unique identifier. Update identifiers start from a certain positive number and increase sequentially. This identifier becomes especially handy if you're using [webhooks](https://core.telegram.org/bots/api#setwebhook), since it allows you to ignore repeated updates or to restore the correct update sequence, should they get out of order. If there are no new updates for at least a week, then the identifier of the next update will be chosen randomly instead of sequentially. |
 | message | [Message](https://core.telegram.org/bots/api#message) | *Optional*. New incoming message of any kind - text, photo, sticker, etc. |
 | edited_message | [Message](https://core.telegram.org/bots/api#message) | *Optional*. New version of a message that is known to the bot and was edited. This update may at times be triggered by changes to message fields that are either unavailable or not actively used by your bot. |
 | channel_post | [Message](https://core.telegram.org/bots/api#message) | *Optional*. New incoming channel post of any kind - text, photo, sticker, etc. |
@@ -234,8 +234,8 @@ At most **one** of the optional fields can be present in any given update.
 | edited_business_message | [Message](https://core.telegram.org/bots/api#message) | *Optional*. New version of a message from a connected business account |
 | deleted_business_messages | [BusinessMessagesDeleted](https://core.telegram.org/bots/api#businessmessagesdeleted) | *Optional*. Messages were deleted from a connected business account |
 | guest_message | [Message](https://core.telegram.org/bots/api#message) | *Optional*. New guest message. The bot can use the field *Message.guest_query_id* and the method [answerGuestQuery](https://core.telegram.org/bots/api#answerguestquery) to send a message in response. |
-| message_reaction | [MessageReactionUpdated](https://core.telegram.org/bots/api#messagereactionupdated) | *Optional*. A reaction to a message was changed by a user. The bot must be an administrator in the chat and must explicitly specify `"message_reaction" in the list of *allowed_updates* to receive these updates. The update isn't received for reactions set by bots. |
-| message_reaction_count | [MessageReactionCountUpdated](https://core.telegram.org/bots/api#messagereactioncountupdated) | *Optional*. Reactions to a message with anonymous reactions were changed. The bot must be an administrator in the chat and must explicitly specify `"message_reaction_count" in the list of *allowed_updates* to receive these updates. The updates are grouped and can be sent with delay up to a few minutes. |
+| message_reaction | [MessageReactionUpdated](https://core.telegram.org/bots/api#messagereactionupdated) | *Optional*. A reaction to a message was changed by a user. The bot must be an administrator in the chat and must explicitly specify `"message_reaction"` in the list of *allowed_updates* to receive these updates. The update isn't received for reactions set by bots. |
+| message_reaction_count | [MessageReactionCountUpdated](https://core.telegram.org/bots/api#messagereactioncountupdated) | *Optional*. Reactions to a message with anonymous reactions were changed. The bot must be an administrator in the chat and must explicitly specify `"message_reaction_count"` in the list of *allowed_updates* to receive these updates. The updates are grouped and can be sent with a delay of up to a few minutes. |
 | inline_query | [InlineQuery](https://core.telegram.org/bots/api#inlinequery) | *Optional*. New incoming [inline](https://core.telegram.org/bots/api#inline-mode) query |
 | chosen_inline_result | [ChosenInlineResult](https://core.telegram.org/bots/api#choseninlineresult) | *Optional*. The result of an [inline](https://core.telegram.org/bots/api#inline-mode) query that was chosen by a user and sent to their chat partner. Please see our documentation on the [feedback collecting](https://core.telegram.org/bots/inline#collecting-feedback) for details on how to enable these updates for your bot. The updates can also be enabled using the parameter *inline_feedback_share_denominator* of the method [setMySettings](https://core.telegram.org/bots/api#setmysettings). |
 | callback_query | [CallbackQuery](https://core.telegram.org/bots/api#callbackquery) | *Optional*. New incoming callback query |
@@ -244,14 +244,14 @@ At most **one** of the optional fields can be present in any given update.
 | shipping_query | [ShippingQuery](https://core.telegram.org/bots/api#shippingquery) | *Optional*. New incoming shipping query. Only for invoices with flexible price. |
 | pre_checkout_query | [PreCheckoutQuery](https://core.telegram.org/bots/api#precheckoutquery) | *Optional*. New incoming pre-checkout query. Contains full information about checkout. |
 | purchased_paid_media | [PaidMediaPurchased](https://core.telegram.org/bots/api#paidmediapurchased) | *Optional*. A user purchased paid media with a non-empty payload sent by the bot in a non-channel chat |
-| poll | [Poll](https://core.telegram.org/bots/api#poll) | *Optional*. New poll state. Bots receive only updates about manually stopped polls and polls, which are sent by the bot. |
+| poll | [Poll](https://core.telegram.org/bots/api#poll) | *Optional*. New poll state. Bots receive only updates about manually stopped polls and polls which are sent by the bot. |
 | poll_answer | [PollAnswer](https://core.telegram.org/bots/api#pollanswer) | *Optional*. A user changed their answer in a non-anonymous poll. Bots receive new votes only in polls that were sent by the bot itself. |
 | my_chat_member | [ChatMemberUpdated](https://core.telegram.org/bots/api#chatmemberupdated) | *Optional*. The bot's chat member status was updated in a chat. For private chats, this update is received only when the bot is blocked or unblocked by the user. |
-| chat_member | [ChatMemberUpdated](https://core.telegram.org/bots/api#chatmemberupdated) | *Optional*. A chat member's status was updated in a chat. The bot must be an administrator in the chat and must explicitly specify `"chat_member" in the list of *allowed_updates* to receive these updates. |
+| chat_member | [ChatMemberUpdated](https://core.telegram.org/bots/api#chatmemberupdated) | *Optional*. A chat member's status was updated in a chat. The bot must be an administrator in the chat and must explicitly specify `"chat_member"` in the list of *allowed_updates* to receive these updates. |
 | chat_join_request | [ChatJoinRequest](https://core.telegram.org/bots/api#chatjoinrequest) | *Optional*. A request to join the chat has been sent. The bot must have the *can_invite_users* administrator right in the chat to receive these updates. |
 | chat_boost | [ChatBoostUpdated](https://core.telegram.org/bots/api#chatboostupdated) | *Optional*. A chat boost was added or changed. The bot must be an administrator in the chat to receive these updates. |
 | removed_chat_boost | [ChatBoostRemoved](https://core.telegram.org/bots/api#chatboostremoved) | *Optional*. A boost was removed from a chat. The bot must be an administrator in the chat to receive these updates. |
-| managed_bot | [ManagedBotUpdated](https://core.telegram.org/bots/api#managedbotupdated) | *Optional*. A new bot was created to be managed by the bot, or token or owner of a managed bot was changed |
+| managed_bot | [ManagedBotUpdated](https://core.telegram.org/bots/api#managedbotupdated) | *Optional*. A new bot was created to be managed by the bot, or the token or owner of a managed bot was changed |
 | subscription | [BotSubscriptionUpdated](https://core.telegram.org/bots/api#botsubscriptionupdated) | *Optional*. User payment subscription has changed |
 | stopped_message_generation | [MessageGenerationStopped](https://core.telegram.org/bots/api#messagegenerationstopped) | *Optional*. A user asked the bot to stop the generation of a message |
 
@@ -263,8 +263,8 @@ Use this method to receive incoming updates using long polling ([wiki](https://e
 | --- | --- | --- | --- |
 | offset | Integer | Optional | Identifier of the first update to be returned. Must be greater by one than the highest among the identifiers of previously received updates. By default, updates starting with the earliest unconfirmed update are returned. An update is considered confirmed as soon as [getUpdates](https://core.telegram.org/bots/api#getupdates) is called with an *offset* higher than its *update_id*. The negative offset can be specified to retrieve updates starting from *-offset* update from the end of the updates queue. All previous updates will be forgotten. |
 | limit | Integer | Optional | Limits the number of updates to be retrieved. Values between 1-100 are accepted. Defaults to 100. |
-| timeout | Integer | Optional | Timeout in seconds for long polling. Defaults to 0, i.e. usual short polling. Should be positive, short polling should be used for testing purposes only. |
-| allowed_updates | Array of String | Optional | A JSON-serialized list of the update types you want your bot to receive. For example, specify `["message", "edited_channel_post", "callback_query"] to only receive updates of these types. See [Update](https://core.telegram.org/bots/api#update) for a complete list of available update types. Specify an empty list to receive all update types except *chat_member*, *message_reaction*, and *message_reaction_count* (default). If not specified, the previous setting will be used.  Please note that this parameter doesn't affect updates created before the call to getUpdates, so unwanted updates may be received for a short period of time. |
+| timeout | Integer | Optional | Timeout in seconds for long polling. Defaults to 0, i.e. usual short polling. Should be positive; short polling should be used for testing purposes only. |
+| allowed_updates | Array of String | Optional | A JSON-serialized list of the update types you want your bot to receive. For example, specify `["message", "edited_channel_post", "callback_query"]` to only receive updates of these types. See [Update](https://core.telegram.org/bots/api#update) for a complete list of available update types. Specify an empty list to receive all update types except *chat_member*, *message_reaction*, and *message_reaction_count* (default). If not specified, the previous setting will be used.  Please note that this parameter doesn't affect updates created before the call to getUpdates, so unwanted updates may be received for a short period of time. |
 
 > **Notes**  
 > **1.** This method will not work if an outgoing webhook is set up.  
@@ -272,7 +272,7 @@ Use this method to receive incoming updates using long polling ([wiki](https://e
 
 #### setWebhook
 
-Use this method to specify a URL and receive incoming updates via an outgoing webhook. Whenever there is an update for the bot, we will send an HTTPS POST request to the specified URL, containing a JSON-serialized [Update](https://core.telegram.org/bots/api#update). In case of an unsuccessful request (a request with response [HTTP status code](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes) different from `2XY), we will repeat the request and give up after a reasonable amount of attempts. Returns *True* on success.
+Use this method to specify a URL and receive incoming updates via an outgoing webhook. Whenever there is an update for the bot, we will send an HTTPS POST request to the specified URL, containing a JSON-serialized [Update](https://core.telegram.org/bots/api#update). In case of an unsuccessful request (a request with response [HTTP status code](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes) different from `2XY`), we will repeat the request and give up after a reasonable number of attempts. Returns *True* on success.
 
 If you'd like to make sure that the webhook was set by you, you can specify secret data in the parameter *secret_token*. If specified, the request will contain a header “X-Telegram-Bot-Api-Secret-Token” with the secret token as content.
 
@@ -282,13 +282,13 @@ If you'd like to make sure that the webhook was set by you, you can specify secr
 | certificate | [InputFile](https://core.telegram.org/bots/api#inputfile) | Optional | Upload your public key certificate so that the root certificate in use can be checked. See our [self-signed guide](https://core.telegram.org/bots/self-signed) for details. |
 | ip_address | String | Optional | The fixed IP address which will be used to send webhook requests instead of the IP address resolved through DNS |
 | max_connections | Integer | Optional | The maximum allowed number of simultaneous HTTPS connections to the webhook for update delivery, 1-100. Defaults to *40*. Use lower values to limit the load on your bot's server, and higher values to increase your bot's throughput. |
-| allowed_updates | Array of String | Optional | A JSON-serialized list of the update types you want your bot to receive. For example, specify `["message", "edited_channel_post", "callback_query"] to only receive updates of these types. See [Update](https://core.telegram.org/bots/api#update) for a complete list of available update types. Specify an empty list to receive all update types except *chat_member*, *message_reaction*, and *message_reaction_count* (default). If not specified, the previous setting will be used. Please note that this parameter doesn't affect updates created before the call to the setWebhook, so unwanted updates may be received for a short period of time. |
+| allowed_updates | Array of String | Optional | A JSON-serialized list of the update types you want your bot to receive. For example, specify `["message", "edited_channel_post", "callback_query"]` to only receive updates of these types. See [Update](https://core.telegram.org/bots/api#update) for a complete list of available update types. Specify an empty list to receive all update types except *chat_member*, *message_reaction*, and *message_reaction_count* (default). If not specified, the previous setting will be used. Please note that this parameter doesn't affect updates created before the call to setWebhook, so unwanted updates may be received for a short period of time. |
 | drop_pending_updates | Boolean | Optional | Pass *True* to drop all pending updates |
-| secret_token | String | Optional | A secret token to be sent in a header “X-Telegram-Bot-Api-Secret-Token” in every webhook request, 1-256 characters. Only characters `A-Z, `a-z, `0-9, `_ and `- are allowed. The header is useful to ensure that the request comes from a webhook set by you. |
+| secret_token | String | Optional | A secret token to be sent in a header “X-Telegram-Bot-Api-Secret-Token” in every webhook request, 1-256 characters. Only characters `A-Z`, `a-z`, `0-9`, `_` and `-` are allowed. The header is useful to ensure that the request comes from a webhook set by you. |
 
 > **Notes**  
 > **1.** You will not be able to receive updates using [getUpdates](https://core.telegram.org/bots/api#getupdates) for as long as an outgoing webhook is set up.  
-> **2.** To use a self-signed certificate, you need to upload your [public key certificate](https://core.telegram.org/bots/self-signed) using *certificate* parameter. Please upload as InputFile, sending a String will not work.  
+> **2.** To use a self-signed certificate, you need to upload your [public key certificate](https://core.telegram.org/bots/self-signed) using the *certificate* parameter. Please upload it as InputFile; sending a String will not work.  
 > **3.** Ports currently supported *for webhooks*: **443, 80, 88, 8443**.
 >
 > If you're having any trouble setting up webhooks, please check out this [amazing guide to webhooks](https://core.telegram.org/bots/webhooks).
@@ -303,7 +303,7 @@ Use this method to remove webhook integration if you decide to switch back to [g
 
 #### getWebhookInfo
 
-Use this method to get current webhook status. Requires no parameters. On success, returns a [WebhookInfo](https://core.telegram.org/bots/api#webhookinfo) object. If the bot is using [getUpdates](https://core.telegram.org/bots/api#getupdates), will return an object with the *url* field empty.
+Use this method to get the current webhook status. Requires no parameters. On success, returns a [WebhookInfo](https://core.telegram.org/bots/api#webhookinfo) object. If the bot is using [getUpdates](https://core.telegram.org/bots/api#getupdates), it will return an object with the *url* field empty.
 
 #### WebhookInfo
 
@@ -323,11 +323,11 @@ Describes the current status of a webhook.
 
 ### Available types
 
-All types used in the Bot API responses are represented as JSON-objects.
+All types used in the Bot API responses are represented as JSON objects.
 
 It is safe to use 32-bit signed integers for storing all **Integer** fields unless otherwise noted.
 
-> **Optional** fields may be not returned when irrelevant.
+> **Optional** fields may not be returned when irrelevant.
 
 #### BotFullInfo
 
@@ -335,7 +335,7 @@ This object contains full information about the bot itself.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| id | Integer | Unique identifier for this bot. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier. |
+| id | Integer | Unique identifier for this bot. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier. |
 | is_bot | True | Always *True* |
 | first_name | String | Bot's first name |
 | username | String | *Optional*. Bot's username |
@@ -360,7 +360,7 @@ This object represents a Telegram user or bot.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| id | Integer | Unique identifier for this user or bot. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier. |
+| id | Integer | Unique identifier for this user or bot. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier. |
 | is_bot | Boolean | *True*, if this user is a bot |
 | first_name | String | User's or bot's first name |
 | last_name | String | *Optional*. User's or bot's last name |
@@ -375,7 +375,7 @@ This object represents a chat.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| id | Integer | Unique identifier for this chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier. |
+| id | Integer | Unique identifier for this chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier. |
 | type | String | Type of the chat, can be either “private”, “group”, “supergroup” or “channel” |
 | title | String | *Optional*. Title, for supergroups, channels and group chats |
 | username | String | *Optional*. Username, for private chats, supergroups and channels if available |
@@ -390,7 +390,7 @@ This object contains full information about a chat.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| id | Integer | Unique identifier for this chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier. |
+| id | Integer | Unique identifier for this chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier. |
 | type | String | Type of the chat, can be either “private”, “group”, “supergroup” or “channel” |
 | title | String | *Optional*. Title, for supergroups, channels and group chats |
 | username | String | *Optional*. Username, for private chats, supergroups and channels if available |
@@ -415,7 +415,7 @@ This object contains full information about a chat.
 | emoji_status_custom_emoji_id | String | *Optional*. Custom emoji identifier of the emoji status of the chat or the other party in a private chat |
 | emoji_status_expiration_date | Integer | *Optional*. Expiration date of the emoji status of the chat or the other party in a private chat, in Unix time, if any |
 | bio | String | *Optional*. Bio of the other party in a private chat |
-| has_private_forwards | True | *Optional*. *True*, if privacy settings of the other party in the private chat allows to use `tg://user?id=<user_id> links only in chats with the user |
+| has_private_forwards | True | *Optional*. *True*, if the privacy settings of the other party in the private chat allow using `tg://user?id=<user_id>` links only in chats with the user |
 | has_restricted_voice_and_video_messages | True | *Optional*. *True*, if the privacy settings of the other party restrict sending voice and video note messages in the private chat |
 | join_to_send_messages | True | *Optional*. *True*, if users need to join the supergroup before they can send messages |
 | join_by_request | True | *Optional*. *True*, if all users directly joining the supergroup without using an invite link need to be approved by supergroup administrators |
@@ -435,7 +435,7 @@ This object contains full information about a chat.
 | sticker_set_name | String | *Optional*. For supergroups, name of the group sticker set |
 | can_set_sticker_set | True | *Optional*. *True*, if the bot can change the group sticker set |
 | custom_emoji_sticker_set_name | String | *Optional*. For supergroups, the name of the group's custom emoji sticker set. Custom emoji from this set can be used by all users and bots in the group. |
-| linked_chat_id | Integer | *Optional*. Unique identifier for the linked chat, i.e. the discussion group identifier for a channel and vice versa; for supergroups and channel chats. This identifier may be greater than 32 bits and some programming languages may have difficulty/silent defects in interpreting it. But it is smaller than 52 bits, so a signed 64 bit integer or double-precision float type are safe for storing this identifier. |
+| linked_chat_id | Integer | *Optional*. Unique identifier for the linked chat, i.e. the discussion group identifier for a channel and vice versa; for supergroups and channel chats. This identifier may be greater than 32 bits and some programming languages may have difficulty/silent defects in interpreting it. But it is smaller than 52 bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier. |
 | location | [ChatLocation](https://core.telegram.org/bots/api#chatlocation) | *Optional*. For supergroups, the location to which the supergroup is connected |
 | rating | [UserRating](https://core.telegram.org/bots/api#userrating) | *Optional*. For private chats, the rating of the user if any |
 | first_profile_audio | [Audio](https://core.telegram.org/bots/api#audio) | *Optional*. For private chats, the first audio added to the profile of the user |
@@ -519,14 +519,14 @@ This object represents a message.
 | chat_owner_left | [ChatOwnerLeft](https://core.telegram.org/bots/api#chatownerleft) | *Optional*. Service message: chat owner has left |
 | chat_owner_changed | [ChatOwnerChanged](https://core.telegram.org/bots/api#chatownerchanged) | *Optional*. Service message: chat owner has changed |
 | new_chat_title | String | *Optional*. A chat title was changed to this value |
-| new_chat_photo | Array of [PhotoSize](https://core.telegram.org/bots/api#photosize) | *Optional*. A chat photo was change to this value |
+| new_chat_photo | Array of [PhotoSize](https://core.telegram.org/bots/api#photosize) | *Optional*. A chat photo was changed to this value |
 | delete_chat_photo | True | *Optional*. Service message: the chat photo was deleted |
 | group_chat_created | True | *Optional*. Service message: the group has been created |
-| supergroup_chat_created | True | *Optional*. Service message: the supergroup has been created. This field can't be received in a message coming through updates, because bot can't be a member of a supergroup when it is created. It can only be found in reply_to_message if someone replies to a very first message in a directly created supergroup. |
-| channel_chat_created | True | *Optional*. Service message: the channel has been created. This field can't be received in a message coming through updates, because bot can't be a member of a channel when it is created. It can only be found in reply_to_message if someone replies to a very first message in a channel. |
+| supergroup_chat_created | True | *Optional*. Service message: the supergroup has been created. This field can't be received in a message coming through updates, because a bot can't be a member of a supergroup when it is created. It can only be found in reply_to_message if someone replies to the very first message in a directly created supergroup. |
+| channel_chat_created | True | *Optional*. Service message: the channel has been created. This field can't be received in a message coming through updates, because a bot can't be a member of a channel when it is created. It can only be found in reply_to_message if someone replies to the very first message in a channel. |
 | message_auto_delete_timer_changed | [MessageAutoDeleteTimerChanged](https://core.telegram.org/bots/api#messageautodeletetimerchanged) | *Optional*. Service message: auto-delete timer settings changed in the chat |
-| migrate_to_chat_id | Integer | *Optional*. The group has been migrated to a supergroup with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier. |
-| migrate_from_chat_id | Integer | *Optional*. The supergroup has been migrated from a group with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier. |
+| migrate_to_chat_id | Integer | *Optional*. The group has been migrated to a supergroup with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier. |
+| migrate_from_chat_id | Integer | *Optional*. The supergroup has been migrated from a group with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier. |
 | pinned_message | [MaybeInaccessibleMessage](https://core.telegram.org/bots/api#maybeinaccessiblemessage) | *Optional*. Specified message was pinned. Note that the [Message](https://core.telegram.org/bots/api#message) object in this field will not contain further *reply_to_message* fields even if it itself is a reply. |
 | invoice | [Invoice](https://core.telegram.org/bots/api#invoice) | *Optional*. Message is an invoice for a [payment](https://core.telegram.org/bots/api#payments), information about the invoice. [More about payments »](https://core.telegram.org/bots/api#payments) |
 | successful_payment | [SuccessfulPayment](https://core.telegram.org/bots/api#successfulpayment) | *Optional*. Message is a service message about a successful payment, information about the payment. [More about payments »](https://core.telegram.org/bots/api#payments) |
@@ -574,7 +574,7 @@ This object represents a message.
 | video_chat_ended | [VideoChatEnded](https://core.telegram.org/bots/api#videochatended) | *Optional*. Service message: video chat ended |
 | video_chat_participants_invited | [VideoChatParticipantsInvited](https://core.telegram.org/bots/api#videochatparticipantsinvited) | *Optional*. Service message: new participants invited to a video chat |
 | web_app_data | [WebAppData](https://core.telegram.org/bots/api#webappdata) | *Optional*. Service message: data sent by a Web App |
-| reply_markup | [InlineKeyboardMarkup](https://core.telegram.org/bots/api#inlinekeyboardmarkup) | *Optional*. [Inline keyboard](https://core.telegram.org/bots/features#inline-keyboards) attached to the message. `login_url buttons are represented as ordinary `url buttons. |
+| reply_markup | [InlineKeyboardMarkup](https://core.telegram.org/bots/api#inlinekeyboardmarkup) | *Optional*. [Inline keyboard](https://core.telegram.org/bots/features#inline-keyboards) attached to the message. `login_url` buttons are represented as ordinary `url` buttons. |
 
 #### MessageId
 
@@ -582,7 +582,7 @@ This object represents a unique message identifier.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| message_id | Integer | Unique message identifier. In specific instances (e.g., message containing a video sent to a big chat), the server might automatically schedule a message instead of sending it immediately. In such cases, this field will be 0 and the relevant message will be unusable until it is actually sent. |
+| message_id | Integer | Unique message identifier. In specific instances (e.g., a message containing a video sent to a big chat), the server might automatically schedule a message instead of sending it immediately. In such cases, this field will be 0 and the relevant message will be unusable until it is actually sent. |
 
 #### InaccessibleMessage
 
@@ -607,10 +607,10 @@ This object represents one special entity in a text message. For example, hashta
 
 | Field | Type | Description |
 | --- | --- | --- |
-| type | String | Type of the entity. Currently, can be “mention” (`@username), “hashtag” (`#hashtag or `#hashtag@chatusername), “cashtag” (`$USD or `$USD@chatusername), “bot_command” (`/start@jobs_bot), “url” (`https://telegram.org), “email” (`do-not-reply@telegram.org), “phone_number” (`+1-212-555-0123), “bank_card_number” (bank card number), “ton_address” (address in the TON blockchain), “bold” (**bold text**), “italic” (*italic text*), “underline” (underlined text), “strikethrough” (strikethrough text), “spoiler” (spoiler message), “blockquote” (block quotation), “expandable_blockquote” (collapsed-by-default block quotation), “code” (monowidth string), “pre” (monowidth block), “text_link” (for clickable text URLs), “text_mention” (for users [without usernames](https://telegram.org/blog/edit#new-mentions)), “custom_emoji” (for inline custom emoji stickers), or “date_time” (for formatted date and time). |
+| type | String | Type of the entity. Currently, can be “mention” (`@username`), “hashtag” (`#hashtag` or `#hashtag@chatusername`), “cashtag” (`$USD` or `$USD@chatusername`), “bot_command” (`/start@jobs_bot`), “url” (`https://telegram.org`), “email” (`do-not-reply@telegram.org`), “phone_number” (`+1-212-555-0123`), “bank_card_number” (bank card number), “ton_address” (address in the TON blockchain), “bold” (**bold text**), “italic” (*italic text*), “underline” (underlined text), “strikethrough” (strikethrough text), “spoiler” (spoiler message), “blockquote” (block quotation), “expandable_blockquote” (collapsed-by-default block quotation), “code” (monowidth string), “pre” (monowidth block), “text_link” (for clickable text URLs), “text_mention” (for users [without usernames](https://telegram.org/blog/edit#new-mentions)), “custom_emoji” (for inline custom emoji stickers), or “date_time” (for formatted date and time). |
 | offset | Integer | Offset in [UTF-16 code units](https://core.telegram.org/api/entities#entity-length) to the start of the entity |
 | length | Integer | Length of the entity in [UTF-16 code units](https://core.telegram.org/api/entities#entity-length) |
-| url | String | *Optional*. For “text_link” only, URL that will be opened after user taps on the text |
+| url | String | *Optional*. For “text_link” only, URL that will be opened after the user taps on the text |
 | user | [User](https://core.telegram.org/bots/api#user) | *Optional*. For “text_mention” only, the mentioned user |
 | language | String | *Optional*. For “pre” only, the programming language of the entity text |
 | custom_emoji_id | String | *Optional*. For “custom_emoji” only, unique identifier of the custom emoji. Use [getCustomEmojiStickers](https://core.telegram.org/bots/api#getcustomemojistickers) to get full information about the sticker. |
@@ -670,18 +670,20 @@ Describes reply parameters for the message that is being sent.
 | Field | Type | Description |
 | --- | --- | --- |
 | message_id | Integer | *Optional*. Identifier of the message that will be replied to in the current chat, or in the chat *chat_id* if it is specified. Required if *ephemeral_message_id* isn't specified. |
-| chat_id | Integer or String | *Optional*. If the message to be replied to is from a different chat, unique identifier for the chat or username of the bot, supergroup, or channel in the format `@username. Not supported for messages sent on behalf of a business account, messages from channel direct messages chats and ephemeral messages. |
+| chat_id | Integer or String | *Optional*. If the message to be replied to is from a different chat, unique identifier for the chat or username of the bot, supergroup, or channel in the format `@username`. Not supported for messages sent on behalf of a business account, messages from channel direct messages chats and ephemeral messages. |
 | ephemeral_message_id | Integer | *Optional*. Identifier of the incoming ephemeral message that will be replied to in the current chat. A reply to an ephemeral message must itself be an ephemeral message. An ephemeral message may only be replied to within 15 seconds of being sent. Required if *message_id* isn't specified. |
 | allow_sending_without_reply | Boolean | *Optional*. Pass *True* if the message should be sent even if the specified message to be replied to is not found. Always *False* for replies in another chat or forum topic, and sent ephemeral messages. Always *True* for messages sent on behalf of a business account. |
 | quote | String | *Optional*. Quoted part of the message to be replied to; 0-1024 characters after entities parsing. The quote must be an exact substring of the message to be replied to, including *bold*, *italic*, *underline*, *strikethrough*, *spoiler*, *custom_emoji*, and *date_time* entities. The message will fail to send if the quote isn't found in the original message. Ignored for ephemeral messages. |
 | quote_parse_mode | String | *Optional*. Mode for parsing entities in the quote. See [formatting options](https://core.telegram.org/bots/api#formatting-options) for more details. |
 | quote_entities | Array of [MessageEntity](https://core.telegram.org/bots/api#messageentity) | *Optional*. A JSON-serialized list of special entities that appear in the quote. It can be specified instead of *quote_parse_mode*. |
-| quote_rich_texts | Array of [RichText](https://core.telegram.org/bots/api#richtext) | *Optional*. A JSON-serialized list of quoted parts of the [rich message](https://core.telegram.org/bots/api#richmessage) to be replied to. Must contain one element for each quoted text of the message in the order of their appearance. Each of the following is a separate quoted text: the text of a paragraph, a heading, a preformatted block, a footer, or a mathematical expression; the text and the credit of a block quotation or a pull quotation; the summary of a details block; the caption and each cell of a table; the text and the credit of a caption of a media block, a collage, a slideshow, or a map. Texts of blocks nested in lists, block quotations, details, collages, and slideshows are separate quoted texts too. The first and the last elements can contain only a part of the corresponding text; all other elements must contain the whole text. Formatting of the quoted parts must be kept, and rich texts must be nested in the same way as in the message received from the server. Mathematical expressions must be quoted entirely. Buttons in [RichBlockButtons](https://core.telegram.org/bots/api#richblockbuttons), anchors and dividers can't be quoted. Up to 32 quoted texts with total length up to 1024 characters can be specified. Only plain text, [RichTextBold](https://core.telegram.org/bots/api#richtextbold), [RichTextItalic](https://core.telegram.org/bots/api#richtextitalic), [RichTextUnderline](https://core.telegram.org/bots/api#richtextunderline), [RichTextStrikethrough](https://core.telegram.org/bots/api#richtextstrikethrough), [RichTextSpoiler](https://core.telegram.org/bots/api#richtextspoiler), [RichTextSubscript](https://core.telegram.org/bots/api#richtextsubscript), [RichTextSuperscript](https://core.telegram.org/bots/api#richtextsuperscript), [RichTextDateTime](https://core.telegram.org/bots/api#richtextdatetime), [RichTextCustomEmoji](https://core.telegram.org/bots/api#richtextcustomemoji), [RichTextMathematicalExpression](https://core.telegram.org/bots/api#richtextmathematicalexpression), and arrays of them are kept in the quote; other rich text types are replaced with their text. If non-empty, then *quote*, *quote_parse_mode* and *quote_entities* are ignored. |
+| quote_rich_texts | Array of [RichText](https://core.telegram.org/bots/api#richtext) | *Optional*. A JSON-serialized list of quoted parts of the [rich message](https://core.telegram.org/bots/api#richmessage) to be replied to. Must contain one element for each quoted text of the message in the order of their appearance. Each of the following is a separate quoted text: the text of a paragraph, a heading, a preformatted block, a footer, or a mathematical expression; the text and the credit of a block quotation or a pull quotation; the summary of a details block; the caption and each cell of a table; the text and the credit of a caption of a media block, a collage, a slideshow, or a map. Texts of blocks nested in lists, block quotations, details, collages, and slideshows are separate quoted texts too. The first and the last elements can contain only a part of the corresponding text; all other elements must contain the whole text. Formatting of the quoted parts must be kept, and rich texts must be nested in the same way as in the message received from the server. Mathematical expressions must be quoted entirely. Buttons in [RichBlockButtons](https://core.telegram.org/bots/api#richblockbuttons), anchors and dividers can't be quoted. Up to 32 quoted texts with a total length of up to 1024 characters can be specified. Only plain text, [RichTextBold](https://core.telegram.org/bots/api#richtextbold), [RichTextItalic](https://core.telegram.org/bots/api#richtextitalic), [RichTextUnderline](https://core.telegram.org/bots/api#richtextunderline), [RichTextStrikethrough](https://core.telegram.org/bots/api#richtextstrikethrough), [RichTextSpoiler](https://core.telegram.org/bots/api#richtextspoiler), [RichTextSubscript](https://core.telegram.org/bots/api#richtextsubscript), [RichTextSuperscript](https://core.telegram.org/bots/api#richtextsuperscript), [RichTextDateTime](https://core.telegram.org/bots/api#richtextdatetime), [RichTextCustomEmoji](https://core.telegram.org/bots/api#richtextcustomemoji), [RichTextMathematicalExpression](https://core.telegram.org/bots/api#richtextmathematicalexpression), and arrays of them are kept in the quote; other rich text types are replaced with their text. If non-empty, then *quote*, *quote_parse_mode* and *quote_entities* are ignored. |
 | quote_position | Integer | *Optional*. Position of the quote in the original message in UTF-16 code units. For quotes from rich messages, it is the position in the text formed by joining plain texts of all quotable texts of the message, separated by line feeds. |
 | checklist_task_id | Integer | *Optional*. Identifier of the specific checklist task to be replied to |
 | poll_option_id | String | *Optional*. Persistent identifier of the specific poll option to be replied to |
 
 #### EphemeralMessageParameters
+
+Describes the parameters of an ephemeral message to be sent.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -767,7 +769,7 @@ This object represents an animation file (GIF or H.264/MPEG-4 AVC video without 
 | thumbnail | [PhotoSize](https://core.telegram.org/bots/api#photosize) | *Optional*. Animation thumbnail as defined by the sender |
 | file_name | String | *Optional*. Original animation filename as defined by the sender |
 | mime_type | String | *Optional*. MIME type of the file as defined by the sender |
-| file_size | Integer | *Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value. |
+| file_size | Integer | *Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value. |
 
 #### Audio
 
@@ -782,7 +784,7 @@ This object represents an audio file to be treated as music by the Telegram clie
 | title | String | *Optional*. Title of the audio as defined by the sender or by audio tags |
 | file_name | String | *Optional*. Original filename as defined by the sender |
 | mime_type | String | *Optional*. MIME type of the file as defined by the sender |
-| file_size | Integer | *Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value. |
+| file_size | Integer | *Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value. |
 | thumbnail | [PhotoSize](https://core.telegram.org/bots/api#photosize) | *Optional*. Thumbnail of the album cover to which the music file belongs |
 
 #### Document
@@ -796,7 +798,7 @@ This object represents a general file (as opposed to [photos](https://core.teleg
 | thumbnail | [PhotoSize](https://core.telegram.org/bots/api#photosize) | *Optional*. Document thumbnail as defined by the sender |
 | file_name | String | *Optional*. Original filename as defined by the sender |
 | mime_type | String | *Optional*. MIME type of the file as defined by the sender |
-| file_size | Integer | *Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value. |
+| file_size | Integer | *Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value. |
 
 #### LivePhoto
 
@@ -805,13 +807,13 @@ This object represents a live photo.
 | Field | Type | Description |
 | --- | --- | --- |
 | photo | Array of [PhotoSize](https://core.telegram.org/bots/api#photosize) | *Optional*. Available sizes of the corresponding static photo |
-| file_id | String | Identifier for the video file which can be used to download or reuse the file |
-| file_unique_id | String | Unique identifier for the video file which is supposed to be the same over time and for different bots. Can't be used to download or reuse the file. |
+| file_id | String | Identifier for the video file, which can be used to download or reuse the file |
+| file_unique_id | String | Unique identifier for the video file, which is supposed to be the same over time and for different bots. Can't be used to download or reuse the file. |
 | width | Integer | Video width as defined by the sender |
 | height | Integer | Video height as defined by the sender |
 | duration | Integer | Duration of the video in seconds as defined by the sender |
 | mime_type | String | *Optional*. MIME type of the file as defined by the sender |
-| file_size | Integer | *Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value. |
+| file_size | Integer | *Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value. |
 
 #### Story
 
@@ -833,7 +835,7 @@ This object represents a video file of a specific quality.
 | width | Integer | Video width |
 | height | Integer | Video height |
 | codec | String | Codec that was used to encode the video, for example, “h264”, “h265”, or “av01” |
-| file_size | Integer | *Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value. |
+| file_size | Integer | *Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value. |
 
 #### Video
 
@@ -852,7 +854,7 @@ This object represents a video file.
 | qualities | Array of [VideoQuality](https://core.telegram.org/bots/api#videoquality) | *Optional*. List of available qualities of the video |
 | file_name | String | *Optional*. Original filename as defined by the sender |
 | mime_type | String | *Optional*. MIME type of the file as defined by the sender |
-| file_size | Integer | *Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value. |
+| file_size | Integer | *Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value. |
 
 #### VideoNote
 
@@ -877,7 +879,7 @@ This object represents a voice note.
 | file_unique_id | String | Unique identifier for this file, which is supposed to be the same over time and for different bots. Can't be used to download or reuse the file. |
 | duration | Integer | Duration of the audio in seconds as defined by the sender |
 | mime_type | String | *Optional*. MIME type of the file as defined by the sender |
-| file_size | Integer | *Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value. |
+| file_size | Integer | *Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value. |
 
 #### Widget
 
@@ -957,7 +959,7 @@ This object represents a phone contact.
 | phone_number | String | Contact's phone number |
 | first_name | String | Contact's first name |
 | last_name | String | *Optional*. Contact's last name |
-| user_id | Integer | *Optional*. Contact's user identifier in Telegram. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier. |
+| user_id | Integer | *Optional*. Contact's user identifier in Telegram. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier. |
 | vcard | String | *Optional*. Additional data about the contact in the form of a [vCard](https://en.wikipedia.org/wiki/VCard) |
 
 #### Dice
@@ -1073,8 +1075,8 @@ This object contains information about a poll.
 | is_anonymous | Boolean | *True*, if the poll is anonymous |
 | type | String | Poll type, currently can be “regular” or “quiz” |
 | allows_multiple_answers | Boolean | *True*, if the poll allows multiple answers |
-| allows_revoting | Boolean | *True*, if the poll allows to change the chosen answer options |
-| members_only | Boolean | *True* if voting is limited to users who have been members of the chat where the poll was originally sent for more than 24 hours |
+| allows_revoting | Boolean | *True*, if the poll allows changing the chosen answer options |
+| members_only | Boolean | *True*, if voting is limited to users who have been members of the chat where the poll was originally sent for more than 24 hours |
 | country_codes | Array of String | *Optional*. A list of two-letter [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country codes indicating the countries from which users can vote in the poll. The country code “FT” is used for users with anonymous numbers. If omitted, then users from any country can participate in the poll. |
 | correct_option_ids | Array of Integer | *Optional*. Array of 0-based identifiers of the correct answer options. Available only for polls in quiz mode which are closed or were sent (not forwarded) by the bot or to the private chat with the bot. |
 | explanation | String | *Optional*. Text that is shown when a user chooses an incorrect answer or taps on the lamp icon in a quiz-style poll, 0-200 characters |
@@ -1145,7 +1147,7 @@ This object represents a point on the map.
 | longitude | Float | Longitude as defined by the sender |
 | horizontal_accuracy | Float | *Optional*. The radius of uncertainty for the location, measured in meters; 0-1500 |
 | live_period | Integer | *Optional*. Time relative to the message sending date, during which the location can be updated; in seconds. For active live locations only. |
-| heading | Integer | *Optional*. The direction in which user is moving, in degrees; 1-360. For active live locations only. |
+| heading | Integer | *Optional*. The direction in which the user is moving, in degrees; 1-360. For active live locations only. |
 | proximity_alert_radius | Integer | *Optional*. The maximum distance for proximity alerts about approaching another chat member, in meters. For sent live locations only. |
 
 #### Venue
@@ -1204,7 +1206,7 @@ This object contains information about the creation, token update, or owner upda
 | Field | Type | Description |
 | --- | --- | --- |
 | user | [User](https://core.telegram.org/bots/api#user) | User that created the bot |
-| bot | [User](https://core.telegram.org/bots/api#user) | Information about the bot. Token of the bot can be fetched using the method [getManagedBotToken](https://core.telegram.org/bots/api#getmanagedbottoken). |
+| bot | [User](https://core.telegram.org/bots/api#user) | Information about the bot. The token of the bot can be fetched using the method [getManagedBotToken](https://core.telegram.org/bots/api#getmanagedbottoken). |
 
 #### BotSubscriptionUpdated
 
@@ -1423,11 +1425,11 @@ This object represents a service message about a forum topic reopened in the cha
 
 #### GeneralForumTopicHidden
 
-This object represents a service message about General forum topic hidden in the chat. Currently holds no information.
+This object represents a service message about the General forum topic hidden in the chat. Currently holds no information.
 
 #### GeneralForumTopicUnhidden
 
-This object represents a service message about General forum topic unhidden in the chat. Currently holds no information.
+This object represents a service message about the General forum topic unhidden in the chat. Currently holds no information.
 
 #### SharedUser
 
@@ -1457,7 +1459,7 @@ This object contains information about a chat that was shared with the bot using
 | Field | Type | Description |
 | --- | --- | --- |
 | request_id | Integer | Identifier of the request |
-| chat_id | Integer | Identifier of the shared chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier. The bot may not have access to the chat and could be unable to use this identifier, unless the chat is already known to the bot by some other means. |
+| chat_id | Integer | Identifier of the shared chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier. The bot may not have access to the chat and could be unable to use this identifier, unless the chat is already known to the bot by some other means. |
 | title | String | *Optional*. Title of the chat, if the title was requested by the bot |
 | username | String | *Optional*. Username of the chat, if the username was requested by the bot and available |
 | photo | Array of [PhotoSize](https://core.telegram.org/bots/api#photosize) | *Optional*. Available sizes of the chat photo, if the photo was requested by the bot |
@@ -1471,7 +1473,7 @@ This object represents a service message about a user allowing a bot to write me
 | from_request | Boolean | *Optional*. *True*, if the access was granted after the user accepted an explicit request from a Web App sent by the method [requestWriteAccess](https://core.telegram.org/bots/webapps#initializing-mini-apps) |
 | web_app_name | String | *Optional*. Name of the Web App, if the access was granted when the Web App was launched from a link |
 | from_attachment_menu | Boolean | *Optional*. *True*, if the access was granted when the bot was added to the attachment or side menu |
-| inviter | [User](https://core.telegram.org/bots/api#user) | *Optional*. The owner of the bot, if the access was granted when the owner invited the user to the private chat with the bot. Bot owners can invite up to 10 users at once by pressing the link `https://t.me/botinvite/<bot_username>. |
+| inviter | [User](https://core.telegram.org/bots/api#user) | *Optional*. The owner of the bot, if the access was granted when the owner invited the user to the private chat with the bot. Bot owners can invite up to 10 users at once by pressing the link `https://t.me/botinvite/<bot_username>`. |
 
 #### VideoChatScheduled
 
@@ -1597,10 +1599,10 @@ This object represents a message about a scheduled giveaway.
 | --- | --- | --- |
 | chats | Array of [Chat](https://core.telegram.org/bots/api#chat) | The list of chats which the user must join to participate in the giveaway |
 | winners_selection_date | Integer | Point in time (Unix timestamp) when winners of the giveaway will be selected |
-| winner_count | Integer | The number of users which are supposed to be selected as winners of the giveaway |
+| winner_count | Integer | The number of users who are supposed to be selected as winners of the giveaway |
 | only_new_members | True | *Optional*. *True*, if only users who join the chats after the giveaway started should be eligible to win |
 | has_public_winners | True | *Optional*. *True*, if the list of giveaway winners will be visible to everyone |
-| prize_description | String | *Optional*. Description of additional giveaway prize |
+| prize_description | String | *Optional*. Description of an additional giveaway prize |
 | country_codes | Array of String | *Optional*. A list of two-letter [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country codes indicating the countries from which eligible users for the giveaway must come. If empty, then all users can participate in the giveaway. Users with a phone number that was bought on Fragment can always participate in giveaways. |
 | prize_star_count | Integer | *Optional*. The number of Telegram Stars to be split between giveaway winners; for Telegram Star giveaways only |
 | premium_subscription_month_count | Integer | *Optional*. The number of months the Telegram Premium subscription won from the giveaway will be active for; for Telegram Premium giveaways only |
@@ -1622,7 +1624,7 @@ This object represents a message about the completion of a giveaway with public 
 | unclaimed_prize_count | Integer | *Optional*. Number of undistributed prizes |
 | only_new_members | True | *Optional*. *True*, if only users who had joined the chats after the giveaway started were eligible to win |
 | was_refunded | True | *Optional*. *True*, if the giveaway was canceled because the payment for it was refunded |
-| prize_description | String | *Optional*. Description of additional giveaway prize |
+| prize_description | String | *Optional*. Description of an additional giveaway prize |
 
 #### GiveawayCompleted
 
@@ -1673,7 +1675,7 @@ Contains parameters of a post that is being suggested by the bot.
 | Field | Type | Description |
 | --- | --- | --- |
 | price | [SuggestedPostPrice](https://core.telegram.org/bots/api#suggestedpostprice) | *Optional*. Proposed price for the post. If the field is omitted, then the post is unpaid. |
-| send_date | Integer | *Optional*. Proposed send date of the post. If specified, then the date must be between 300 second and 2678400 seconds (30 days) in the future. If the field is omitted, then the post can be published at any time within 30 days at the sole discretion of the user who approves it. |
+| send_date | Integer | *Optional*. Proposed send date of the post. If specified, then the date must be between 300 seconds and 2678400 seconds (30 days) in the future. If the field is omitted, then the post can be published at any time within 30 days at the sole discretion of the user who approves it. |
 
 #### DirectMessagesTopic
 
@@ -1681,12 +1683,12 @@ Describes a topic of a direct messages chat.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| topic_id | Integer | Unique identifier of the topic. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier. |
+| topic_id | Integer | Unique identifier of the topic. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier. |
 | user | [User](https://core.telegram.org/bots/api#user) | *Optional*. Information about the user that created the topic. Currently, it is always present. |
 
 #### UserProfilePhotos
 
-This object represent a user's profile pictures.
+This object represents a user's profile pictures.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -1704,7 +1706,7 @@ This object represents the audios displayed on a user's profile.
 
 #### File
 
-This object represents a file ready to be downloaded. The file can be downloaded via the link `https://api.telegram.org/file/bot<token>/<file_path>. It is guaranteed that the link will be valid for at least 1 hour. When the link expires, a new one can be requested by calling [getFile](https://core.telegram.org/bots/api#getfile).
+This object represents a file ready to be downloaded. The file can be downloaded via the link `https://api.telegram.org/file/bot<token>/<file_path>`. It is guaranteed that the link will be valid for at least 1 hour. When the link expires, a new one can be requested by calling [getFile](https://core.telegram.org/bots/api#getfile).
 
 > The maximum file size to download is 20 MB
 
@@ -1712,8 +1714,8 @@ This object represents a file ready to be downloaded. The file can be downloaded
 | --- | --- | --- |
 | file_id | String | Identifier for this file, which can be used to download or reuse the file |
 | file_unique_id | String | Unique identifier for this file, which is supposed to be the same over time and for different bots. Can't be used to download or reuse the file. |
-| file_size | Integer | *Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value. |
-| file_path | String | *Optional*. File path. Use `https://api.telegram.org/file/bot<token>/<file_path> to get the file. |
+| file_size | Integer | *Optional*. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value. |
+| file_path | String | *Optional*. File path. Use `https://api.telegram.org/file/bot<token>/<file_path>` to get the file. |
 
 #### WebAppInfo
 
@@ -1734,7 +1736,7 @@ This object represents a [custom keyboard](https://core.telegram.org/bots/featur
 | resize_keyboard | Boolean | *Optional*. Requests clients to resize the keyboard vertically for optimal fit (e.g., make the keyboard smaller if there are just two rows of buttons). Defaults to *False*, in which case the custom keyboard is always of the same height as the app's standard keyboard. |
 | one_time_keyboard | Boolean | *Optional*. Requests clients to hide the keyboard as soon as it's been used. The keyboard will still be available, but clients will automatically display the usual letter-keyboard in the chat - the user can press a special button in the input field to see the custom keyboard again. Defaults to *False*. |
 | input_field_placeholder | String | *Optional*. The placeholder to be shown in the input field when the keyboard is active; 1-64 characters |
-| selective | Boolean | *Optional*. Use this parameter if you want to show the keyboard to specific users only. Targets: 1) users that are @mentioned in the *text* of the [Message](https://core.telegram.org/bots/api#message) object; 2) if the bot's message is a reply to a message in the same chat and forum topic, sender of the original message.  *Example:* A user requests to change the bot's language, bot replies to the request with a keyboard to select the new language. Other users in the group don't see the keyboard. |
+| selective | Boolean | *Optional*. Use this parameter if you want to show the keyboard to specific users only. Targets: 1) users that are @mentioned in the *text* of the [Message](https://core.telegram.org/bots/api#message) object; 2) if the bot's message is a reply to a message in the same chat and forum topic, sender of the original message.  *Example:* A user requests to change the bot's language, and the bot replies to the request with a keyboard to select the new language. Other users in the group don't see the keyboard. |
 | force_reply | Boolean | *Optional*. Pass *True* if the reply interface must be shown to the user, as if they had manually selected the bot's message and tapped 'Reply' |
 
 #### KeyboardButton
@@ -1770,7 +1772,7 @@ This object defines the criteria used to request suitable users. Information abo
 
 #### KeyboardButtonRequestChat
 
-This object defines the criteria used to request a suitable chat. Information about the selected chat will be shared with the bot when the corresponding button is pressed. The bot will be granted requested rights in the chat if appropriate. [More about requesting chats »](https://core.telegram.org/bots/features#chat-and-user-selection).
+This object defines the criteria used to request a suitable chat. Information about the selected chat will be shared with the bot when the corresponding button is pressed. The bot will be granted the requested rights in the chat if appropriate. [More about requesting chats »](https://core.telegram.org/bots/features#chat-and-user-selection).
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -1798,7 +1800,7 @@ This object defines the parameters for the creation of a managed bot. Informatio
 
 #### KeyboardButtonPollType
 
-This object represents type of a poll, which is allowed to be created and sent when the corresponding button is pressed.
+This object represents the type of a poll, which is allowed to be created and sent when the corresponding button is pressed.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -1810,8 +1812,8 @@ Upon receiving a message with this object, Telegram clients will remove the curr
 
 | Field | Type | Description |
 | --- | --- | --- |
-| remove_keyboard | True | Requests clients to remove the custom keyboard (user will not be able to summon this keyboard; if you want to hide the keyboard from sight but keep it accessible, use *one_time_keyboard* in [ReplyKeyboardMarkup](https://core.telegram.org/bots/api#replykeyboardmarkup)) |
-| selective | Boolean | *Optional*. Use this parameter if you want to remove the keyboard for specific users only. Targets: 1) users that are @mentioned in the *text* of the [Message](https://core.telegram.org/bots/api#message) object; 2) if the bot's message is a reply to a message in the same chat and forum topic, sender of the original message.  *Example:* A user votes in a poll, bot returns confirmation message in reply to the vote and removes the keyboard for that user, while still showing the keyboard with poll options to users who haven't voted yet. |
+| remove_keyboard | True | Requests clients to remove the custom keyboard (the user will not be able to summon this keyboard; if you want to hide the keyboard from sight but keep it accessible, use *one_time_keyboard* in [ReplyKeyboardMarkup](https://core.telegram.org/bots/api#replykeyboardmarkup)) |
+| selective | Boolean | *Optional*. Use this parameter if you want to remove the keyboard for specific users only. Targets: 1) users that are @mentioned in the *text* of the [Message](https://core.telegram.org/bots/api#message) object; 2) if the bot's message is a reply to a message in the same chat and forum topic, sender of the original message.  *Example:* A user votes in a poll, and the bot returns a confirmation message in reply to the vote and removes the keyboard for that user, while still showing the keyboard with poll options to users who haven't voted yet. |
 
 #### InlineKeyboardMarkup
 
@@ -1831,7 +1833,7 @@ This object represents one button of an inline keyboard. Exactly one of the fiel
 | text | String | Label text on the button |
 | icon_custom_emoji_id | String | *Optional*. Unique identifier of the custom emoji shown before the text of the button. Can only be used by bots that purchased additional usernames on [Fragment](https://fragment.com) or in the messages directly sent by the bot to private, group and supergroup chats if the owner of the bot has a Telegram Premium subscription. |
 | style | String | *Optional*. Style of the button. Must be one of “danger” (red), “success” (green) or “primary” (blue). If omitted, then an app-specific style is used. |
-| url | String | *Optional*. HTTP or tg:// URL to be opened when the button is pressed. Links `tg://user?id=<user_id> can be used to mention a user by their identifier without using a username, if this is allowed by their privacy settings. |
+| url | String | *Optional*. HTTP or tg:// URL to be opened when the button is pressed. Links `tg://user?id=<user_id>` can be used to mention a user by their identifier without using a username, if this is allowed by their privacy settings. |
 | callback_data | String | *Optional*. Data to be sent in a [callback query](https://core.telegram.org/bots/api#callbackquery) to the bot when the button is pressed, 1-64 bytes |
 | web_app | [WebAppInfo](https://core.telegram.org/bots/api#webappinfo) | *Optional*. Description of the [Web App](https://core.telegram.org/bots/webapps) that will be launched when the user presses the button. The Web App will be able to send an arbitrary message on behalf of the user using the method [answerWebAppQuery](https://core.telegram.org/bots/api#answerwebappquery). Available only in private chats between a user and the bot. Not supported for messages sent on behalf of a business account and ephemeral messages. |
 | login_url | [LoginUrl](https://core.telegram.org/bots/api#loginurl) | *Optional*. An HTTPS URL used to automatically authorize the user. Can be used as a replacement for the [Telegram Login Widget](https://core.telegram.org/widgets/login). Not supported for ephemeral messages. |
@@ -1840,7 +1842,7 @@ This object represents one button of an inline keyboard. Exactly one of the fiel
 | switch_inline_query_chosen_chat | [SwitchInlineQueryChosenChat](https://core.telegram.org/bots/api#switchinlinequerychosenchat) | *Optional*. If set, pressing the button will prompt the user to select one of their chats of the specified type, open that chat and insert the bot's username and the specified inline query in the input field. Not supported for messages sent in channel direct messages chats and on behalf of a business account. |
 | copy_text | [CopyTextButton](https://core.telegram.org/bots/api#copytextbutton) | *Optional*. Description of the button that copies the specified text to the clipboard |
 | callback_game | [CallbackGame](https://core.telegram.org/bots/api#callbackgame) | *Optional*. Description of the game that will be launched when the user presses the button.  **NOTE:** This type of button **must** always be the first button in the first row. |
-| pay | Boolean | *Optional*. Specify *True*, to send a [Pay button](https://core.telegram.org/bots/api#payments). Substrings “⭐” and “XTR” in the buttons's text will be replaced with a Telegram Star icon.  **NOTE:** This type of button **must** always be the first button in the first row and can only be used in invoice messages. |
+| pay | Boolean | *Optional*. Specify *True* to send a [Pay button](https://core.telegram.org/bots/api#payments). Substrings “⭐” and “XTR” in the button's text will be replaced with a Telegram Star icon.  **NOTE:** This type of button **must** always be the first button in the first row and can only be used in invoice messages. |
 | disabled | [DisabledButton](https://core.telegram.org/bots/api#disabledbutton) | *Optional*. If set, then the button is disabled and does nothing |
 
 #### LoginUrl
@@ -1892,7 +1894,7 @@ This object represents an incoming callback query from a callback button in an [
 | message | [MaybeInaccessibleMessage](https://core.telegram.org/bots/api#maybeinaccessiblemessage) | *Optional*. Message sent by the bot with the callback button that originated the query |
 | inline_message_id | String | *Optional*. Identifier of the message sent via the bot in inline mode, that originated the query. Can also be present for messages sent by the bot, depending on the parameter *callback_query_mode* of the method [setMySettings](https://core.telegram.org/bots/api#setmysettings). |
 | chat_instance | String | Global identifier, uniquely corresponding to the chat to which the message with the callback button was sent. Useful for high scores in [games](https://core.telegram.org/bots/api#games). |
-| data | String | *Optional*. Data associated with the callback button. Be aware that the message originated the query can contain no callback buttons with this data. |
+| data | String | *Optional*. Data associated with the callback button. Be aware that the message that originated the query can contain no callback buttons with this data. |
 | game_short_name | String | *Optional*. Short name of a [Game](https://core.telegram.org/bots/api#game) to be returned, serves as the unique identifier for the game |
 
 > **NOTE:** After the user presses a callback button, Telegram clients will display a progress bar until you call [answerCallbackQuery](https://core.telegram.org/bots/api#answercallbackquery). It is, therefore, necessary to react by calling [answerCallbackQuery](https://core.telegram.org/bots/api#answercallbackquery) even if no notification to the user is needed (e.g., without specifying any of the optional parameters).
@@ -1916,7 +1918,7 @@ The query contains data for the bot.
 
 #### WidgetQueryTypeSignData
 
-The query contains data signed by a TON wallet of the user who sent the query. The data is signed for the domain `bot<bot_id>, where `<bot_id> is the identifier of the bot.
+The query contains data signed by a TON wallet of the user who sent the query. The data is signed for the domain `bot<bot_id>`, where `<bot_id>` is the identifier of the bot.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -1976,7 +1978,7 @@ This object represents an incoming query from a forwarded message with a shared 
 
 #### ForceReply
 
-Upon receiving a message with this object, Telegram clients will display a reply interface to the user (act as if the user has selected the bot's message and tapped 'Reply'). This can be extremely useful if you want to create user-friendly step-by-step interfaces without having to sacrifice [privacy mode](https://core.telegram.org/bots/features#privacy-mode). Not supported in channels and for messages sent on behalf of a user account.
+Upon receiving a message with this object, Telegram clients will display a reply interface to the user (act as if the user has selected the bot's message and tapped 'Reply'). This can be extremely useful if you want to create user-friendly step-by-step interfaces without having to sacrifice [privacy mode](https://core.telegram.org/bots/features#privacy-mode). Not supported in channels and for messages sent on behalf of a business account.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -1986,7 +1988,7 @@ Upon receiving a message with this object, Telegram clients will display a reply
 
 > **Example:** A [poll bot](https://t.me/PollBot) for groups runs in privacy mode (only receives commands, replies to its messages and mentions). There could be two ways to create a new poll:
 >
-> - Explain the user how to send a command with parameters (e.g. /newpoll question answer1 answer2). May be appealing for hardcore users but lacks modern day polish.
+> - Explain to the user how to send a command with parameters (e.g. /newpoll question answer1 answer2). May be appealing for hardcore users but lacks modern-day polish.
 > - Guide the user through a step-by-step process. 'Please send me your question', 'Cool, now let's add the first answer option', 'Great. Keep adding answer options, then send /done when you're ready'.
 >
 > The last option is definitely more attractive. And if you use [ForceReply](https://core.telegram.org/bots/api#forcereply) in your bot's questions, it will receive the user's answers even if it only receives replies, commands and mentions - without any extra work for the user.
@@ -1997,7 +1999,7 @@ Represents a community (a group of chats).
 
 | Field | Type | Description |
 | --- | --- | --- |
-| id | Integer | Unique identifier for this community. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier. |
+| id | Integer | Unique identifier for this community. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier. |
 | name | String | Name of the community |
 
 #### ChatPhoto
@@ -2023,7 +2025,7 @@ Represents an invite link for a chat.
 | is_primary | Boolean | *True*, if the link is primary |
 | is_revoked | Boolean | *True*, if the link is revoked |
 | name | String | *Optional*. Invite link name |
-| expire_date | Integer | *Optional*. Point in time (Unix timestamp) when the link will expire or has been expired |
+| expire_date | Integer | *Optional*. Point in time (Unix timestamp) when the link will expire or has expired |
 | member_limit | Integer | *Optional*. The maximum number of users that can be members of the chat simultaneously after joining the chat via this invite link; 1-99999 |
 | pending_join_request_count | Integer | *Optional*. Number of pending join requests created using this link |
 | subscription_period | Integer | *Optional*. The number of seconds the subscription will be active for before the next payment |
@@ -2186,7 +2188,7 @@ Represents a join request sent to a chat.
 | --- | --- | --- |
 | chat | [Chat](https://core.telegram.org/bots/api#chat) | Chat to which the request was sent |
 | from | [User](https://core.telegram.org/bots/api#user) | User that sent the join request |
-| user_chat_id | Integer | Identifier of a private chat with the user who sent the join request. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier. The bot can use this identifier for 5 minutes to send messages until the join request is processed, assuming no other administrator contacted the user. |
+| user_chat_id | Integer | Identifier of a private chat with the user who sent the join request. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier. The bot can use this identifier for 5 minutes to send messages until the join request is processed, assuming no other administrator contacted the user. |
 | date | Integer | Date the request was sent in Unix time |
 | bio | String | *Optional*. Bio of the user |
 | invite_link | [ChatInviteLink](https://core.telegram.org/bots/api#chatinvitelink) | *Optional*. Chat invite link that was used by the user to send the join request |
@@ -2264,11 +2266,11 @@ Describes the opening hours of a business.
 
 #### UserRating
 
-This object describes the rating of a user based on their Telegram Star spendings.
+This object describes the rating of a user based on their Telegram Star spending.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| level | Integer | Current level of the user, indicating their reliability when purchasing digital goods and services. A higher level suggests a more trustworthy customer; a negative level is likely reason for concern. |
+| level | Integer | Current level of the user, indicating their reliability when purchasing digital goods and services. A higher level suggests a more trustworthy customer; a negative level is likely a reason for concern. |
 | rating | Integer | Numerical value of the user's rating; the higher the rating, the better |
 | current_level_rating | Integer | The rating value required to get the current level |
 | next_level_rating | Integer | *Optional*. The rating value required to get to the next level; omitted if the maximum level was reached |
@@ -2439,7 +2441,7 @@ Describes a story area pointing to a suggested reaction. Currently, a story can 
 | type | String | Type of the area, always “suggested_reaction” |
 | reaction_type | [ReactionType](https://core.telegram.org/bots/api#reactiontype) | Type of the reaction |
 | is_dark | Boolean | *Optional*. Pass *True* if the reaction area has a dark background |
-| is_flipped | Boolean | *Optional*. Pass *True* if reaction area corner is flipped |
+| is_flipped | Boolean | *Optional*. Pass *True* if the reaction area corner is flipped |
 
 #### StoryAreaTypeLink
 
@@ -2457,7 +2459,7 @@ Describes a story area containing weather information. Currently, a story can ha
 | Field | Type | Description |
 | --- | --- | --- |
 | type | String | Type of the area, always “weather” |
-| temperature | Float | Temperature, in degree Celsius |
+| temperature | Float | Temperature, in degrees Celsius |
 | emoji | String | Emoji representing the weather |
 | background_color | Integer | A color of the area background in the ARGB format |
 
@@ -2600,7 +2602,7 @@ This object represents a gift that can be sent by the bot.
 
 #### Gifts
 
-This object represent a list of gifts.
+This object represents a list of gifts.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -2625,7 +2627,7 @@ This object describes the symbol shown on the pattern of a unique gift.
 | --- | --- | --- |
 | name | String | Name of the symbol |
 | sticker | [Sticker](https://core.telegram.org/bots/api#sticker) | The sticker that represents the unique gift |
-| rarity_per_mille | Integer | The number of unique gifts that receive this model for every 1000 gifts upgraded |
+| rarity_per_mille | Integer | The number of unique gifts that receive this symbol for every 1000 gifts upgraded |
 
 #### UniqueGiftBackdropColors
 
@@ -2669,12 +2671,12 @@ This object describes a unique gift that was upgraded from a regular gift.
 | --- | --- | --- |
 | gift_id | String | Identifier of the regular gift from which the gift was upgraded |
 | base_name | String | Human-readable name of the regular gift from which this unique gift was upgraded |
-| name | String | Unique name of the gift. This name can be used in `https://t.me/nft/... links and story areas. |
+| name | String | Unique name of the gift. This name can be used in `https://t.me/nft/...` links and story areas. |
 | number | Integer | Unique number of the upgraded gift among gifts upgraded from the same regular gift |
 | model | [UniqueGiftModel](https://core.telegram.org/bots/api#uniquegiftmodel) | Model of the gift |
 | symbol | [UniqueGiftSymbol](https://core.telegram.org/bots/api#uniquegiftsymbol) | Symbol of the gift |
 | backdrop | [UniqueGiftBackdrop](https://core.telegram.org/bots/api#uniquegiftbackdrop) | Backdrop of the gift |
-| is_premium | True | *Optional*. *True*, if the original regular gift was exclusively purchaseable by Telegram Premium subscribers |
+| is_premium | True | *Optional*. *True*, if the original regular gift was exclusively purchasable by Telegram Premium subscribers |
 | is_burned | True | *Optional*. *True*, if the gift was used to craft another gift and isn't available anymore |
 | is_from_blockchain | True | *Optional*. *True*, if the gift is assigned from the TON blockchain and can't be resold or transferred in Telegram |
 | colors | [UniqueGiftColors](https://core.telegram.org/bots/api#uniquegiftcolors) | *Optional*. The color scheme that can be used by the gift's owner for the chat's name, replies to messages and link previews; for business account gifts and gifts that are currently on sale only |
@@ -2888,7 +2890,7 @@ Represents the [scope](https://core.telegram.org/bots/api#botcommandscope) of bo
 | Field | Type | Description |
 | --- | --- | --- |
 | type | String | Scope type, must be *chat* |
-| chat_id | Integer or String | Unique identifier for the target chat or username of the target supergroup in the format `@username. Channel direct messages chats and channel chats aren't supported. |
+| chat_id | Integer or String | Unique identifier for the target chat or username of the target supergroup in the format `@username`. Channel direct messages chats and channel chats aren't supported. |
 
 #### BotCommandScopeChatAdministrators
 
@@ -2897,7 +2899,7 @@ Represents the [scope](https://core.telegram.org/bots/api#botcommandscope) of bo
 | Field | Type | Description |
 | --- | --- | --- |
 | type | String | Scope type, must be *chat_administrators* |
-| chat_id | Integer or String | Unique identifier for the target chat or username of the target supergroup in the format `@username. Channel direct messages chats and channel chats aren't supported. |
+| chat_id | Integer or String | Unique identifier for the target chat or username of the target supergroup in the format `@username`. Channel direct messages chats and channel chats aren't supported. |
 
 #### BotCommandScopeChatMember
 
@@ -2906,7 +2908,7 @@ Represents the [scope](https://core.telegram.org/bots/api#botcommandscope) of bo
 | Field | Type | Description |
 | --- | --- | --- |
 | type | String | Scope type, must be *chat_member* |
-| chat_id | Integer or String | Unique identifier for the target chat or username of the target supergroup in the format `@username. Channel direct messages chats and channel chats aren't supported. |
+| chat_id | Integer or String | Unique identifier for the target chat or username of the target supergroup in the format `@username`. Channel direct messages chats and channel chats aren't supported. |
 | user_id | Integer | Unique identifier of the target user |
 
 #### BotName
@@ -2959,7 +2961,7 @@ Represents a menu button, which launches a [Web App](https://core.telegram.org/b
 | --- | --- | --- |
 | type | String | Type of the button, must be *web_app* |
 | text | String | Text on the button |
-| web_app | [WebAppInfo](https://core.telegram.org/bots/api#webappinfo) | Description of the Web App that will be launched when the user presses the button. The Web App will be able to send an arbitrary message on behalf of the user using the method [answerWebAppQuery](https://core.telegram.org/bots/api#answerwebappquery). Alternatively, a `t.me link to a Web App of the bot can be specified in the object instead of the Web App's URL, in which case the Web App will be opened as if the user pressed the link. |
+| web_app | [WebAppInfo](https://core.telegram.org/bots/api#webappinfo) | Description of the Web App that will be launched when the user presses the button. The Web App will be able to send an arbitrary message on behalf of the user using the method [answerWebAppQuery](https://core.telegram.org/bots/api#answerwebappquery). Alternatively, a `t.me` link to a Web App of the bot can be specified in the object instead of the Web App's URL, in which case the Web App will be opened as if the user pressed the link. |
 
 #### MenuButtonDefault
 
@@ -2993,7 +2995,7 @@ The boost was obtained by the creation of Telegram Premium gift codes to boost a
 | Field | Type | Description |
 | --- | --- | --- |
 | source | String | Source of the boost, always “gift_code” |
-| user | [User](https://core.telegram.org/bots/api#user) | User for which the gift code was created |
+| user | [User](https://core.telegram.org/bots/api#user) | User for whom the gift code was created |
 
 #### ChatBoostSourceGiveaway
 
@@ -3091,7 +3093,7 @@ Describes the connection of the bot with a business account.
 | --- | --- | --- |
 | id | String | Unique identifier of the business connection |
 | user | [User](https://core.telegram.org/bots/api#user) | Business account user that created the business connection |
-| user_chat_id | Integer | Identifier of a private chat with the user who created the business connection. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier. |
+| user_chat_id | Integer | Identifier of a private chat with the user who created the business connection. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier. |
 | date | Integer | Date the connection was established in Unix time |
 | rights | [BusinessBotRights](https://core.telegram.org/bots/api#businessbotrights) | *Optional*. Rights of the business bot |
 | is_enabled | Boolean | *True*, if the connection is active |
@@ -3145,7 +3147,7 @@ Describes why a request was unsuccessful.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| migrate_to_chat_id | Integer | *Optional*. The group has been migrated to a supergroup with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier. |
+| migrate_to_chat_id | Integer | *Optional*. The group has been migrated to a supergroup with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier. |
 | retry_after | Integer | *Optional*. In case of exceeding flood control, the number of seconds left to wait before the request can be repeated |
 
 #### InputMedia
@@ -3167,7 +3169,7 @@ Represents an animation file (GIF or H.264/MPEG-4 AVC video without sound) to be
 | --- | --- | --- |
 | type | String | Type of the media, must be *animation* |
 | media | String | File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) |
-| thumbnail | String | *Optional*. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) |
+| thumbnail | String | *Optional*. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) |
 | caption | String | *Optional*. Caption of the animation to be sent, 0-1024 characters after entities parsing |
 | parse_mode | String | *Optional*. Mode for parsing entities in the animation caption. See [formatting options](https://core.telegram.org/bots/api#formatting-options) for more details. |
 | caption_entities | Array of [MessageEntity](https://core.telegram.org/bots/api#messageentity) | *Optional*. List of special entities that appear in the caption, which can be specified instead of *parse_mode* |
@@ -3185,7 +3187,7 @@ Represents an audio file to be treated as music to be sent.
 | --- | --- | --- |
 | type | String | Type of the media, must be *audio* |
 | media | String | File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) |
-| thumbnail | String | *Optional*. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) |
+| thumbnail | String | *Optional*. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) |
 | caption | String | *Optional*. Caption of the audio to be sent, 0-1024 characters after entities parsing |
 | parse_mode | String | *Optional*. Mode for parsing entities in the audio caption. See [formatting options](https://core.telegram.org/bots/api#formatting-options) for more details. |
 | caption_entities | Array of [MessageEntity](https://core.telegram.org/bots/api#messageentity) | *Optional*. List of special entities that appear in the caption, which can be specified instead of *parse_mode* |
@@ -3201,7 +3203,7 @@ Represents a general file to be sent.
 | --- | --- | --- |
 | type | String | Type of the media, must be *document* |
 | media | String | File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) |
-| thumbnail | String | *Optional*. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) |
+| thumbnail | String | *Optional*. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) |
 | caption | String | *Optional*. Caption of the document to be sent, 0-1024 characters after entities parsing |
 | parse_mode | String | *Optional*. Mode for parsing entities in the document caption. See [formatting options](https://core.telegram.org/bots/api#formatting-options) for more details. |
 | caption_entities | Array of [MessageEntity](https://core.telegram.org/bots/api#messageentity) | *Optional*. List of special entities that appear in the caption, which can be specified instead of *parse_mode* |
@@ -3290,7 +3292,7 @@ Represents a video to be sent.
 | --- | --- | --- |
 | type | String | Type of the media, must be *video* |
 | media | String | File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) |
-| thumbnail | String | *Optional*. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) |
+| thumbnail | String | *Optional*. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) |
 | cover | String | *Optional*. Cover for the video in the message. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) |
 | start_timestamp | Integer | *Optional*. Start timestamp for the video in the message |
 | caption | String | *Optional*. Caption of the video to be sent, 0-1024 characters after entities parsing |
@@ -3310,7 +3312,7 @@ Represents a voice message file to be sent.
 | Field | Type | Description |
 | --- | --- | --- |
 | type | String | Type of the media, must be *voice_note* |
-| media | String | File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "attach://<file_attach_name>" to upload a new one using multipart/form-data under <file_attach_name> name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) |
+| media | String | File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) |
 | caption | String | *Optional*. Caption of the voice message to be sent, 0-1024 characters after entities parsing |
 | parse_mode | String | *Optional*. Mode for parsing entities in the voice message caption. See [formatting options](https://core.telegram.org/bots/api#formatting-options) for more details. |
 | caption_entities | Array of [MessageEntity](https://core.telegram.org/bots/api#messageentity) | *Optional*. List of special entities that appear in the caption, which can be specified instead of *parse_mode* |
@@ -3355,7 +3357,7 @@ The paid media to send is a video.
 | --- | --- | --- |
 | type | String | Type of the media, must be *video* |
 | media | String | File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) |
-| thumbnail | String | *Optional*. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) |
+| thumbnail | String | *Optional*. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) |
 | cover | String | *Optional*. Cover for the video in the message. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) |
 | start_timestamp | Integer | *Optional*. Start timestamp for the video in the message |
 | width | Integer | *Optional*. Video width |
@@ -3421,7 +3423,7 @@ Describes a video to post as a story.
 
 There are three ways to send files (photos, stickers, audio, media, etc.):
 
-1. If the file is already stored somewhere on the Telegram servers, you don't need to reupload it: each file object has a **file_id** field, simply pass this **file_id** as a parameter instead of uploading. There are **no limits** for files sent this way.
+1. If the file is already stored somewhere on the Telegram servers, you don't need to reupload it: each file object has a **file_id** field; simply pass this **file_id** as a parameter instead of uploading. There are **no limits** for files sent this way.
 2. Provide Telegram with an HTTP URL for the file to be sent. Telegram will download and send the file. 5 MB max size for photos and 20 MB max for other types of content.
 3. Post the file using multipart/form-data in the usual way that files are uploaded via the browser. 10 MB max size for photos, 50 MB for other files.
 
@@ -3491,15 +3493,15 @@ Objects and methods used in the inline mode are described in the [Inline mode se
 ### Available methods
 
 > All methods in the Bot API are case-insensitive. We support **GET** and **POST** HTTP methods. Use either [URL query string](https://en.wikipedia.org/wiki/Query_string) or *application/json* or *application/x-www-form-urlencoded* or *multipart/form-data* for passing parameters in Bot API requests.  
-> On successful call, a JSON-object containing the result will be returned.
+> On a successful call, a JSON object containing the result will be returned.
 
 #### getMe
 
-A simple method for testing your bot's authentication token. Requires no parameters. Returns information about the bot in form of a [BotFullInfo](https://core.telegram.org/bots/api#botfullinfo) object.
+A simple method for testing your bot's authentication token. Requires no parameters. Returns information about the bot in the form of a [BotFullInfo](https://core.telegram.org/bots/api#botfullinfo) object.
 
 #### logOut
 
-Use this method to log out from the cloud Bot API server before launching the bot locally. You **must** log out the bot before running it locally, otherwise there is no guarantee that the bot will receive updates. After a successful call, you can immediately log in on a local server, but will not be able to log in back to the cloud Bot API server for 10 minutes. Returns *True* on success. Requires no parameters.
+Use this method to log out from the cloud Bot API server before launching the bot locally. You **must** log out the bot before running it locally; otherwise, there is no guarantee that the bot will receive updates. After a successful call, you can immediately log in on a local server, but will not be able to log back in to the cloud Bot API server for 10 minutes. Returns *True* on success. Requires no parameters.
 
 #### close
 
@@ -3512,7 +3514,7 @@ Use this method to send text messages. On success, the sent [Message](https://co
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message will be sent |
-| chat_id | Integer or String | Optional | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username; required unless the message is sent as an ephemeral reply to a callback query |
+| chat_id | Integer or String | Optional | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | direct_messages_topic_id | Integer | Optional | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
 | ephemeral_message_parameters | [EphemeralMessageParameters](https://core.telegram.org/bots/api#ephemeralmessageparameters) | Optional | A JSON-serialized object containing the parameters of the ephemeral message to send |
@@ -3534,31 +3536,31 @@ The Bot API supports basic formatting for messages. You can use bold, italic, un
 
 Note that Telegram clients will display an **alert** to the user before opening an inline link ('Open this link?' together with the full URL).
 
-Message entities can be nested, providing following restrictions are met:  
+Message entities can be nested, providing the following restrictions are met:  
 - If two entities have common characters, then one of them is fully contained inside another.  
 - *bold*, *italic*, *underline*, *strikethrough*, and *spoiler* entities can contain and can be part of any other entities, except *pre* and *code*.  
 - *blockquote* and *expandable_blockquote* entities can't be nested.  
 - All other entities can't contain each other.
 
-Links `tg://user?id=<user_id> can be used to mention a user by their identifier without using a username. Please note:
+Links `tg://user?id=<user_id>` can be used to mention a user by their identifier without using a username. Please note:
 
-- These links will work **only** if they are used inside an inline link or in an inline keyboard button. For example, they will not work, when used in a message text.
+- These links will work **only** if they are used inside an inline link or in an inline keyboard button. For example, they will not work when used in a message text.
 - Unless the user is a member of the chat where they were mentioned, these mentions are only guaranteed to work if the user has contacted the bot in private in the past or has sent a callback query to the bot via an inline button and doesn't have Forwarded Messages privacy enabled for the bot.
 
 You can find the list of programming and markup languages for which syntax highlighting is supported at [libprisma#supported-languages](https://github.com/TelegramMessenger/libprisma#supported-languages).
 
 ###### Date-time entity formatting
 
-Date-time entity formatting is specified by a format string, which must adhere to the following regular expression: `r|w?[dD]?[tT]?.
+Date-time entity formatting is specified by a format string, which must adhere to the following regular expression: `r|w?[dD]?[tT]?`.
 
 If the format string is empty, the underlying text is displayed as-is; however, the user can still receive the underlying date in their local format. When populated, the format string determines the output based on the presence of the following control characters:
 
-- **`r**: Displays the time relative to the current time. Cannot be combined with any other control characters.
-- **`w**: Displays the day of the week in the user's localized language.
-- **`d**: Displays the date in short form (e.g., “17.03.22”).
-- **`D**: Displays the date in long form (e.g., “March 17, 2022”).
-- **`t**: Displays the time in short form (e.g., “22:45”).
-- **`T**: Displays the time in long form (e.g., “22:45:00”).
+- **`r`**: Displays the time relative to the current time. Cannot be combined with any other control characters.
+- **`w`**: Displays the day of the week in the user's localized language.
+- **`d`**: Displays the date in short form (e.g., “17.03.22”).
+- **`D`**: Displays the date in long form (e.g., “March 17, 2022”).
+- **`t`**: Displays the time in short form (e.g., “22:45”).
+- **`T`**: Displays the time in long form (e.g., “22:45:00”).
 
 ###### MarkdownV2 style
 
@@ -3601,10 +3603,10 @@ pre-formatted fixed-width code block written in the Python programming language
 Please note:
 
 - Any character with code between 1 and 126 inclusively can be escaped anywhere with a preceding '\' character, in which case it is treated as an ordinary character and not a part of the markup. This implies that '\' character usually must be escaped with a preceding '\' character.
-- Inside `pre and `code entities, all '`' and '\' characters must be escaped with a preceding '\' character.
-- Inside the `(...) part of the inline link and custom emoji definition, all ')' and '\' must be escaped with a preceding '\' character.
+- Inside `pre` and `code` entities, all '`' and '\' characters must be escaped with a preceding '\' character.
+- Inside the `(...)` part of the inline link and custom emoji definition, all ')' and '\' must be escaped with a preceding '\' character.
 - In all other places characters '\_', '\*', '[', ']', '(', ')', '~', '`', '>', '#', '+', '-', '=', '|', '{', '}', '.', '!' must be escaped with the preceding character '\'.
-- In case of ambiguity between `italic and `underline entities `__ is always greedily treated from left to right as beginning or end of an `underline entity, so instead of `___italic underline___ use `___italic underline_**__, adding an empty bold entity as a separator.
+- In case of ambiguity between `italic` and `underline` entities `__` is always greedily treated from left to right as beginning or end of an `underline` entity, so instead of `___italic underline___` use `___italic underline_**__`, adding an empty bold entity as a separator.
 - A valid emoji must be provided as an alternative value for the custom emoji. The emoji will be shown instead of the custom emoji in places where a custom emoji cannot be displayed (e.g., system notifications) or if the message is forwarded by a non-premium user. It is recommended to use the emoji from the **emoji** field of the custom emoji [sticker](https://core.telegram.org/bots/api#sticker).
 - Custom emoji entities can only be used by bots that purchased additional usernames on [Fragment](https://fragment.com) or in the messages directly sent by the bot to private, group and supergroup chats if the owner of the bot has a Telegram Premium subscription.
 - See [date-time entity formatting](https://core.telegram.org/bots/api#date-time-entity-formatting) for more details about supported date-time formats.
@@ -3644,12 +3646,12 @@ The last line of the block quotation</blockquote>
 Please note:
 
 - Only the tags mentioned above are currently supported.
-- All `<, `> and `& symbols that are not a part of a tag or an HTML entity must be replaced with the corresponding HTML entities (`< with `&lt;, `> with `&gt; and `& with `&amp;).
+- All `<`, `>` and `&` symbols that are not a part of a tag or an HTML entity must be replaced with the corresponding HTML entities (`<` with `&lt;`, `>` with `&gt;` and `&` with `&amp;`).
 - All numerical HTML entities are supported.
-- The API currently supports only the following named HTML entities: `&lt;, `&gt;, `&amp; and `&quot;.
-- Use nested `pre and `code tags, to define programming language for `pre entity.
-- Programming language can't be specified for standalone `code tags.
-- A valid emoji must be used as the content of the `tg-emoji tag. The emoji will be shown instead of the custom emoji in places where a custom emoji cannot be displayed (e.g., system notifications) or if the message is forwarded by a non-premium user. It is recommended to use the emoji from the **emoji** field of the custom emoji [sticker](https://core.telegram.org/bots/api#sticker).
+- The API currently supports only the following named HTML entities: `&lt;`, `&gt;`, `&amp;` and `&quot;`.
+- Use nested `pre` and `code` tags to define the programming language for a `pre` entity.
+- Programming language can't be specified for standalone `code` tags.
+- A valid emoji must be used as the content of the `tg-emoji` tag. The emoji will be shown instead of the custom emoji in places where a custom emoji cannot be displayed (e.g., system notifications) or if the message is forwarded by a non-premium user. It is recommended to use the emoji from the **emoji** field of the custom emoji [sticker](https://core.telegram.org/bots/api#sticker).
 - Custom emoji entities can only be used by bots that purchased additional usernames on [Fragment](https://fragment.com) or in the messages directly sent by the bot to private, group and supergroup chats if the owner of the bot has a Telegram Premium subscription.
 - See [date-time entity formatting](https://core.telegram.org/bots/api#date-time-entity-formatting) for more details about supported date-time formats.
 
@@ -3673,20 +3675,20 @@ pre-formatted fixed-width code block written in the Python programming language
 
 Please note:
 
-- Entities must not be nested, use parse mode [MarkdownV2](https://core.telegram.org/bots/api#markdownv2-style) instead.
-- There is no way to specify “underline”, “strikethrough”, “spoiler”, “blockquote”, “expandable_blockquote”, “custom_emoji”, and “date_time” entities, use parse mode [MarkdownV2](https://core.telegram.org/bots/api#markdownv2-style) instead.
+- Entities must not be nested; use parse mode [MarkdownV2](https://core.telegram.org/bots/api#markdownv2-style) instead.
+- There is no way to specify “underline”, “strikethrough”, “spoiler”, “blockquote”, “expandable_blockquote”, “custom_emoji”, and “date_time” entities; use parse mode [MarkdownV2](https://core.telegram.org/bots/api#markdownv2-style) instead.
 - To escape characters '\_', '\*', '`', '[' outside of an entity, prepend the character '\' before them.
-- Escaping inside entities is not allowed, so entity must be closed first and reopened again: use `_snake_\__case_ for italic `snake_case and `*2*\**2=4* for bold `2*2=4.
+- Escaping inside entities is not allowed, so the entity must be closed first and reopened again: use `_snake_\__case_` for italic `snake_case` and `*2*\**2=4*` for bold `2*2=4`.
 
 #### Ephemeral Messages and Commands
 
-Ephemeral interactions allow a bot and an individual member of a group or supergroup chat to communicate privately on the public timeline without cluttering the chat for other members. They may disappear automatically after some time, or if the app is restarted.
+Ephemeral interactions allow a bot and an individual member of a chat to communicate privately on the public timeline without cluttering the chat for other members. They may disappear automatically after some time, or if the app is restarted.
 
 **Ephemeral Commands (User to Bot)**  
 Bots can declare ephemeral commands by setting the *is_ephemeral* field to *True* in the [BotCommand](https://core.telegram.org/bots/api#botcommand) class. A user can then send an ephemeral command that is received by the target bot but remains invisible to all members of the chat, including both users and other bots.
 
 **Ephemeral Messages**  
-Bots can send an ephemeral message response back to a specific user designated by the *receiver_user_id* parameter. Other members of the group or supergroup chat will not see the message.
+Bots can send an ephemeral message response back to a specific user designated by the field *receiver_user_id* in the parameter *ephemeral_message_parameters*. Other members of the chat will not see the message. If *callback_query_id* is specified and *receiver_user_id* is omitted, then the message is sent as an ephemeral reply to the callback query and is shown only to the user who pressed the button. Such replies can be sent in any chat except channel direct messages chats.
 
 > It is **not guaranteed** that the ephemeral message will be received, especially if the user is offline.
 
@@ -3694,9 +3696,9 @@ Bots can send an ephemeral message response back to a specific user designated b
 
 - Any bot can send an ephemeral message to a user within **15 seconds** of the incoming eligible action. The message will be sent to the exact client application that triggered the action. For this the bot must provide either:
 
-  - The *callback_query_id* from a received callback query, or
+  - The *ephemeral_message_parameters.callback_query_id* from a received callback query, or
   - The *reply_parameters.ephemeral_message_id* from an incoming ephemeral message.
-- If the bot is a chat administrator, it can send an ephemeral message to any non-bot member of the chat at any time without needing to specify a *callback_query_id* or *reply_parameters.ephemeral_message_id*. In this case, the message may be delivered across multiple active client applications of the user, but is regardless not guaranteed to be delivered to any of them.
+- If the bot is a chat administrator, it can send an ephemeral message to any non-bot member of the chat at any time without needing to specify *ephemeral_message_parameters.callback_query_id* or *reply_parameters.ephemeral_message_id*. In this case, the message may be delivered across multiple active client applications of the user, but is regardless not guaranteed to be delivered to any of them.
 
 #### Paid Broadcasts
 
@@ -3712,10 +3714,10 @@ Use this method to forward messages of any kind. Service messages and messages w
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username` |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | direct_messages_topic_id | Integer | Optional | Identifier of the direct messages topic to which the message will be forwarded; required if the message is forwarded to a direct messages chat |
-| from_chat_id | Integer or String | Yes | Unique identifier for the chat where the original message was sent (or username of the target bot, supergroup, or channel in the format `@username) |
+| from_chat_id | Integer or String | Yes | Unique identifier for the chat where the original message was sent (or username of the target bot, supergroup, or channel in the format `@username`) |
 | video_start_timestamp | Integer | Optional | New start timestamp for the forwarded video in the message |
 | disable_notification | Boolean | Optional | Sends the message [silently](https://telegram.org/blog/channels-2-0#silent-messages). Users will receive a notification with no sound. |
 | protect_content | Boolean | Optional | Protects the contents of the forwarded message from forwarding and saving |
@@ -3729,10 +3731,10 @@ Use this method to forward multiple messages of any kind. If some of the specifi
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username` |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | direct_messages_topic_id | Integer | Optional | Identifier of the direct messages topic to which the messages will be forwarded; required if the messages are forwarded to a direct messages chat |
-| from_chat_id | Integer or String | Yes | Unique identifier for the chat where the original messages were sent (or username of the target bot, supergroup, or channel in the format `@username) |
+| from_chat_id | Integer or String | Yes | Unique identifier for the chat where the original messages were sent (or username of the target bot, supergroup, or channel in the format `@username`) |
 | message_ids | Array of Integer | Yes | A JSON-serialized list of 1-100 identifiers of messages in the chat *from_chat_id* to forward. The identifiers must be specified in a strictly increasing order. |
 | disable_notification | Boolean | Optional | Sends the messages [silently](https://telegram.org/blog/channels-2-0#silent-messages). Users will receive a notification with no sound. |
 | protect_content | Boolean | Optional | Protects the contents of the forwarded messages from forwarding and saving |
@@ -3743,10 +3745,10 @@ Use this method to copy messages of any kind. Service messages, paid media messa
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username` |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | direct_messages_topic_id | Integer | Optional | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
-| from_chat_id | Integer or String | Yes | Unique identifier for the chat where the original message was sent (or username of the target bot, supergroup, or channel in the format `@username) |
+| from_chat_id | Integer or String | Yes | Unique identifier for the chat where the original message was sent (or username of the target bot, supergroup, or channel in the format `@username`) |
 | message_id | Integer | Yes | Message identifier in the chat specified in *from_chat_id* |
 | video_start_timestamp | Integer | Optional | New start timestamp for the copied video in the message |
 | caption | String | Optional | New caption for media, 0-1024 characters after entities parsing. If not specified, the original caption is kept. |
@@ -3767,10 +3769,10 @@ Use this method to copy messages of any kind. If some of the specified messages 
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username` |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | direct_messages_topic_id | Integer | Optional | Identifier of the direct messages topic to which the messages will be sent; required if the messages are sent to a direct messages chat |
-| from_chat_id | Integer or String | Yes | Unique identifier for the chat where the original messages were sent (or username of the target bot, supergroup, or channel in the format `@username) |
+| from_chat_id | Integer or String | Yes | Unique identifier for the chat where the original messages were sent (or username of the target bot, supergroup, or channel in the format `@username`) |
 | message_ids | Array of Integer | Yes | A JSON-serialized list of 1-100 identifiers of messages in the chat *from_chat_id* to copy. The identifiers must be specified in a strictly increasing order. |
 | disable_notification | Boolean | Optional | Sends the messages [silently](https://telegram.org/blog/channels-2-0#silent-messages). Users will receive a notification with no sound. |
 | protect_content | Boolean | Optional | Protects the contents of the sent messages from forwarding and saving |
@@ -3783,7 +3785,7 @@ Use this method to send photos. On success, the sent [Message](https://core.tele
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message will be sent |
-| chat_id | Integer or String | Optional | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username; required unless the message is sent as an ephemeral reply to a callback query |
+| chat_id | Integer or String | Optional | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | direct_messages_topic_id | Integer | Optional | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
 | ephemeral_message_parameters | [EphemeralMessageParameters](https://core.telegram.org/bots/api#ephemeralmessageparameters) | Optional | A JSON-serialized object containing the parameters of the ephemeral message to send |
@@ -3808,17 +3810,17 @@ Use this method to send live photos. On success, the sent [Message](https://core
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message will be sent |
-| chat_id | Integer or String | Optional | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username; required unless the message is sent as an ephemeral reply to a callback query |
+| chat_id | Integer or String | Optional | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | direct_messages_topic_id | Integer | Optional | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
 | ephemeral_message_parameters | [EphemeralMessageParameters](https://core.telegram.org/bots/api#ephemeralmessageparameters) | Optional | A JSON-serialized object containing the parameters of the ephemeral message to send |
 | live_photo | [InputFile](https://core.telegram.org/bots/api#inputfile) or String | Yes | Live photo video to send. The video must be no longer than 10 seconds and must not exceed 10 MB in size. Pass a file_id as String to send a video that exists on the Telegram servers (recommended) or upload a new video using multipart/form-data. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files). Sending live photos by a URL is currently unsupported. |
-| photo | [InputFile](https://core.telegram.org/bots/api#inputfile) or String | Yes | The static photo to send. Pass a file_id as String to send a photo that exists on the Telegram servers (recommended) or upload a new video using multipart/form-data. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files). Sending live photos by a URL is currently unsupported. |
-| caption | String | Optional | Video caption (may also be used when resending videos by *file_id*), 0-1024 characters after entities parsing |
-| parse_mode | String | Optional | Mode for parsing entities in the video caption. See [formatting options](https://core.telegram.org/bots/api#formatting-options) for more details. |
+| photo | [InputFile](https://core.telegram.org/bots/api#inputfile) or String | Yes | The static photo to send. Pass a file_id as String to send a photo that exists on the Telegram servers (recommended) or upload a new photo using multipart/form-data. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files). Sending live photos by a URL is currently unsupported. |
+| caption | String | Optional | Live photo caption (may also be used when resending live photos by *file_id*), 0-1024 characters after entities parsing |
+| parse_mode | String | Optional | Mode for parsing entities in the live photo caption. See [formatting options](https://core.telegram.org/bots/api#formatting-options) for more details. |
 | caption_entities | Array of [MessageEntity](https://core.telegram.org/bots/api#messageentity) | Optional | A JSON-serialized list of special entities that appear in the caption, which can be specified instead of *parse_mode* |
 | show_caption_above_media | Boolean | Optional | Pass *True* if the caption must be shown above the message media |
-| has_spoiler | Boolean | Optional | Pass *True* if the video needs to be covered with a spoiler animation |
+| has_spoiler | Boolean | Optional | Pass *True* if the live photo needs to be covered with a spoiler animation |
 | disable_notification | Boolean | Optional | Sends the message [silently](https://telegram.org/blog/channels-2-0#silent-messages). Users will receive a notification with no sound. |
 | protect_content | Boolean | Optional | Protects the contents of the sent message from forwarding and saving |
 | allow_paid_broadcast | Boolean | Optional | Pass *True* to allow up to 1000 messages per second, ignoring [broadcasting limits](https://core.telegram.org/bots/faq#how-can-i-message-all-of-my-bot-39s-subscribers-at-once) for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance. |
@@ -3829,14 +3831,14 @@ Use this method to send live photos. On success, the sent [Message](https://core
 
 #### sendAudio
 
-Use this method to send audio files, if you want Telegram clients to display them in the music player. Your audio must be in the .MP3 or .M4A format. On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned. Bots can currently send audio files of up to 50 MB in size, this limit may be changed in the future.
+Use this method to send audio files, if you want Telegram clients to display them in the music player. Your audio must be in the .MP3 or .M4A format. On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned. Bots can currently send audio files of up to 50 MB in size; this limit may be changed in the future.
 
 For sending voice messages, use the [sendVoice](https://core.telegram.org/bots/api#sendvoice) method instead.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message will be sent |
-| chat_id | Integer or String | Optional | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username; required unless the message is sent as an ephemeral reply to a callback query |
+| chat_id | Integer or String | Optional | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | direct_messages_topic_id | Integer | Optional | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
 | ephemeral_message_parameters | [EphemeralMessageParameters](https://core.telegram.org/bots/api#ephemeralmessageparameters) | Optional | A JSON-serialized object containing the parameters of the ephemeral message to send |
@@ -3847,7 +3849,7 @@ For sending voice messages, use the [sendVoice](https://core.telegram.org/bots/a
 | duration | Integer | Optional | Duration of the audio in seconds |
 | performer | String | Optional | Performer |
 | title | String | Optional | Track name |
-| thumbnail | [InputFile](https://core.telegram.org/bots/api#inputfile) or String | Optional | Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) |
+| thumbnail | [InputFile](https://core.telegram.org/bots/api#inputfile) or String | Optional | Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) |
 | disable_notification | Boolean | Optional | Sends the message [silently](https://telegram.org/blog/channels-2-0#silent-messages). Users will receive a notification with no sound. |
 | protect_content | Boolean | Optional | Protects the contents of the sent message from forwarding and saving |
 | allow_paid_broadcast | Boolean | Optional | Pass *True* to allow up to 1000 messages per second, ignoring [broadcasting limits](https://core.telegram.org/bots/faq#how-can-i-message-all-of-my-bot-39s-subscribers-at-once) for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance. |
@@ -3858,17 +3860,17 @@ For sending voice messages, use the [sendVoice](https://core.telegram.org/bots/a
 
 #### sendDocument
 
-Use this method to send general files. On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned. Bots can currently send files of any type of up to 50 MB in size, this limit may be changed in the future.
+Use this method to send general files. On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned. Bots can currently send files of any type of up to 50 MB in size; this limit may be changed in the future.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message will be sent |
-| chat_id | Integer or String | Optional | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username; required unless the message is sent as an ephemeral reply to a callback query |
+| chat_id | Integer or String | Optional | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | direct_messages_topic_id | Integer | Optional | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
 | ephemeral_message_parameters | [EphemeralMessageParameters](https://core.telegram.org/bots/api#ephemeralmessageparameters) | Optional | A JSON-serialized object containing the parameters of the ephemeral message to send |
 | document | [InputFile](https://core.telegram.org/bots/api#inputfile) or String | Yes | File to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a file from the Internet, or upload a new one using multipart/form-data. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) |
-| thumbnail | [InputFile](https://core.telegram.org/bots/api#inputfile) or String | Optional | Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) |
+| thumbnail | [InputFile](https://core.telegram.org/bots/api#inputfile) or String | Optional | Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) |
 | caption | String | Optional | Document caption (may also be used when resending documents by *file_id*), 0-1024 characters after entities parsing |
 | parse_mode | String | Optional | Mode for parsing entities in the document caption. See [formatting options](https://core.telegram.org/bots/api#formatting-options) for more details. |
 | caption_entities | Array of [MessageEntity](https://core.telegram.org/bots/api#messageentity) | Optional | A JSON-serialized list of special entities that appear in the caption, which can be specified instead of *parse_mode* |
@@ -3883,12 +3885,12 @@ Use this method to send general files. On success, the sent [Message](https://co
 
 #### sendVideo
 
-Use this method to send video files, Telegram clients support MPEG4 videos (other formats may be sent as [Document](https://core.telegram.org/bots/api#document)). On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned. Bots can currently send video files of up to 50 MB in size, this limit may be changed in the future.
+Use this method to send video files; Telegram clients support MPEG4 videos (other formats may be sent as [Document](https://core.telegram.org/bots/api#document)). On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned. Bots can currently send video files of up to 50 MB in size; this limit may be changed in the future.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message will be sent |
-| chat_id | Integer or String | Optional | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username; required unless the message is sent as an ephemeral reply to a callback query |
+| chat_id | Integer or String | Optional | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | direct_messages_topic_id | Integer | Optional | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
 | ephemeral_message_parameters | [EphemeralMessageParameters](https://core.telegram.org/bots/api#ephemeralmessageparameters) | Optional | A JSON-serialized object containing the parameters of the ephemeral message to send |
@@ -3896,7 +3898,7 @@ Use this method to send video files, Telegram clients support MPEG4 videos (othe
 | duration | Integer | Optional | Duration of sent video in seconds |
 | width | Integer | Optional | Video width |
 | height | Integer | Optional | Video height |
-| thumbnail | [InputFile](https://core.telegram.org/bots/api#inputfile) or String | Optional | Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) |
+| thumbnail | [InputFile](https://core.telegram.org/bots/api#inputfile) or String | Optional | Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) |
 | cover | [InputFile](https://core.telegram.org/bots/api#inputfile) or String | Optional | Cover for the video in the message. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) |
 | start_timestamp | Integer | Optional | Start timestamp for the video in the message |
 | caption | String | Optional | Video caption (may also be used when resending videos by *file_id*), 0-1024 characters after entities parsing |
@@ -3915,12 +3917,12 @@ Use this method to send video files, Telegram clients support MPEG4 videos (othe
 
 #### sendAnimation
 
-Use this method to send animation files (GIF or H.264/MPEG-4 AVC video without sound). On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned. Bots can currently send animation files of up to 50 MB in size, this limit may be changed in the future.
+Use this method to send animation files (GIF or H.264/MPEG-4 AVC video without sound). On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned. Bots can currently send animation files of up to 50 MB in size; this limit may be changed in the future.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message will be sent |
-| chat_id | Integer or String | Optional | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username; required unless the message is sent as an ephemeral reply to a callback query |
+| chat_id | Integer or String | Optional | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | direct_messages_topic_id | Integer | Optional | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
 | ephemeral_message_parameters | [EphemeralMessageParameters](https://core.telegram.org/bots/api#ephemeralmessageparameters) | Optional | A JSON-serialized object containing the parameters of the ephemeral message to send |
@@ -3928,8 +3930,8 @@ Use this method to send animation files (GIF or H.264/MPEG-4 AVC video without s
 | duration | Integer | Optional | Duration of sent animation in seconds |
 | width | Integer | Optional | Animation width |
 | height | Integer | Optional | Animation height |
-| thumbnail | [InputFile](https://core.telegram.org/bots/api#inputfile) or String | Optional | Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) |
-| caption | String | Optional | Animation caption (may also be used when resending animation by *file_id*), 0-1024 characters after entities parsing |
+| thumbnail | [InputFile](https://core.telegram.org/bots/api#inputfile) or String | Optional | Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) |
+| caption | String | Optional | Animation caption (may also be used when resending animations by *file_id*), 0-1024 characters after entities parsing |
 | parse_mode | String | Optional | Mode for parsing entities in the animation caption. See [formatting options](https://core.telegram.org/bots/api#formatting-options) for more details. |
 | caption_entities | Array of [MessageEntity](https://core.telegram.org/bots/api#messageentity) | Optional | A JSON-serialized list of special entities that appear in the caption, which can be specified instead of *parse_mode* |
 | show_caption_above_media | Boolean | Optional | Pass *True* if the caption must be shown above the message media |
@@ -3944,12 +3946,12 @@ Use this method to send animation files (GIF or H.264/MPEG-4 AVC video without s
 
 #### sendVoice
 
-Use this method to send audio files, if you want Telegram clients to display the file as a playable voice message. For this to work, your audio must be in an .OGG file encoded with OPUS, or in .MP3 format, or in .M4A format (other formats may be sent as [Audio](https://core.telegram.org/bots/api#audio) or [Document](https://core.telegram.org/bots/api#document)). On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned. Bots can currently send voice messages of up to 50 MB in size, this limit may be changed in the future.
+Use this method to send audio files, if you want Telegram clients to display the file as a playable voice message. For this to work, your audio must be in an .OGG file encoded with OPUS, or in .MP3 format, or in .M4A format (other formats may be sent as [Audio](https://core.telegram.org/bots/api#audio) or [Document](https://core.telegram.org/bots/api#document)). On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned. Bots can currently send voice messages of up to 50 MB in size; this limit may be changed in the future.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message will be sent |
-| chat_id | Integer or String | Optional | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username; required unless the message is sent as an ephemeral reply to a callback query |
+| chat_id | Integer or String | Optional | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | direct_messages_topic_id | Integer | Optional | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
 | ephemeral_message_parameters | [EphemeralMessageParameters](https://core.telegram.org/bots/api#ephemeralmessageparameters) | Optional | A JSON-serialized object containing the parameters of the ephemeral message to send |
@@ -3968,19 +3970,19 @@ Use this method to send audio files, if you want Telegram clients to display the
 
 #### sendVideoNote
 
-Use this method to send a rounded square MPEG4 video of up to 1 minute long. On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned.
+Use this method to send a rounded square MPEG4 video up to 1 minute long. On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message will be sent |
-| chat_id | Integer or String | Optional | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username; required unless the message is sent as an ephemeral reply to a callback query |
+| chat_id | Integer or String | Optional | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | direct_messages_topic_id | Integer | Optional | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
 | ephemeral_message_parameters | [EphemeralMessageParameters](https://core.telegram.org/bots/api#ephemeralmessageparameters) | Optional | A JSON-serialized object containing the parameters of the ephemeral message to send |
 | video_note | [InputFile](https://core.telegram.org/bots/api#inputfile) or String | Yes | Video note to send. Pass a file_id as String to send a video note that exists on the Telegram servers (recommended) or upload a new video using multipart/form-data. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files). Sending video notes by a URL is currently unsupported. |
 | duration | Integer | Optional | Duration of sent video in seconds |
 | length | Integer | Optional | Video width and height, i.e. diameter of the video message |
-| thumbnail | [InputFile](https://core.telegram.org/bots/api#inputfile) or String | Optional | Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) |
+| thumbnail | [InputFile](https://core.telegram.org/bots/api#inputfile) or String | Optional | Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files) |
 | disable_notification | Boolean | Optional | Sends the message [silently](https://telegram.org/blog/channels-2-0#silent-messages). Users will receive a notification with no sound. |
 | protect_content | Boolean | Optional | Protects the contents of the sent message from forwarding and saving |
 | allow_paid_broadcast | Boolean | Optional | Pass *True* to allow up to 1000 messages per second, ignoring [broadcasting limits](https://core.telegram.org/bots/faq#how-can-i-message-all-of-my-bot-39s-subscribers-at-once) for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance. |
@@ -3995,7 +3997,7 @@ Use this method to send a message with an [HTML widget](https://core.telegram.or
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username` |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | html | String | Yes | HTML code of the widget, 1-32768 bytes. The code must not exceed 4096 bytes when compressed by zlib with the maximum compression level. |
 | width | Integer | Optional | Width of the widget in logical pixels; omit if the widget must occupy the whole width of the message bubble. The width is clamped by the app to the range from 200 to the maximum width of the message bubble. |
@@ -4017,11 +4019,11 @@ Use this method to send a message with an [HTML widget](https://core.telegram.or
 
 #### sendSharedWidget
 
-Use this method to send again a shared widget created by the bot. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can't be forwarded. On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned.
+Use this method to resend a shared widget created by the bot. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can't be forwarded. On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username` |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | widget_id | String | Yes | Unique identifier of the shared widget |
 | chat_data | String | Optional | Data of the widget, which is specific to the message, 0-1024 bytes |
@@ -4043,12 +4045,12 @@ Use this method to send paid media. On success, the sent [Message](https://core.
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message will be sent |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username. If the chat is a channel, all Telegram Star proceeds from this media will be credited to the chat's balance. Otherwise, they will be credited to the bot's balance. |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`. If the chat is a channel, all Telegram Star proceeds from this media will be credited to the chat's balance. Otherwise, they will be credited to the bot's balance. |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | direct_messages_topic_id | Integer | Optional | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
 | star_count | Integer | Yes | The number of Telegram Stars that must be paid to buy access to the media; 1-25000 |
 | media | Array of [InputPaidMedia](https://core.telegram.org/bots/api#inputpaidmedia) | Yes | A JSON-serialized Array describing the media to be sent; up to 10 items |
-| payload | String | Optional | Bot-defined paid media payload, 0-128 bytes. This will not be displayed to the user, use it for your internal processes. |
+| payload | String | Optional | Bot-defined paid media payload, 0-128 bytes. This will not be displayed to the user; use it for your internal processes. |
 | caption | String | Optional | Media caption, 0-1024 characters after entities parsing |
 | parse_mode | String | Optional | Mode for parsing entities in the media caption. See [formatting options](https://core.telegram.org/bots/api#formatting-options) for more details. |
 | caption_entities | Array of [MessageEntity](https://core.telegram.org/bots/api#messageentity) | Optional | A JSON-serialized list of special entities that appear in the caption, which can be specified instead of *parse_mode* |
@@ -4062,12 +4064,12 @@ Use this method to send paid media. On success, the sent [Message](https://core.
 
 #### sendMediaGroup
 
-Use this method to send a group of photos, live photos, videos, documents or audios as an album. Documents and audio files can be only grouped in an album with messages of the same type. On success, an Array of [Message](https://core.telegram.org/bots/api#message) objects that were sent is returned.
+Use this method to send a group of photos, live photos, videos, documents or audios as an album. Documents and audio files can only be grouped in an album with messages of the same type. On success, an Array of [Message](https://core.telegram.org/bots/api#message) objects that were sent is returned.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message will be sent |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username` |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | direct_messages_topic_id | Integer | Optional | Identifier of the direct messages topic to which the messages will be sent; required if the messages are sent to a direct messages chat |
 | media | Array of [InputMediaAudio](https://core.telegram.org/bots/api#inputmediaaudio), [InputMediaDocument](https://core.telegram.org/bots/api#inputmediadocument), [InputMediaLivePhoto](https://core.telegram.org/bots/api#inputmedialivephoto), [InputMediaPhoto](https://core.telegram.org/bots/api#inputmediaphoto) and [InputMediaVideo](https://core.telegram.org/bots/api#inputmediavideo) | Yes | A JSON-serialized Array describing messages to be sent, must include 2-10 items |
@@ -4079,12 +4081,12 @@ Use this method to send a group of photos, live photos, videos, documents or aud
 
 #### sendLocation
 
-Use this method to send point on the map. On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned.
+Use this method to send a point on the map. On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message will be sent |
-| chat_id | Integer or String | Optional | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username; required unless the message is sent as an ephemeral reply to a callback query |
+| chat_id | Integer or String | Optional | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | direct_messages_topic_id | Integer | Optional | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
 | ephemeral_message_parameters | [EphemeralMessageParameters](https://core.telegram.org/bots/api#ephemeralmessageparameters) | Optional | A JSON-serialized object containing the parameters of the ephemeral message to send |
@@ -4109,7 +4111,7 @@ Use this method to send information about a venue. On success, the sent [Message
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message will be sent |
-| chat_id | Integer or String | Optional | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username; required unless the message is sent as an ephemeral reply to a callback query |
+| chat_id | Integer or String | Optional | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | direct_messages_topic_id | Integer | Optional | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
 | ephemeral_message_parameters | [EphemeralMessageParameters](https://core.telegram.org/bots/api#ephemeralmessageparameters) | Optional | A JSON-serialized object containing the parameters of the ephemeral message to send |
@@ -4136,7 +4138,7 @@ Use this method to send phone contacts. On success, the sent [Message](https://c
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message will be sent |
-| chat_id | Integer or String | Optional | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username; required unless the message is sent as an ephemeral reply to a callback query |
+| chat_id | Integer or String | Optional | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | direct_messages_topic_id | Integer | Optional | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
 | ephemeral_message_parameters | [EphemeralMessageParameters](https://core.telegram.org/bots/api#ephemeralmessageparameters) | Optional | A JSON-serialized object containing the parameters of the ephemeral message to send |
@@ -4159,7 +4161,7 @@ Use this method to send a native poll. On success, the sent [Message](https://co
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message will be sent |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username. Polls can't be sent to channel direct messages chats. |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`. Polls can't be sent to channel direct messages chats. |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | question | String | Yes | Poll question, 1-300 characters |
 | question_parse_mode | String | Optional | Mode for parsing entities in the question. See [formatting options](https://core.telegram.org/bots/api#formatting-options) for more details. Currently, only custom emoji entities are allowed. |
@@ -4168,7 +4170,7 @@ Use this method to send a native poll. On success, the sent [Message](https://co
 | is_anonymous | Boolean | Optional | *True*, if the poll needs to be anonymous, defaults to *True* |
 | type | String | Optional | Poll type, “quiz” or “regular”, defaults to “regular” |
 | allows_multiple_answers | Boolean | Optional | Pass *True* if the poll allows multiple answers, defaults to *False* |
-| allows_revoting | Boolean | Optional | Pass *True* if the poll allows to change chosen answer options, defaults to *False* for quizzes and to *True* for regular polls |
+| allows_revoting | Boolean | Optional | Pass *True* if the poll allows changing the chosen answer options, defaults to *False* for quizzes and to *True* for regular polls |
 | shuffle_options | Boolean | Optional | Pass *True* if the poll options must be shown in random order |
 | allow_adding_options | Boolean | Optional | Pass *True* if answer options can be added to the poll after creation; not supported for anonymous polls and quizzes |
 | hide_results_until_closes | Boolean | Optional | Pass *True* if poll results must be shown only after the poll closes |
@@ -4200,7 +4202,7 @@ Use this method to send a checklist on behalf of a connected business account. O
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Yes | Unique identifier of the business connection on behalf of which the message will be sent |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot in the format `@username` |
 | checklist | [InputChecklist](https://core.telegram.org/bots/api#inputchecklist) | Yes | A JSON-serialized object for the checklist to send |
 | disable_notification | Boolean | Optional | Sends the message silently. Users will receive a notification with no sound. |
 | protect_content | Boolean | Optional | Protects the contents of the sent message from forwarding and saving |
@@ -4215,7 +4217,7 @@ Use this method to send an animated emoji that will display a random value. On s
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message will be sent |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username` |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | direct_messages_topic_id | Integer | Optional | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
 | emoji | String | Optional | Emoji on which the dice throw animation is based. Currently, must be one of “🎲”, “🎯”, “🏀”, “⚽”, “🎳”, or “🎰”. Dice can have values 1-6 for “🎲”, “🎯” and “🎳”, values 1-5 for “🏀” and “⚽”, and values 1-64 for “🎰”. Defaults to “🎲”. |
@@ -4253,7 +4255,7 @@ We only recommend using this method when a response from the bot will take a **n
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the action will be sent |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot or supergroup in the format `@username. Channel chats and channel direct messages chats aren't supported. |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot or supergroup in the format `@username`. Channel chats and channel direct messages chats aren't supported. |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread or topic of a forum; for supergroups and private chats of bots with forum topic mode enabled only |
 | action | String | Yes | Type of action to broadcast. Choose one, depending on what the user is about to receive: *typing* for [text messages](https://core.telegram.org/bots/api#sendmessage), *upload_photo* for [photos](https://core.telegram.org/bots/api#sendphoto), *record_video* or *upload_video* for [videos](https://core.telegram.org/bots/api#sendvideo), *record_voice* or *upload_voice* for [voice notes](https://core.telegram.org/bots/api#sendvoice), *upload_document* for [general files](https://core.telegram.org/bots/api#senddocument), *choose_sticker* for [stickers](https://core.telegram.org/bots/api#sendsticker), *find_location* for [location data](https://core.telegram.org/bots/api#sendlocation), *record_video_note* or *upload_video_note* for [video notes](https://core.telegram.org/bots/api#sendvideonote). |
 
@@ -4263,7 +4265,7 @@ Use this method to change the chosen reactions on a message. Service messages of
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username` |
 | message_id | Integer | Yes | Identifier of the target message. If the message belongs to a media group, the reaction is set to the first non-deleted message in the group instead. |
 | reaction | Array of [ReactionType](https://core.telegram.org/bots/api#reactiontype) | Optional | A JSON-serialized list of reaction types to set on the message. Currently, as non-premium users, bots can set up to one reaction per message. A custom emoji reaction can be used if it is either already present on the message or explicitly allowed by chat administrators. Paid reactions can't be used by bots. |
 | is_big | Boolean | Optional | Pass *True* to set the reaction with a big animation |
@@ -4300,7 +4302,7 @@ Changes the emoji status for a given user that previously allowed the bot to man
 
 #### getFile
 
-Use this method to get basic information about a file and prepare it for downloading. For the moment, bots can download files of up to 20MB in size. On success, a [File](https://core.telegram.org/bots/api#file) object is returned. The file can then be downloaded via the link `https://api.telegram.org/file/bot<token>/<file_path>, where `<file_path> is taken from the response. It is guaranteed that the link will be valid for at least 1 hour. When the link expires, a new one can be requested by calling [getFile](https://core.telegram.org/bots/api#getfile) again.
+Use this method to get basic information about a file and prepare it for downloading. For the moment, bots can download files of up to 20MB in size. On success, a [File](https://core.telegram.org/bots/api#file) object is returned. The file can then be downloaded via the link `https://api.telegram.org/file/bot<token>/<file_path>`, where `<file_path>` is taken from the response. It is guaranteed that the link will be valid for at least 1 hour. When the link expires, a new one can be requested by calling [getFile](https://core.telegram.org/bots/api#getfile) again.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -4314,9 +4316,9 @@ Use this method to ban a user in a group, a supergroup or a channel. In the case
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target group or username of the target supergroup or channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target group or username of the target supergroup or channel in the format `@username` |
 | user_id | Integer | Yes | Unique identifier of the target user |
-| until_date | Integer | Optional | Date when the user will be unbanned; Unix time. If user is banned for more than 366 days or less than 30 seconds from the current time they are considered to be banned forever. Applied for supergroups and channels only. |
+| until_date | Integer | Optional | Date when the user will be unbanned; Unix time. If the user is banned for more than 366 days or less than 30 seconds from the current time, they are considered to be banned forever. Applied for supergroups and channels only. |
 | revoke_messages | Boolean | Optional | Pass *True* to delete all messages from the chat for the user that is being removed. If *False*, the user will be able to see messages in the group that were sent before the user was removed. Always *True* for supergroups and channels. |
 
 #### unbanChatMember
@@ -4325,7 +4327,7 @@ Use this method to unban a previously banned user in a supergroup or channel. Th
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target group or username of the target supergroup or channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target group or username of the target supergroup or channel in the format `@username` |
 | user_id | Integer | Yes | Unique identifier of the target user |
 | only_if_banned | Boolean | Optional | Do nothing if the user is not banned |
 
@@ -4335,11 +4337,11 @@ Use this method to restrict a user in a supergroup. The bot must be an administr
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username` |
 | user_id | Integer | Yes | Unique identifier of the target user |
 | permissions | [ChatPermissions](https://core.telegram.org/bots/api#chatpermissions) | Yes | A JSON-serialized object for new user permissions |
 | use_independent_chat_permissions | Boolean | Optional | Pass *True* if chat permissions are set independently. Otherwise, the *can_send_other_messages* and *can_add_web_page_previews* permissions will imply the *can_send_messages*, *can_send_audios*, *can_send_documents*, *can_send_photos*, *can_send_videos*, *can_send_video_notes*, and *can_send_voice_notes* permissions; the *can_send_polls* permission will imply the *can_send_messages* permission. |
-| until_date | Integer | Optional | Date when restrictions will be lifted for the user; Unix time. If user is restricted for more than 366 days or less than 30 seconds from the current time, they are considered to be restricted forever. |
+| until_date | Integer | Optional | Date when restrictions will be lifted for the user; Unix time. If the user is restricted for more than 366 days or less than 30 seconds from the current time, they are considered to be restricted forever. |
 
 #### promoteChatMember
 
@@ -4347,7 +4349,7 @@ Use this method to promote or demote a user in a supergroup or a channel. The bo
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username` |
 | user_id | Integer | Yes | Unique identifier of the target user |
 | is_anonymous | Boolean | Optional | Pass *True* if the administrator's presence in the chat is hidden |
 | can_manage_chat | Boolean | Optional | Pass *True* if the administrator can access the chat event log, get boost list, see hidden supergroup and channel members, report spam messages, ignore slow mode, and send messages to the chat without paying Telegram Stars. Implied by any other administrator privilege. |
@@ -4355,7 +4357,7 @@ Use this method to promote or demote a user in a supergroup or a channel. The bo
 | can_manage_video_chats | Boolean | Optional | Pass *True* if the administrator can manage video chats |
 | can_restrict_members | Boolean | Optional | Pass *True* if the administrator can restrict, ban or unban chat members, or access supergroup statistics. For backward compatibility, defaults to *True* for promotions of channel administrators. |
 | can_promote_members | Boolean | Optional | Pass *True* if the administrator can add new administrators with a subset of their own privileges or demote administrators that they have promoted, directly or indirectly (promoted by administrators that were appointed by him) |
-| can_change_info | Boolean | Optional | Pass *True* if the administrator can change chat title, photo and other settings |
+| can_change_info | Boolean | Optional | Pass *True* if the administrator can change the chat title, photo and other settings |
 | can_invite_users | Boolean | Optional | Pass *True* if the administrator can invite new users to the chat |
 | can_post_stories | Boolean | Optional | Pass *True* if the administrator can post stories to the chat |
 | can_edit_stories | Boolean | Optional | Pass *True* if the administrator can edit stories posted by other users, post stories to the chat page, pin chat stories, and access the chat's story archive |
@@ -4374,7 +4376,7 @@ Use this method to set a custom title for an administrator in a supergroup promo
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username` |
 | user_id | Integer | Yes | Unique identifier of the target user |
 | custom_title | String | Yes | New custom title for the administrator; 0-16 characters, emoji are not allowed |
 
@@ -4384,7 +4386,7 @@ Use this method to set a tag for a regular member in a group or a supergroup. Th
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username` |
 | user_id | Integer | Yes | Unique identifier of the target user |
 | tag | String | Optional | New tag for the member; 0-16 characters, emoji are not allowed |
 
@@ -4394,7 +4396,7 @@ Use this method to ban a channel chat in a supergroup or a channel. Until the ch
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username` |
 | sender_chat_id | Integer | Yes | Unique identifier of the target sender chat |
 
 #### unbanChatSenderChat
@@ -4403,16 +4405,16 @@ Use this method to unban a previously banned channel chat in a supergroup or cha
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username` |
 | sender_chat_id | Integer | Yes | Unique identifier of the target sender chat |
 
 #### setChatPermissions
 
-Use this method to set default chat permissions for all members. The bot must be an administrator in the group or a supergroup for this to work and must have the *can_restrict_members* administrator rights. Returns *True* on success.
+Use this method to set default chat permissions for all members. The bot must be an administrator in the group or a supergroup for this to work and must have the *can_restrict_members* administrator right. Returns *True* on success.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username` |
 | permissions | [ChatPermissions](https://core.telegram.org/bots/api#chatpermissions) | Yes | A JSON-serialized object for new default chat permissions |
 | use_independent_chat_permissions | Boolean | Optional | Pass *True* if chat permissions are set independently. Otherwise, the *can_send_other_messages* and *can_add_web_page_previews* permissions will imply the *can_send_messages*, *can_send_audios*, *can_send_documents*, *can_send_photos*, *can_send_videos*, *can_send_video_notes*, and *can_send_voice_notes* permissions; the *can_send_polls* permission will imply the *can_send_messages* permission. |
 
@@ -4422,17 +4424,17 @@ Use this method to generate a new primary invite link for a chat; any previously
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username` |
 
 > Note: Each administrator in a chat generates their own invite links. Bots can't use invite links generated by other administrators. If you want your bot to work with invite links, it will need to generate its own link using [exportChatInviteLink](https://core.telegram.org/bots/api#exportchatinvitelink) or by calling the [getChat](https://core.telegram.org/bots/api#getchat) method. If your bot needs to generate a new primary invite link replacing its previous one, use [exportChatInviteLink](https://core.telegram.org/bots/api#exportchatinvitelink) again.
 
 #### createChatInviteLink
 
-Use this method to create an additional invite link for a chat. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. The link can be revoked using the method [revokeChatInviteLink](https://core.telegram.org/bots/api#revokechatinvitelink). Returns the new invite link as [ChatInviteLink](https://core.telegram.org/bots/api#chatinvitelink) object.
+Use this method to create an additional invite link for a chat. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. The link can be revoked using the method [revokeChatInviteLink](https://core.telegram.org/bots/api#revokechatinvitelink). Returns the new invite link as a [ChatInviteLink](https://core.telegram.org/bots/api#chatinvitelink) object.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username` |
 | name | String | Optional | Invite link name; 0-32 characters |
 | expire_date | Integer | Optional | Point in time (Unix timestamp) when the link will expire |
 | member_limit | Integer | Optional | The maximum number of users that can be members of the chat simultaneously after joining the chat via this invite link; 1-99999 |
@@ -4444,7 +4446,7 @@ Use this method to edit a non-primary invite link created by the bot. The bot mu
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username` |
 | invite_link | String | Yes | The invite link to edit |
 | name | String | Optional | Invite link name; 0-32 characters |
 | expire_date | Integer | Optional | Point in time (Unix timestamp) when the link will expire |
@@ -4453,32 +4455,32 @@ Use this method to edit a non-primary invite link created by the bot. The bot mu
 
 #### createChatSubscriptionInviteLink
 
-Use this method to create a [subscription invite link](https://telegram.org/blog/superchannels-star-reactions-subscriptions#star-subscriptions) for a channel chat. The bot must have the *can_invite_users* administrator rights. The link can be edited using the method [editChatSubscriptionInviteLink](https://core.telegram.org/bots/api#editchatsubscriptioninvitelink) or revoked using the method [revokeChatInviteLink](https://core.telegram.org/bots/api#revokechatinvitelink). Returns the new invite link as a [ChatInviteLink](https://core.telegram.org/bots/api#chatinvitelink) object.
+Use this method to create a [subscription invite link](https://telegram.org/blog/superchannels-star-reactions-subscriptions#star-subscriptions) for a channel chat. The bot must have the *can_invite_users* administrator right. The link can be edited using the method [editChatSubscriptionInviteLink](https://core.telegram.org/bots/api#editchatsubscriptioninvitelink) or revoked using the method [revokeChatInviteLink](https://core.telegram.org/bots/api#revokechatinvitelink). Returns the new invite link as a [ChatInviteLink](https://core.telegram.org/bots/api#chatinvitelink) object.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target channel chat or username of the target channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target channel chat or username of the target channel in the format `@username` |
 | name | String | Optional | Invite link name; 0-32 characters |
 | subscription_period | Integer | Yes | The number of seconds the subscription will be active for before the next payment. Currently, it must always be 2592000 (30 days). |
 | subscription_price | Integer | Yes | The amount of Telegram Stars a user must pay initially and after each subsequent subscription period to be a member of the chat; 1-10000 |
 
 #### editChatSubscriptionInviteLink
 
-Use this method to edit a subscription invite link created by the bot. The bot must have the *can_invite_users* administrator rights. Returns the edited invite link as a [ChatInviteLink](https://core.telegram.org/bots/api#chatinvitelink) object.
+Use this method to edit a subscription invite link created by the bot. The bot must have the *can_invite_users* administrator right. Returns the edited invite link as a [ChatInviteLink](https://core.telegram.org/bots/api#chatinvitelink) object.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username` |
 | invite_link | String | Yes | The invite link to edit |
 | name | String | Optional | Invite link name; 0-32 characters |
 
 #### revokeChatInviteLink
 
-Use this method to revoke an invite link created by the bot. If the primary link is revoked, a new link is automatically generated. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns the revoked invite link as [ChatInviteLink](https://core.telegram.org/bots/api#chatinvitelink) object.
+Use this method to revoke an invite link created by the bot. If the primary link is revoked, a new link is automatically generated. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns the revoked invite link as a [ChatInviteLink](https://core.telegram.org/bots/api#chatinvitelink) object.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier of the target chat or username of the target channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier of the target chat or username of the target channel in the format `@username` |
 | invite_link | String | Yes | The invite link to revoke |
 
 #### approveChatJoinRequest
@@ -4487,7 +4489,7 @@ Use this method to approve a chat join request. The bot must be an administrator
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username` |
 | user_id | Integer | Yes | Unique identifier of the target user |
 
 #### declineChatJoinRequest
@@ -4496,7 +4498,7 @@ Use this method to decline a chat join request. The bot must be an administrator
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username` |
 | user_id | Integer | Yes | Unique identifier of the target user |
 
 #### answerChatJoinRequestQuery
@@ -4523,7 +4525,7 @@ Use this method to set a new profile photo for the chat. Photos can't be changed
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username` |
 | photo | [InputFile](https://core.telegram.org/bots/api#inputfile) | Yes | New chat photo, uploaded using multipart/form-data |
 
 #### deleteChatPhoto
@@ -4532,7 +4534,7 @@ Use this method to delete a chat photo. Photos can't be changed for private chat
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username` |
 
 #### setChatTitle
 
@@ -4540,7 +4542,7 @@ Use this method to change the title of a chat. Titles can't be changed for priva
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username` |
 | title | String | Yes | New chat title, 1-128 characters |
 
 #### setChatDescription
@@ -4549,7 +4551,7 @@ Use this method to change the description of a group, a supergroup or a channel.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username` |
 | description | String | Optional | New chat description, 0-255 characters |
 
 #### pinChatMessage
@@ -4559,7 +4561,7 @@ Use this method to add a message to the list of pinned messages in a chat. In pr
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message will be pinned |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username` |
 | message_id | Integer | Yes | Identifier of a message to pin |
 | disable_notification | Boolean | Optional | Pass *True* if it is not necessary to send a notification to all chat members about the new pinned message. Notifications are always disabled in channels and private chats. |
 
@@ -4570,7 +4572,7 @@ Use this method to remove a message from the list of pinned messages in a chat. 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message will be unpinned |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username` |
 | message_id | Integer | Optional | Identifier of the message to unpin. Required if *business_connection_id* is specified. If not specified, the most recent pinned message (by sending date) will be unpinned. |
 
 #### unpinAllChatMessages
@@ -4579,7 +4581,7 @@ Use this method to clear the list of pinned messages in a chat. In private chats
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username` |
 
 #### leaveChat
 
@@ -4587,7 +4589,7 @@ Use this method for your bot to leave a group, supergroup or channel. Returns *T
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup or channel in the format `@username. Channel direct messages chats aren't supported; leave the corresponding channel instead. |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup or channel in the format `@username`. Channel direct messages chats aren't supported; leave the corresponding channel instead. |
 
 #### getChat
 
@@ -4595,7 +4597,7 @@ Use this method to get up-to-date information about the chat. Returns a [ChatFul
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup or channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup or channel in the format `@username` |
 
 #### getChatAdministrators
 
@@ -4603,7 +4605,7 @@ Use this method to get a list of administrators in a chat. Returns an Array of [
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup or channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup or channel in the format `@username` |
 | return_bots | Boolean | Optional | Pass *True* to additionally receive all bots that are administrators of the chat. By default, bots other than the current bot are omitted. |
 
 #### getChatMemberCount
@@ -4612,7 +4614,7 @@ Use this method to get the number of members in a chat. Returns *Integer* on suc
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup or channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup or channel in the format `@username` |
 
 #### getChatMember
 
@@ -4620,7 +4622,7 @@ Use this method to get information about a member of a chat. The method is only 
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup or channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup or channel in the format `@username` |
 | user_id | Integer | Yes | Unique identifier of the target user |
 
 #### getChatShareThemeBackdrops
@@ -4642,7 +4644,7 @@ Use this method to set a new group sticker set for a supergroup. The bot must be
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username` |
 | sticker_set_name | String | Yes | Name of the sticker set to be set as the group sticker set |
 
 #### deleteChatStickerSet
@@ -4651,7 +4653,7 @@ Use this method to delete a group sticker set from a supergroup. The bot must be
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username` |
 
 #### getForumTopicIconStickers
 
@@ -4659,51 +4661,51 @@ Use this method to get custom emoji stickers, which can be used as a forum topic
 
 #### createForumTopic
 
-Use this method to create a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the *can_manage_topics* administrator right. In the case of a private chat, a link to the topic can be created in the format `https://t.me/<bot_username>/<message_thread_id>; the link opens the topic only for the user. Returns information about the created topic as a [ForumTopic](https://core.telegram.org/bots/api#forumtopic) object.
+Use this method to create a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the *can_manage_topics* administrator right. In the case of a private chat, a link to the topic can be created in the format `https://t.me/<bot_username>/<message_thread_id>`; the link opens the topic only for the user. Returns information about the created topic as a [ForumTopic](https://core.telegram.org/bots/api#forumtopic) object.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username` |
 | name | String | Yes | Topic name, 1-128 characters |
 | icon_color | Integer | Optional | Color of the topic icon in RGB format. Currently, must be one of 7322096 (0x6FB9F0), 16766590 (0xFFD67E), 13338331 (0xCB86DB), 9367192 (0x8EEE98), 16749490 (0xFF93B2), or 16478047 (0xFB6F5F). |
 | icon_custom_emoji_id | String | Optional | Unique identifier of the custom emoji shown as the topic icon. Use [getForumTopicIconStickers](https://core.telegram.org/bots/api#getforumtopiciconstickers) to get all allowed custom emoji identifiers. |
 
 #### editForumTopic
 
-Use this method to edit name and icon of a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the *can_manage_topics* administrator rights, unless it is the creator of the topic. Returns *True* on success.
+Use this method to edit the name and icon of a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the *can_manage_topics* administrator right, unless it is the creator of the topic. Returns *True* on success.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username` |
 | message_thread_id | Integer | Yes | Unique identifier for the target message thread of the forum topic |
 | name | String | Optional | New topic name, 0-128 characters. If not specified or empty, the current name of the topic will be kept. |
 | icon_custom_emoji_id | String | Optional | New unique identifier of the custom emoji shown as the topic icon. Use [getForumTopicIconStickers](https://core.telegram.org/bots/api#getforumtopiciconstickers) to get all allowed custom emoji identifiers. Pass an empty string to remove the icon. If not specified, the current icon will be kept. |
 
 #### closeForumTopic
 
-Use this method to close an open topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the *can_manage_topics* administrator rights, unless it is the creator of the topic. Returns *True* on success.
+Use this method to close an open topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the *can_manage_topics* administrator right, unless it is the creator of the topic. Returns *True* on success.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username` |
 | message_thread_id | Integer | Yes | Unique identifier for the target message thread of the forum topic |
 
 #### reopenForumTopic
 
-Use this method to reopen a closed topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the *can_manage_topics* administrator rights, unless it is the creator of the topic. Returns *True* on success.
+Use this method to reopen a closed topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the *can_manage_topics* administrator right, unless it is the creator of the topic. Returns *True* on success.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username` |
 | message_thread_id | Integer | Yes | Unique identifier for the target message thread of the forum topic |
 
 #### deleteForumTopic
 
-Use this method to delete a forum topic along with all its messages in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the *can_delete_messages* administrator rights. Returns *True* on success.
+Use this method to delete a forum topic along with all its messages in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the *can_delete_messages* administrator right. Returns *True* on success.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username` |
 | message_thread_id | Integer | Yes | Unique identifier for the target message thread of the forum topic |
 
 #### unpinAllForumTopicMessages
@@ -4712,49 +4714,49 @@ Use this method to clear the list of pinned messages in a forum topic in a forum
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username` |
 | message_thread_id | Integer | Yes | Unique identifier for the target message thread of the forum topic |
 
 #### editGeneralForumTopic
 
-Use this method to edit the name of the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the *can_manage_topics* administrator rights. Returns *True* on success.
+Use this method to edit the name of the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the *can_manage_topics* administrator right. Returns *True* on success.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username` |
 | name | String | Yes | New topic name, 1-128 characters |
 
 #### closeGeneralForumTopic
 
-Use this method to close an open 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the *can_manage_topics* administrator rights. Returns *True* on success.
+Use this method to close an open 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the *can_manage_topics* administrator right. Returns *True* on success.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username` |
 
 #### reopenGeneralForumTopic
 
-Use this method to reopen a closed 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the *can_manage_topics* administrator rights. The topic will be automatically unhidden if it was hidden. Returns *True* on success.
+Use this method to reopen a closed 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the *can_manage_topics* administrator right. The topic will be automatically unhidden if it was hidden. Returns *True* on success.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username` |
 
 #### hideGeneralForumTopic
 
-Use this method to hide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the *can_manage_topics* administrator rights. The topic will be automatically closed if it was open. Returns *True* on success.
+Use this method to hide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the *can_manage_topics* administrator right. The topic will be automatically closed if it was open. Returns *True* on success.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username` |
 
 #### unhideGeneralForumTopic
 
-Use this method to unhide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the *can_manage_topics* administrator rights. Returns *True* on success.
+Use this method to unhide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the *can_manage_topics* administrator right. Returns *True* on success.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username` |
 
 #### unpinAllGeneralForumTopicMessages
 
@@ -4762,20 +4764,20 @@ Use this method to clear the list of pinned messages in a General forum topic. T
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username` |
 
 #### answerCallbackQuery
 
 Use this method to send answers to callback queries sent from [inline keyboards](https://core.telegram.org/bots/features#inline-keyboards) or [rich messages](https://core.telegram.org/bots/api#richmessage). The answer will be displayed to the user as a notification at the top of the chat screen or as an alert. On success, *True* is returned.
 
-> Alternatively, the user can be redirected to the specified Game URL. For this option to work, you must first create a game for your bot via [@BotFather](https://t.me/botfather) and accept the terms. Otherwise, you may use links like `t.me/your_bot?start=XXXX that open your bot with a parameter.
+> Alternatively, the user can be redirected to the specified Game URL. For this option to work, you must first create a game for your bot via [@BotFather](https://t.me/botfather) and accept the terms. Otherwise, you may use links like `t.me/your_bot?start=XXXX` that open your bot with a parameter.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | callback_query_id | String | Yes | Unique identifier for the query to be answered |
 | text | String | Optional | Text of the notification. If not specified, nothing will be shown to the user, 0-200 characters. |
 | show_alert | Boolean | Optional | If *True*, an alert will be shown by the client instead of a notification at the top of the chat screen. Defaults to *False*. |
-| url | String | Optional | URL that will be opened by the user's client. If you have created a [Game](https://core.telegram.org/bots/api#game) and accepted the conditions via [@BotFather](https://t.me/botfather), specify the URL that opens your game - note that this will only work if the query comes from a [*callback_game*](https://core.telegram.org/bots/api#inlinekeyboardbutton) button.  Otherwise, you may use links like `t.me/your_bot?start=XXXX that open your bot with a parameter. |
+| url | String | Optional | URL that will be opened by the user's client. If you have created a [Game](https://core.telegram.org/bots/api#game) and accepted the conditions via [@BotFather](https://t.me/botfather), specify the URL that opens your game - note that this will only work if the query comes from a [*callback_game*](https://core.telegram.org/bots/api#inlinekeyboardbutton) button.  Otherwise, you may use links like `t.me/your_bot?start=XXXX` that open your bot with a parameter. |
 | cache_time | Integer | Optional | The maximum amount of time in seconds that the result of the callback query may be cached client-side. Defaults to 0. |
 
 #### answerWidgetQuery
@@ -4802,7 +4804,7 @@ Use this method to get the list of boosts added to a chat by a user. Requires ad
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the chat or username of the channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the chat or username of the channel in the format `@username` |
 | user_id | Integer | Yes | Unique identifier of the target user |
 
 #### getBusinessConnection
@@ -4849,7 +4851,7 @@ Use this method to change the access settings of a managed bot. Returns *True* o
 
 #### setMySettings
 
-Use this method to change settings of the bot. Settings that aren't specified remain unchanged. Returns *True* on success.
+Use this method to change the settings of the bot. Settings that aren't specified remain unchanged. Returns *True* on success.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -4992,7 +4994,7 @@ Use this method to get the current default administrator rights of the bot. Retu
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| for_channels | Boolean | Optional | Pass *True* to get default administrator rights of the bot in channels. Otherwise, default administrator rights of the bot for groups and supergroups will be returned. |
+| for_channels | Boolean | Optional | Pass *True* to get the default administrator rights of the bot in channels. Otherwise, the default administrator rights of the bot for groups and supergroups will be returned. |
 
 #### getAvailableGifts
 
@@ -5005,7 +5007,7 @@ Sends a gift to the given user or channel chat. The gift can't be converted to T
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | user_id | Integer | Optional | Required if *chat_id* is not specified. Unique identifier of the target user who will receive the gift. |
-| chat_id | Integer or String | Optional | Required if *user_id* is not specified. Unique identifier for the chat that will receive the gift or username of the channel in the format `@username. |
+| chat_id | Integer or String | Optional | Required if *user_id* is not specified. Unique identifier for the chat that will receive the gift or username of the channel in the format `@username`. |
 | gift_id | String | Yes | Identifier of the gift; limited gifts can't be sent to channel chats |
 | pay_for_upgrade | Boolean | Optional | Pass *True* to pay for the gift upgrade from the bot's balance, thereby making the upgrade free for the receiver |
 | text | String | Optional | Text that will be shown along with the gift; 0-128 characters |
@@ -5042,7 +5044,7 @@ Verifies a chat [on behalf of the organization](https://telegram.org/verify#thir
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username. Channel direct messages chats can't be verified. |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`. Channel direct messages chats can't be verified. |
 | custom_description | String | Optional | Custom description for the verification; 0-70 characters. Must be empty if the organization isn't allowed to provide a custom verification description. |
 | custom_description_parse_mode | String | Optional | Mode for parsing entities in the custom description. See [formatting options](https://core.telegram.org/bots/api#formatting-options) for more details. Only “text_link” entities are supported. |
 | custom_description_entities | Array of [MessageEntity](https://core.telegram.org/bots/api#messageentity) | Optional | A JSON-serialized list of special entities that appear in the custom description, which can be specified instead of *custom_description_parse_mode*. Only “text_link” entities are supported. |
@@ -5061,11 +5063,11 @@ Removes verification from a chat that is currently verified [on behalf of the or
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot or channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username` |
 
 #### readBusinessMessage
 
-Marks incoming message as read on behalf of a business account. Requires the *can_read_messages* business bot right. Returns *True* on success.
+Marks an incoming message as read on behalf of a business account. Requires the *can_read_messages* business bot right. Returns *True* on success.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -5075,7 +5077,7 @@ Marks incoming message as read on behalf of a business account. Requires the *ca
 
 #### deleteBusinessMessages
 
-Delete messages on behalf of a business account. Requires the *can_delete_sent_messages* business bot right to delete messages sent by the bot itself, or the *can_delete_all_messages* business bot right to delete any message. Returns *True* on success.
+Deletes messages on behalf of a business account. Requires the *can_delete_sent_messages* business bot right to delete messages sent by the bot itself, or the *can_delete_all_messages* business bot right to delete any message. Returns *True* on success.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -5084,7 +5086,7 @@ Delete messages on behalf of a business account. Requires the *can_delete_sent_m
 
 #### setBusinessAccountName
 
-Changes the first and last name of a managed business account. Requires the *can_change_name* business bot right. Returns *True* on success.
+Changes the first and last name of a managed business account. Requires the *can_edit_name* business bot right. Returns *True* on success.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -5094,7 +5096,7 @@ Changes the first and last name of a managed business account. Requires the *can
 
 #### setBusinessAccountUsername
 
-Changes the username of a managed business account. Requires the *can_change_username* business bot right. Returns *True* on success.
+Changes the username of a managed business account. Requires the *can_edit_username* business bot right. Returns *True* on success.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -5103,7 +5105,7 @@ Changes the username of a managed business account. Requires the *can_change_use
 
 #### setBusinessAccountBio
 
-Changes the bio of a managed business account. Requires the *can_change_bio* business bot right. Returns *True* on success.
+Changes the bio of a managed business account. Requires the *can_edit_bio* business bot right. Returns *True* on success.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -5171,7 +5173,7 @@ Returns the gifts received and owned by a managed business account. Requires the
 | exclude_unique | Boolean | Optional | Pass *True* to exclude unique gifts |
 | exclude_from_blockchain | Boolean | Optional | Pass *True* to exclude gifts that were assigned from the TON blockchain and can't be resold or transferred in Telegram |
 | sort_by_price | Boolean | Optional | Pass *True* to sort results by gift price instead of send date. Sorting is applied before pagination. |
-| offset | String | Optional | Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results |
+| offset | String | Optional | Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results |
 | limit | Integer | Optional | The maximum number of gifts to be returned; 1-100. Defaults to 100. |
 
 #### getUserGifts
@@ -5196,7 +5198,7 @@ Returns the gifts owned by a chat. Returns [OwnedGifts](https://core.telegram.or
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username` |
 | exclude_unsaved | Boolean | Optional | Pass *True* to exclude gifts that aren't saved to the chat's profile page. Always *True*, unless the bot has the *can_post_messages* administrator right in the channel. |
 | exclude_saved | Boolean | Optional | Pass *True* to exclude gifts that are saved to the chat's profile page. Always *False*, unless the bot has the *can_post_messages* administrator right in the channel. |
 | exclude_unlimited | Boolean | Optional | Pass *True* to exclude gifts that can be purchased an unlimited number of times |
@@ -5234,17 +5236,17 @@ Upgrades a given regular gift to a unique gift. Requires the *can_transfer_and_u
 | business_connection_id | String | Yes | Unique identifier of the business connection |
 | owned_gift_id | String | Yes | Unique identifier of the regular gift that should be upgraded to a unique one |
 | keep_original_details | Boolean | Optional | Pass *True* to keep the original gift text, sender and receiver in the upgraded gift |
-| star_count | Integer | Optional | The amount of Telegram Stars that will be paid for the upgrade from the business account balance. If `gift.prepaid_upgrade_star_count > 0, then pass 0, otherwise, the *can_transfer_stars* business bot right is required and `gift.upgrade_star_count must be passed. |
+| star_count | Integer | Optional | The amount of Telegram Stars that will be paid for the upgrade from the business account balance. If `gift.prepaid_upgrade_star_count > 0`, then pass 0; otherwise, the *can_transfer_stars* business bot right is required and `gift.upgrade_star_count` must be passed. |
 
 #### transferGift
 
-Transfers an owned unique gift to another user. Requires the *can_transfer_and_upgrade_gifts* business bot right. Requires *can_transfer_stars* business bot right if the transfer is paid. Returns *True* on success.
+Transfers an owned unique gift to another user. Requires the *can_transfer_and_upgrade_gifts* business bot right. Requires the *can_transfer_stars* business bot right if the transfer is paid. Returns *True* on success.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Yes | Unique identifier of the business connection |
-| owned_gift_id | String | Yes | Unique identifier of the regular gift that should be transferred |
-| new_owner_chat_id | Integer | Yes | Unique identifier of the chat which will own the gift. The chat must be active in the last 24 hours. |
+| owned_gift_id | String | Yes | Unique identifier of the unique gift that should be transferred |
+| new_owner_chat_id | Integer | Yes | Unique identifier of the chat which will own the gift. The chat must have been active in the last 24 hours. |
 | star_count | Integer | Optional | The amount of Telegram Stars that will be paid for the transfer from the business account balance. If positive, then the *can_transfer_stars* business bot right is required. |
 
 #### deleteBusinessAccountGift
@@ -5264,7 +5266,7 @@ Posts a story on behalf of a managed business account. Requires the *can_manage_
 | --- | --- | --- | --- |
 | business_connection_id | String | Yes | Unique identifier of the business connection |
 | content | [InputStoryContent](https://core.telegram.org/bots/api#inputstorycontent) | Yes | Content of the story |
-| active_period | Integer | Yes | Period after which the story is moved to the archive, in seconds; must be one of `6 * 3600, `12 * 3600, `86400, or `2 * 86400 |
+| active_period | Integer | Yes | Period after which the story is moved to the archive, in seconds; must be one of `6 * 3600`, `12 * 3600`, `86400`, or `2 * 86400` |
 | caption | String | Optional | Caption of the story, 0-2048 characters after entities parsing |
 | parse_mode | String | Optional | Mode for parsing entities in the story caption. See [formatting options](https://core.telegram.org/bots/api#formatting-options) for more details. |
 | caption_entities | Array of [MessageEntity](https://core.telegram.org/bots/api#messageentity) | Optional | A JSON-serialized list of special entities that appear in the caption, which can be specified instead of *parse_mode* |
@@ -5281,7 +5283,7 @@ Reposts a story on behalf of a business account from another business account. B
 | business_connection_id | String | Yes | Unique identifier of the business connection |
 | from_chat_id | Integer | Yes | Unique identifier of the chat which posted the story that should be reposted |
 | from_story_id | Integer | Yes | Unique identifier of the story that should be reposted |
-| active_period | Integer | Yes | Period after which the story is moved to the archive, in seconds; must be one of `6 * 3600, `12 * 3600, `86400, or `2 * 86400 |
+| active_period | Integer | Yes | Period after which the story is moved to the archive, in seconds; must be one of `6 * 3600`, `12 * 3600`, `86400`, or `2 * 86400` |
 | post_to_chat_page | Boolean | Optional | Pass *True* to keep the story accessible after it expires |
 | protect_content | Boolean | Optional | Pass *True* if the content of the story must be protected from forwarding and screenshotting |
 
@@ -5347,49 +5349,49 @@ Methods and objects used in the inline mode are described in the [Inline mode se
 
 The following methods allow you to change an existing message in the message history instead of sending a new one with a result of an action. This is most useful for messages with [inline keyboards](https://core.telegram.org/bots/features#inline-keyboards) using callback queries, but can also help reduce clutter in conversations with regular chat bots.
 
-Please note, that it is currently only possible to edit messages without *reply_markup* or with [inline keyboards](https://core.telegram.org/bots/features#inline-keyboards).
+Please note that it is currently only possible to edit messages without *reply_markup* or with [inline keyboards](https://core.telegram.org/bots/features#inline-keyboards).
 
 #### editMessageText
 
-Use this method to edit text, rich and [game](https://core.telegram.org/bots/api#games) messages. On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned, otherwise *True* is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.
+Use this method to edit text, rich and [game](https://core.telegram.org/bots/api#games) messages. On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned; otherwise, *True* is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message to be edited was sent |
-| chat_id | Integer or String | Optional | Required if *inline_message_id* is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username. |
+| chat_id | Integer or String | Optional | Required if *inline_message_id* is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`. |
 | message_id | Integer | Optional | Required if *inline_message_id* is not specified. Identifier of the message to edit. |
 | inline_message_id | String | Optional | Required if *chat_id* and *message_id* are not specified. Identifier of the inline message. |
 | text | String | Optional | New text of the message, 1-4096 characters after entity parsing; required if *rich_message* isn't specified |
 | parse_mode | String | Optional | Mode for parsing entities in the message text. See [formatting options](https://core.telegram.org/bots/api#formatting-options) for more details. |
 | entities | Array of [MessageEntity](https://core.telegram.org/bots/api#messageentity) | Optional | A JSON-serialized list of special entities that appear in message text, which can be specified instead of *parse_mode* |
 | link_preview_options | [LinkPreviewOptions](https://core.telegram.org/bots/api#linkpreviewoptions) | Optional | Link preview generation options for the message |
-| rich_message | [InputRichMessage](https://core.telegram.org/bots/api#inputrichmessage) | Optional | New rich content of the message; required if *text* isn't specified. Direct upload of new files and explicit upload of files by a URL isn't supported when an inline message is edited. |
+| rich_message | [InputRichMessage](https://core.telegram.org/bots/api#inputrichmessage) | Optional | New rich content of the message; required if *text* isn't specified. Direct upload of new files and explicit upload of files by a URL aren't supported when an inline message is edited. |
 | reply_markup | [InlineKeyboardMarkup](https://core.telegram.org/bots/api#inlinekeyboardmarkup) | Optional | A JSON-serialized object for an [inline keyboard](https://core.telegram.org/bots/features#inline-keyboards) |
 
 #### editMessageCaption
 
-Use this method to edit captions of messages. On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned, otherwise *True* is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.
+Use this method to edit captions of messages. On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned; otherwise, *True* is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message to be edited was sent |
-| chat_id | Integer or String | Optional | Required if *inline_message_id* is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username. |
+| chat_id | Integer or String | Optional | Required if *inline_message_id* is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`. |
 | message_id | Integer | Optional | Required if *inline_message_id* is not specified. Identifier of the message to edit. |
 | inline_message_id | String | Optional | Required if *chat_id* and *message_id* are not specified. Identifier of the inline message. |
 | caption | String | Optional | New caption of the message, 0-1024 characters after entities parsing |
 | parse_mode | String | Optional | Mode for parsing entities in the message caption. See [formatting options](https://core.telegram.org/bots/api#formatting-options) for more details. |
 | caption_entities | Array of [MessageEntity](https://core.telegram.org/bots/api#messageentity) | Optional | A JSON-serialized list of special entities that appear in the caption, which can be specified instead of *parse_mode* |
-| show_caption_above_media | Boolean | Optional | Pass *True* if the caption must be shown above the message media. Supported only for animation, photo and video messages. |
+| show_caption_above_media | Boolean | Optional | Pass *True* if the caption must be shown above the message media. Supported only for animation, live photo, paid media, photo, video and widget messages. |
 | reply_markup | [InlineKeyboardMarkup](https://core.telegram.org/bots/api#inlinekeyboardmarkup) | Optional | A JSON-serialized object for an [inline keyboard](https://core.telegram.org/bots/features#inline-keyboards) |
 
 #### editMessageMedia
 
-Use this method to edit animation, audio, document, live photo, photo, or video messages, or to replace a text or a rich message with a media. If a message is part of a message album, then it can be edited only to an audio for audio albums, only to a document for document albums and to a photo, a live photo, or a video otherwise. When an inline message is edited, a new file can't be uploaded; use a previously uploaded file via its file_id or specify a URL. On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned, otherwise *True* is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.
+Use this method to edit animation, audio, document, live photo, photo, or video messages, or to replace a text or a rich message with media. If a message is part of a message album, then it can be edited only to an audio for audio albums, only to a document for document albums and to a photo, a live photo, or a video otherwise. When an inline message is edited, a new file can't be uploaded; use a previously uploaded file via its file_id or specify a URL. On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned; otherwise, *True* is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message to be edited was sent |
-| chat_id | Integer or String | Optional | Required if *inline_message_id* is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username. |
+| chat_id | Integer or String | Optional | Required if *inline_message_id* is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`. |
 | message_id | Integer | Optional | Required if *inline_message_id* is not specified. Identifier of the message to edit. |
 | inline_message_id | String | Optional | Required if *chat_id* and *message_id* are not specified. Identifier of the inline message. |
 | media | [InputMedia](https://core.telegram.org/bots/api#inputmedia) | Yes | A JSON-serialized object for the new media content of the message |
@@ -5397,12 +5399,12 @@ Use this method to edit animation, audio, document, live photo, photo, or video 
 
 #### editMessageLiveLocation
 
-Use this method to edit live location messages. A location can be edited until its *live_period* expires or editing is explicitly disabled by a call to [stopMessageLiveLocation](https://core.telegram.org/bots/api#stopmessagelivelocation). On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned, otherwise *True* is returned.
+Use this method to edit live location messages. A location can be edited until its *live_period* expires or editing is explicitly disabled by a call to [stopMessageLiveLocation](https://core.telegram.org/bots/api#stopmessagelivelocation). On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned; otherwise, *True* is returned.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message to be edited was sent |
-| chat_id | Integer or String | Optional | Required if *inline_message_id* is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username. |
+| chat_id | Integer or String | Optional | Required if *inline_message_id* is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`. |
 | message_id | Integer | Optional | Required if *inline_message_id* is not specified. Identifier of the message to edit. |
 | inline_message_id | String | Optional | Required if *chat_id* and *message_id* are not specified. Identifier of the inline message. |
 | latitude | Float | Yes | Latitude of new location |
@@ -5415,12 +5417,12 @@ Use this method to edit live location messages. A location can be edited until i
 
 #### stopMessageLiveLocation
 
-Use this method to stop updating a live location message before *live_period* expires. On success, if the message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned, otherwise *True* is returned.
+Use this method to stop updating a live location message before *live_period* expires. On success, if the message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned; otherwise, *True* is returned.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message to be edited was sent |
-| chat_id | Integer or String | Optional | Required if *inline_message_id* is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username. |
+| chat_id | Integer or String | Optional | Required if *inline_message_id* is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`. |
 | message_id | Integer | Optional | Required if *inline_message_id* is not specified. Identifier of the message with live location to stop. |
 | inline_message_id | String | Optional | Required if *chat_id* and *message_id* are not specified. Identifier of the inline message. |
 | reply_markup | [InlineKeyboardMarkup](https://core.telegram.org/bots/api#inlinekeyboardmarkup) | Optional | A JSON-serialized object for a new [inline keyboard](https://core.telegram.org/bots/features#inline-keyboards) |
@@ -5431,8 +5433,8 @@ Use this method to edit a checklist on behalf of a connected business account. O
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| business_connection_id | String | Yes | Unique identifier of the business connection on behalf of which the message will be sent |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot in the format `@username |
+| business_connection_id | String | Yes | Unique identifier of the business connection on behalf of which the message to be edited was sent |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot in the format `@username` |
 | message_id | Integer | Yes | Unique identifier for the target message |
 | checklist | [InputChecklist](https://core.telegram.org/bots/api#inputchecklist) | Yes | A JSON-serialized object for the new checklist |
 | reply_markup | [InlineKeyboardMarkup](https://core.telegram.org/bots/api#inlinekeyboardmarkup) | Optional | A JSON-serialized object for the new [inline keyboard](https://core.telegram.org/bots/features#inline-keyboards) for the message |
@@ -5443,7 +5445,7 @@ Use this method to edit data of a widget in a message sent by the bot or via the
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Optional | Required if *inline_message_id* is not specified. Unique identifier for the target chat or username of the target supergroup in the format `@username. |
+| chat_id | Integer or String | Optional | Required if *inline_message_id* is not specified. Unique identifier for the target chat or username of the target supergroup in the format `@username`. |
 | message_id | Integer | Optional | Required if *inline_message_id* is not specified. Identifier of the message with the widget. |
 | inline_message_id | String | Optional | Required if *chat_id* and *message_id* are not specified. Identifier of the inline message. |
 | public_data | String | Optional | New public data of the widget, 0-1024 bytes; pass an empty string to remove the public data. If omitted, then the public data isn't changed. |
@@ -5461,12 +5463,12 @@ Use this method to edit public data of a shared widget created by the bot. A sha
 
 #### editMessageReplyMarkup
 
-Use this method to edit only the reply markup of messages. On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned, otherwise *True* is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.
+Use this method to edit only the reply markup of messages. On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned; otherwise, *True* is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message to be edited was sent |
-| chat_id | Integer or String | Optional | Required if *inline_message_id* is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username. |
+| chat_id | Integer or String | Optional | Required if *inline_message_id* is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`. |
 | message_id | Integer | Optional | Required if *inline_message_id* is not specified. Identifier of the message to edit. |
 | inline_message_id | String | Optional | Required if *chat_id* and *message_id* are not specified. Identifier of the inline message. |
 | reply_markup | [InlineKeyboardMarkup](https://core.telegram.org/bots/api#inlinekeyboardmarkup) | Optional | A JSON-serialized object for an [inline keyboard](https://core.telegram.org/bots/features#inline-keyboards) |
@@ -5478,7 +5480,7 @@ Use this method to stop a poll which was sent by the bot. On success, the stoppe
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message to be edited was sent |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username` |
 | message_id | Integer | Yes | Identifier of the original message with the poll |
 | reply_markup | [InlineKeyboardMarkup](https://core.telegram.org/bots/api#inlinekeyboardmarkup) | Optional | A JSON-serialized object for a new message [inline keyboard](https://core.telegram.org/bots/features#inline-keyboards) |
 
@@ -5488,7 +5490,7 @@ Use this method to edit an ephemeral text or rich message. Note that it is not g
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username` |
 | receiver_user_id | Integer | Yes | Identifier of the user who received the message |
 | ephemeral_message_id | Integer | Yes | Identifier of the ephemeral message to edit |
 | text | String | Optional | New text of the message, 1-4096 characters after entity parsing; required if *rich_message* isn't specified |
@@ -5504,7 +5506,7 @@ Use this method to edit the media of an ephemeral message. Note that it is not g
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username` |
 | receiver_user_id | Integer | Yes | Identifier of the user who received the message |
 | ephemeral_message_id | Integer | Yes | Identifier of the ephemeral message to edit |
 | media | [InputMedia](https://core.telegram.org/bots/api#inputmedia) | Yes | A JSON-serialized object for the new media content of the message |
@@ -5516,13 +5518,13 @@ Use this method to edit the caption of an ephemeral message. Note that it is not
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username` |
 | receiver_user_id | Integer | Yes | Identifier of the user who received the message |
 | ephemeral_message_id | Integer | Yes | Identifier of the ephemeral message to edit |
 | caption | String | Optional | New caption of the message, 0-1024 characters after entities parsing |
 | parse_mode | String | Optional | Mode for parsing entities in the message caption. See [formatting options](https://core.telegram.org/bots/api#formatting-options) for more details. |
 | caption_entities | Array of [MessageEntity](https://core.telegram.org/bots/api#messageentity) | Optional | A JSON-serialized list of special entities that appear in the caption, which can be specified instead of *parse_mode* |
-| show_caption_above_media | Boolean | Optional | Pass *True* if the caption must be shown above the message media. Supported only for animation, photo and video messages. |
+| show_caption_above_media | Boolean | Optional | Pass *True* if the caption must be shown above the message media. Supported only for animation, live photo, photo and video messages. |
 | reply_markup | [InlineKeyboardMarkup](https://core.telegram.org/bots/api#inlinekeyboardmarkup) | Optional | A JSON-serialized object for an [inline keyboard](https://core.telegram.org/bots/features#inline-keyboards) |
 
 #### editEphemeralMessageReplyMarkup
@@ -5531,7 +5533,7 @@ Use this method to edit only the reply markup of an ephemeral message. Note that
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username` |
 | receiver_user_id | Integer | Yes | Identifier of the user who received the message |
 | ephemeral_message_id | Integer | Yes | Identifier of the ephemeral message to edit |
 | reply_markup | [InlineKeyboardMarkup](https://core.telegram.org/bots/api#inlinekeyboardmarkup) | Optional | A JSON-serialized object for an [inline keyboard](https://core.telegram.org/bots/features#inline-keyboards) |
@@ -5544,7 +5546,7 @@ Use this method to approve a suggested post in a direct messages chat. The bot m
 | --- | --- | --- | --- |
 | chat_id | Integer | Yes | Unique identifier for the target direct messages chat |
 | message_id | Integer | Yes | Identifier of a suggested post message to approve |
-| send_date | Integer | Optional | Point in time (Unix timestamp) when the post is expected to be published; omit if the date has already been specified when the suggested post was created. If specified, then the date must be not more than 2678400 seconds (30 days) in the future. |
+| send_date | Integer | Optional | Point in time (Unix timestamp) when the post is expected to be published; omit if the date has already been specified when the suggested post was created. If specified, then the date must not be more than 2678400 seconds (30 days) in the future. |
 
 #### declineSuggestedPost
 
@@ -5566,13 +5568,13 @@ Use this method to delete a message, including service messages, with the follow
 - Bots can delete incoming messages in private chats.  
 - Bots granted *can_post_messages* permissions can delete outgoing messages in channels.  
 - If the bot is an administrator of a group, it can delete any message there.  
-- If the bot has *can_delete_messages* administrator right in a supergroup or a channel, it can delete any message there.  
-- If the bot has *can_manage_direct_messages* administrator right in a channel, it can delete any message in the corresponding direct messages chat.  
+- If the bot has the *can_delete_messages* administrator right in a supergroup or a channel, it can delete any message there.  
+- If the bot has the *can_manage_direct_messages* administrator right in a channel, it can delete any message in the corresponding direct messages chat.  
 Returns *True* on success.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username` |
 | message_id | Integer | Yes | Identifier of the message to delete |
 
 #### deleteMessages
@@ -5581,7 +5583,7 @@ Use this method to delete multiple messages simultaneously. If some of the speci
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username` |
 | message_ids | Array of Integer | Yes | A JSON-serialized list of 1-100 identifiers of messages to delete. See [deleteMessage](https://core.telegram.org/bots/api#deletemessage) for limitations on which messages can be deleted. |
 
 #### deleteEphemeralMessage
@@ -5590,7 +5592,7 @@ Use this method to delete an ephemeral message. Note that it is not guaranteed t
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username` |
 | receiver_user_id | Integer | Yes | Identifier of the user who received the message |
 | ephemeral_message_id | Integer | Yes | Identifier of the ephemeral message to delete |
 
@@ -5600,7 +5602,7 @@ Use this method to remove a reaction from a message in a group or a supergroup c
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username` |
 | message_id | Integer | Yes | Identifier of the target message |
 | user_id | Integer | Optional | Identifier of the user whose reaction will be removed, if the reaction was added by a user |
 | actor_chat_id | Integer | Optional | Identifier of the chat whose reaction will be removed, if the reaction was added by a chat |
@@ -5611,7 +5613,7 @@ Use this method to remove up to 10000 recent reactions in a group or a supergrou
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target supergroup in the format `@username` |
 | user_id | Integer | Optional | Identifier of the user whose reactions will be removed, if the reactions were added by a user |
 | actor_chat_id | Integer | Optional | Identifier of the chat whose reactions will be removed, if the reactions were added by a chat |
 
@@ -5660,7 +5662,7 @@ This object describes the position on faces where a mask should be placed by def
 | Field | Type | Description |
 | --- | --- | --- |
 | point | String | The part of the face relative to which the mask should be placed. One of “forehead”, “eyes”, “mouth”, or “chin”. |
-| x_shift | Float | Shift by X-axis measured in widths of the mask scaled to the face size, from left to right. For example, choosing -1.0 will place mask just to the left of the default mask position. |
+| x_shift | Float | Shift by X-axis measured in widths of the mask scaled to the face size, from left to right. For example, choosing -1.0 will place the mask just to the left of the default mask position. |
 | y_shift | Float | Shift by Y-axis measured in heights of the mask scaled to the face size, from top to bottom. For example, 1.0 will place the mask just below the default mask position. |
 | scale | Float | Mask scaling coefficient. For example, 2.0 means double size. |
 
@@ -5674,7 +5676,7 @@ This object describes a sticker to be added to a sticker set.
 | format | String | Format of the added sticker, must be one of “static” for a **.WEBP** or **.PNG** image, “animated” for a **.TGS** animation, “video” for a **.WEBM** video |
 | emoji_list | Array of String | List of 1-20 emoji associated with the sticker |
 | mask_position | [MaskPosition](https://core.telegram.org/bots/api#maskposition) | *Optional*. Position where the mask should be placed on faces. For “mask” stickers only. |
-| keywords | Array of String | *Optional*. List of 0-20 search keywords for the sticker with total length of up to 64 characters. For “regular” and “custom_emoji” stickers only. |
+| keywords | Array of String | *Optional*. List of 0-20 search keywords for the sticker with a total length of up to 64 characters. For “regular” and “custom_emoji” stickers only. |
 
 #### sendSticker
 
@@ -5683,7 +5685,7 @@ Use this method to send static .WEBP, [animated](https://telegram.org/blog/anima
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message will be sent |
-| chat_id | Integer or String | Optional | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username; required unless the message is sent as an ephemeral reply to a callback query |
+| chat_id | Integer or String | Optional | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | direct_messages_topic_id | Integer | Optional | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
 | ephemeral_message_parameters | [EphemeralMessageParameters](https://core.telegram.org/bots/api#ephemeralmessageparameters) | Optional | A JSON-serialized object containing the parameters of the ephemeral message to send |
@@ -5730,7 +5732,7 @@ Use this method to create a new sticker set owned by a user. The bot will be abl
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | user_id | Integer | Yes | User identifier of created sticker set owner |
-| name | String | Yes | Short name of sticker set, to be used in `t.me/addstickers/ URLs (e.g., *animals*). Can contain only English letters, digits and underscores. Must begin with a letter, can't contain consecutive underscores and must end in `"_by_<bot_username>". `<bot_username> is case insensitive. 1-64 characters. |
+| name | String | Yes | Short name of sticker set, to be used in `t.me/addstickers/` URLs (e.g., *animals*). Can contain only English letters, digits and underscores. Must begin with a letter, can't contain consecutive underscores and must end in `"_by_<bot_username>"`. `<bot_username>` is case insensitive. 1-64 characters. |
 | title | String | Yes | Sticker set title, 1-64 characters |
 | stickers | Array of [InputSticker](https://core.telegram.org/bots/api#inputsticker) | Yes | A JSON-serialized list of 1-50 initial stickers to be added to the sticker set |
 | sticker_type | String | Optional | Type of stickers in the set, pass “regular”, “mask”, or “custom_emoji”. By default, a regular sticker set is created. |
@@ -5790,7 +5792,7 @@ Use this method to change search keywords assigned to a regular or custom emoji 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | sticker | String | Yes | File identifier of the sticker |
-| keywords | Array of String | Optional | A JSON-serialized list of 0-20 search keywords for the sticker with total length of up to 64 characters |
+| keywords | Array of String | Optional | A JSON-serialized list of 0-20 search keywords for the sticker with a total length of up to 64 characters |
 
 #### setStickerMaskPosition
 
@@ -5848,7 +5850,7 @@ The following methods and objects allow your bot to handle and send rich message
 
 Plain URLs, e-mail addresses, username mentions, hashtags, cashtags, bot commands, phone numbers, and bank card numbers are detected automatically. To disable automatic entity detection, pass *True* in the *skip_entity_detection* field. Note that Telegram clients will display an alert to the user before opening an inline link ('Open this link?' together with the full URL).
 
-When [Markdown-style](https://core.telegram.org/bots/api#rich-markdown-style) or [HTML-style](https://core.telegram.org/bots/api#rich-html-style) formatting is used, you can use links in the form `tg://photo?id=..., `tg://video?id=..., `tg://document?id=..., and `tg://audio?id=... instead of an HTTP URL to reuse previously uploaded files or upload a new file.
+When [Markdown-style](https://core.telegram.org/bots/api#rich-markdown-style) or [HTML-style](https://core.telegram.org/bots/api#rich-html-style) formatting is used, you can use links in the form `tg://photo?id=...`, `tg://video?id=...`, `tg://document?id=...`, and `tg://audio?id=...` instead of an HTTP URL to reuse previously uploaded files or upload a new file.
 
 ###### Rich Message Limits
 
@@ -6052,7 +6054,7 @@ Please note:
 - In media syntax, the optional title after the URL is used as the caption; for example, ![](https://core.telegram.org/bots/url "Photo caption") displays “Photo caption” under the media.
 - Table cells can contain only inline formatting.
 - Formula source is treated as raw LaTeX.
-- Markdown isn't parsed inside block HTML tags other than <details>, <tg-collage> and <tg-slideshow>, therefore only HTML tags can be used there.
+- Markdown isn't parsed inside block HTML tags other than <details>, <tg-collage> and <tg-slideshow>; therefore, only HTML tags can be used there.
 - See [date-time entity formatting](https://core.telegram.org/bots/api#date-time-entity-formatting) for more details about supported date-time formats.
 
 ###### Rich HTML style
@@ -6191,16 +6193,16 @@ Please note:
 
 - Only the tags mentioned above are currently supported.
 - All numerical HTML entities are supported.
-- The API currently supports only the following named HTML entities: `&lt;, `&gt;, `&amp;, `&quot;, `&apos;, `&nbsp;, `&hellip;, `&mdash;, `&ndash;, `&lsquo;, `&rsquo;, `&ldquo; and `&rdquo;.
-- Use nested `pre and `code tags to define the programming language for a pre-formatted block.
-- Programming language can't be specified for standalone `code tags.
-- Links `mailto:..., `tel:..., and `tg://user?id=... are rendered as e-mail links, phone links, and inline mentions respectively. Other supported links are rendered as regular inline links.
+- The API currently supports only the following named HTML entities: `&lt;`, `&gt;`, `&amp;`, `&quot;`, `&apos;`, `&nbsp;`, `&hellip;`, `&mdash;`, `&ndash;`, `&lsquo;`, `&rsquo;`, `&ldquo;` and `&rdquo;`.
+- Use nested `pre` and `code` tags to define the programming language for a pre-formatted block.
+- Programming language can't be specified for standalone `code` tags.
+- Links `mailto:...`, `tel:...`, and `tg://user?id=...` are rendered as e-mail links, phone links, and inline mentions respectively. Other supported links are rendered as regular inline links.
 - Images, videos, and audio files can be specified only as separate media blocks.
 - Media blocks support only HTTP and HTTPS URLs.
-- An empty `<a name="..."></a> on its own creates an anchor that can be linked to with `<a href="#...">...</a>.
-- In `<figcaption>, you can use `<cite> tags to specify caption credit.
-- Use `<tg-reference name="...">...</tg-reference> to define referenced text that can be linked to with `<a href="#...">...</a>.
-- The body of a `<details> tag can contain rich message content. If the `open attribute is specified, the block is expanded by default.
+- An empty `<a name="..."></a>` on its own creates an anchor that can be linked to with `<a href="#...">...</a>`.
+- In `<figcaption>`, you can use `<cite>` tags to specify caption credit.
+- Use `<tg-reference name="...">...</tg-reference>` to define referenced text that can be linked to with `<a href="#...">...</a>`.
+- The body of a `<details>` tag can contain rich message content. If the `open` attribute is specified, the block is expanded by default.
 - Formula source is treated as raw LaTeX.
 - See [date-time entity formatting](https://core.telegram.org/bots/api#date-time-entity-formatting) for more details about supported date-time formats.
 
@@ -6220,9 +6222,9 @@ Describes a rich message to be sent. Exactly **one** of the fields *html*, *mark
 | Field | Type | Description |
 | --- | --- | --- |
 | blocks | Array of [InputRichBlock](https://core.telegram.org/bots/api#inputrichblock) | *Optional*. Content of the rich message to send described as a list of blocks |
-| html | String | *Optional*. Content of the rich message to send described using HTML formatting. See [rich message formatting options](https://core.telegram.org/bots/api#rich-message-formatting-options) for more details. Use *media* field to specify the media used in the message. |
-| markdown | String | *Optional*. Content of the rich message to send described using Markdown formatting. See [rich message formatting options](https://core.telegram.org/bots/api#rich-message-formatting-options) for more details. Use *media* field to specify the media used in the message. |
-| media | Array of [InputRichMessageMedia](https://core.telegram.org/bots/api#inputrichmessagemedia) | *Optional*. List of media that are specified in the *markdown* or *html* fields using `tg://photo?id=, `tg://video?id=, `tg://document?id=, and `tg://audio?id= links |
+| html | String | *Optional*. Content of the rich message to send described using HTML formatting. See [rich message formatting options](https://core.telegram.org/bots/api#rich-message-formatting-options) for more details. Use the *media* field to specify the media used in the message. |
+| markdown | String | *Optional*. Content of the rich message to send described using Markdown formatting. See [rich message formatting options](https://core.telegram.org/bots/api#rich-message-formatting-options) for more details. Use the *media* field to specify the media used in the message. |
+| media | Array of [InputRichMessageMedia](https://core.telegram.org/bots/api#inputrichmessagemedia) | *Optional*. List of media that are specified in the *markdown* or *html* fields using `tg://photo?id=`, `tg://video?id=`, `tg://document?id=`, and `tg://audio?id=` links |
 | is_rtl | Boolean | *Optional*. Pass *True* if the rich message must be shown right-to-left |
 | skip_entity_detection | Boolean | *Optional*. Pass *True* to skip automatic detection of entities (e.g., URLs, email addresses, username mentions, hashtags, cashtags, bot commands, or phone numbers) in the text |
 
@@ -6232,7 +6234,7 @@ Describes a media element embedded in an outgoing rich message.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| id | String | Unique identifier of the media used in a `tg://photo?id=, `tg://video?id=, `tg://document?id=, or `tg://audio?id= link. 1-64 characters, only `A-Z, `a-z, `0-9, `_ and `- are allowed. |
+| id | String | Unique identifier of the media used in a `tg://photo?id=`, `tg://video?id=`, `tg://document?id=`, or `tg://audio?id=` link. 1-64 characters, only `A-Z`, `a-z`, `0-9`, `_` and `-` are allowed. |
 | media | [InputMediaAnimation](https://core.telegram.org/bots/api#inputmediaanimation) or [InputMediaAudio](https://core.telegram.org/bots/api#inputmediaaudio) or [InputMediaDocument](https://core.telegram.org/bots/api#inputmediadocument) or [InputMediaPhoto](https://core.telegram.org/bots/api#inputmediaphoto) or [InputMediaVideo](https://core.telegram.org/bots/api#inputmediavideo) or [InputMediaVoiceNote](https://core.telegram.org/bots/api#inputmediavoicenote) | The media to be sent. Everything except the media itself and its properties is ignored. |
 
 #### sendRichMessage
@@ -6241,8 +6243,8 @@ Use this method to send rich messages. If the message contains a block with a me
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message will be sent. Bot can send rich messages on behalf of a business account only if the corresponding user can send rich messages. |
-| chat_id | Integer or String | Optional | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username; required unless the message is sent as an ephemeral reply to a callback query |
+| business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message will be sent. The bot can send rich messages on behalf of a business account only if the corresponding user can send rich messages. |
+| chat_id | Integer or String | Optional | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | direct_messages_topic_id | Integer | Optional | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
 | ephemeral_message_parameters | [EphemeralMessageParameters](https://core.telegram.org/bots/api#ephemeralmessageparameters) | Optional | A JSON-serialized object containing the parameters of the ephemeral message to send |
@@ -6264,7 +6266,7 @@ Use this method to stream a partial rich message to a user while the message is 
 | chat_id | Integer | Yes | Unique identifier for the target private chat |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread |
 | draft_id | Integer | Yes | Unique identifier of the message draft; must be non-zero. Changes to drafts with the same identifier are animated. Otherwise, the draft is replaced without animation. |
-| rich_message | [InputRichMessage](https://core.telegram.org/bots/api#inputrichmessage) | Yes | The partial message to be streamed. Direct upload of new files and explicit upload of files by a URL isn't supported. |
+| rich_message | [InputRichMessage](https://core.telegram.org/bots/api#inputrichmessage) | Yes | The partial message to be streamed. Direct upload of new files and explicit upload of files by a URL aren't supported. |
 | can_stop | Boolean | Optional | Pass *True* to show the user a button to stop further drafts. The bot will receive an [Update](https://core.telegram.org/bots/api#update) “stopped_message_generation” if the user presses the button. |
 | keep_on_stop | Boolean | Optional | Pass *True* to keep the draft in the chat when the button is pressed. The draft will still disappear after a short time or if the bot sends a message. To fully preserve the partial draft, the bot should send it as a new message. |
 
@@ -6276,7 +6278,7 @@ This object represents a button in a [RichMessage](https://core.telegram.org/bot
 | --- | --- | --- |
 | text | [RichText](https://core.telegram.org/bots/api#richtext) | Text of the button. May contain only plain text, [RichTextCustomEmoji](https://core.telegram.org/bots/api#richtextcustomemoji) and [RichTextDateTime](https://core.telegram.org/bots/api#richtextdatetime) entities. |
 | style | String | *Optional*. Style of the button. Must be one of “danger”, “success”, “primary”, or “link” (the button is shown as a regular link without borders). Apps may use theme-specific colors for the button background and text based on the style. The style “link” is allowed only for callback buttons. |
-| url | String | *Optional*. HTTP or tg:// URL to be opened when the button is pressed. Links `tg://user?id=<user_id> can be used to mention a user by their identifier without using a username, if this is allowed by their privacy settings. |
+| url | String | *Optional*. HTTP or tg:// URL to be opened when the button is pressed. Links `tg://user?id=<user_id>` can be used to mention a user by their identifier without using a username, if this is allowed by their privacy settings. |
 | callback_data | String | *Optional*. Data to be sent in a [callback query](https://core.telegram.org/bots/api#callbackquery) to the bot when the button is pressed, 1-64 bytes |
 | web_app | [WebAppInfo](https://core.telegram.org/bots/api#webappinfo) | *Optional*. Description of the [Web App](https://core.telegram.org/bots/webapps) that will be launched when the user presses the button. The Web App will be able to send an arbitrary message on behalf of the user using the method [answerWebAppQuery](https://core.telegram.org/bots/api#answerwebappquery). Available only in private chats between a user and the bot. Not supported for messages sent on behalf of a business account. |
 | login_url | [LoginUrl](https://core.telegram.org/bots/api#loginurl) | *Optional*. An HTTPS URL used to automatically authorize the user. Can be used as a replacement for the [Telegram Login Widget](https://core.telegram.org/widgets/login). Not supported for ephemeral messages. |
@@ -6555,7 +6557,7 @@ A link to an anchor.
 | --- | --- | --- |
 | type | String | Type of the rich text, always “anchor_link” |
 | text | [RichText](https://core.telegram.org/bots/api#richtext) | The link text |
-| anchor_name | String | The name of the anchor. If the name is empty, then the link brings back to the top of the message. |
+| anchor_name | String | The name of the anchor. If the name is empty, then the link brings the user back to the top of the message. |
 
 #### RichTextReference
 
@@ -6643,7 +6645,7 @@ This object represents a block in a rich formatted message. Currently, it can be
 
 #### RichBlockParagraph
 
-A text paragraph, corresponding to the HTML tag `<p>.
+A text paragraph, corresponding to the HTML tag `<p>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -6652,7 +6654,7 @@ A text paragraph, corresponding to the HTML tag `<p>.
 
 #### RichBlockSectionHeading
 
-A section heading, corresponding to the HTML tags `<h1>, `<h2>, `<h3>, `<h4>, `<h5>, or `<h6>.
+A section heading, corresponding to the HTML tags `<h1>`, `<h2>`, `<h3>`, `<h4>`, `<h5>`, or `<h6>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -6662,7 +6664,7 @@ A section heading, corresponding to the HTML tags `<h1>, `<h2>, `<h3>, `<h4>, `<
 
 #### RichBlockPreformatted
 
-A preformatted text block, corresponding to the nested HTML tags `<pre> and `<code>.
+A preformatted text block, corresponding to the nested HTML tags `<pre>` and `<code>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -6672,7 +6674,7 @@ A preformatted text block, corresponding to the nested HTML tags `<pre> and `<co
 
 #### RichBlockFooter
 
-A footer, corresponding to the HTML tag `<footer>.
+A footer, corresponding to the HTML tag `<footer>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -6681,7 +6683,7 @@ A footer, corresponding to the HTML tag `<footer>.
 
 #### RichBlockDivider
 
-A divider, corresponding to the HTML tag `<hr/>.
+A divider, corresponding to the HTML tag `<hr/>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -6689,7 +6691,7 @@ A divider, corresponding to the HTML tag `<hr/>.
 
 #### RichBlockMathematicalExpression
 
-A block with a mathematical expression in LaTeX format, corresponding to the custom HTML tag `<tg-math-block>.
+A block with a mathematical expression in LaTeX format, corresponding to the custom HTML tag `<tg-math-block>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -6698,7 +6700,7 @@ A block with a mathematical expression in LaTeX format, corresponding to the cus
 
 #### RichBlockAnchor
 
-A block with an anchor, corresponding to the HTML tag `<a> with the attribute `name.
+A block with an anchor, corresponding to the HTML tag `<a>` with the attribute `name`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -6707,7 +6709,7 @@ A block with an anchor, corresponding to the HTML tag `<a> with the attribute `n
 
 #### RichBlockList
 
-A list of blocks, corresponding to the HTML tag `<ul> or `<ol> with multiple nested tags `<li>.
+A list of blocks, corresponding to the HTML tag `<ul>` or `<ol>` with multiple nested tags `<li>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -6716,7 +6718,7 @@ A list of blocks, corresponding to the HTML tag `<ul> or `<ol> with multiple nes
 
 #### RichBlockBlockQuotation
 
-A block quotation, corresponding to the HTML tag `<blockquote>.
+A block quotation, corresponding to the HTML tag `<blockquote>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -6726,7 +6728,7 @@ A block quotation, corresponding to the HTML tag `<blockquote>.
 
 #### RichBlockExpandableBlockQuotation
 
-A block quotation, corresponding to the HTML tag `<blockquote> with custom attribute `"expandable".
+A block quotation, corresponding to the HTML tag `<blockquote>` with the custom attribute `"expandable"`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -6736,7 +6738,7 @@ A block quotation, corresponding to the HTML tag `<blockquote> with custom attri
 
 #### RichBlockPullQuotation
 
-A quotation with centered text, loosely corresponding to the HTML tag `<aside>.
+A quotation with centered text, loosely corresponding to the HTML tag `<aside>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -6746,7 +6748,7 @@ A quotation with centered text, loosely corresponding to the HTML tag `<aside>.
 
 #### RichBlockCollage
 
-A collage, corresponding to the custom HTML tag `<tg-collage>.
+A collage, corresponding to the custom HTML tag `<tg-collage>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -6756,7 +6758,7 @@ A collage, corresponding to the custom HTML tag `<tg-collage>.
 
 #### RichBlockSlideshow
 
-A slideshow, corresponding to the custom HTML tag `<tg-slideshow>.
+A slideshow, corresponding to the custom HTML tag `<tg-slideshow>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -6766,7 +6768,7 @@ A slideshow, corresponding to the custom HTML tag `<tg-slideshow>.
 
 #### RichBlockTable
 
-A table, corresponding to the HTML tag `<table>.
+A table, corresponding to the HTML tag `<table>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -6779,7 +6781,7 @@ A table, corresponding to the HTML tag `<table>.
 
 #### RichBlockDetails
 
-An expandable block for details disclosure, corresponding to the HTML tag `<details>.
+An expandable block for details disclosure, corresponding to the HTML tag `<details>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -6790,7 +6792,7 @@ An expandable block for details disclosure, corresponding to the HTML tag `<deta
 
 #### RichBlockMap
 
-A block with a map, corresponding to the custom HTML tag `<tg-map>.
+A block with a map, corresponding to the custom HTML tag `<tg-map>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -6803,7 +6805,7 @@ A block with a map, corresponding to the custom HTML tag `<tg-map>.
 
 #### RichBlockButtons
 
-A block containing a list of buttons that are shown in one row, corresponding to the custom HTML tag `<tg-button-row>.
+A block containing a list of buttons that are shown in one row, corresponding to the custom HTML tag `<tg-button-row>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -6813,7 +6815,7 @@ A block containing a list of buttons that are shown in one row, corresponding to
 
 #### RichBlockAnimation
 
-A block with an animation, corresponding to the HTML tag `<video>.
+A block with an animation, corresponding to the HTML tag `<video>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -6824,7 +6826,7 @@ A block with an animation, corresponding to the HTML tag `<video>.
 
 #### RichBlockAudio
 
-A block with a music file, corresponding to the HTML tag `<audio>.
+A block with a music file, corresponding to the HTML tag `<audio>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -6834,7 +6836,7 @@ A block with a music file, corresponding to the HTML tag `<audio>.
 
 #### RichBlockDocument
 
-A block with a general file, corresponding to the custom HTML tag `<tg-document>.
+A block with a general file, corresponding to the custom HTML tag `<tg-document>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -6844,7 +6846,7 @@ A block with a general file, corresponding to the custom HTML tag `<tg-document>
 
 #### RichBlockPhoto
 
-A block with a photo, corresponding to the HTML tag `<img>.
+A block with a photo, corresponding to the HTML tag `<img>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -6855,7 +6857,7 @@ A block with a photo, corresponding to the HTML tag `<img>.
 
 #### RichBlockVideo
 
-A block with a video, corresponding to the HTML tag `<video>.
+A block with a video, corresponding to the HTML tag `<video>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -6866,7 +6868,7 @@ A block with a video, corresponding to the HTML tag `<video>.
 
 #### RichBlockVoiceNote
 
-A block with a voice note, corresponding to the HTML tag `<audio>.
+A block with a voice note, corresponding to the HTML tag `<audio>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -6876,7 +6878,7 @@ A block with a voice note, corresponding to the HTML tag `<audio>.
 
 #### RichBlockThinking
 
-A block with a “Thinking…” placeholder, corresponding to the custom HTML tag `<tg-thinking>. The block may be used only in [sendRichMessageDraft](https://core.telegram.org/bots/api#sendrichmessagedraft), therefore it can't be received in messages. See [<https://t.me/addemoji/AIActions>](https://t.me/addemoji/AIActions) for examples of custom emoji that are recommended for usage in the block.
+A block with a “Thinking…” placeholder, corresponding to the custom HTML tag `<tg-thinking>`. The block may be used only in [sendRichMessageDraft](https://core.telegram.org/bots/api#sendrichmessagedraft); therefore, it can't be received in messages. See [<https://t.me/addemoji/AIActions>](https://t.me/addemoji/AIActions) for examples of custom emoji that are recommended for usage in the block.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -6926,7 +6928,7 @@ This object represents a block in a rich formatted message to be sent. Currently
 
 #### InputRichBlockParagraph
 
-A text paragraph, corresponding to the HTML tag `<p>.
+A text paragraph, corresponding to the HTML tag `<p>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -6935,7 +6937,7 @@ A text paragraph, corresponding to the HTML tag `<p>.
 
 #### InputRichBlockSectionHeading
 
-A section heading, corresponding to the HTML tags `<h1>, `<h2>, `<h3>, `<h4>, `<h5>, or `<h6>.
+A section heading, corresponding to the HTML tags `<h1>`, `<h2>`, `<h3>`, `<h4>`, `<h5>`, or `<h6>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -6945,7 +6947,7 @@ A section heading, corresponding to the HTML tags `<h1>, `<h2>, `<h3>, `<h4>, `<
 
 #### InputRichBlockPreformatted
 
-A preformatted text block, corresponding to the nested HTML tags `<pre> and `<code>.
+A preformatted text block, corresponding to the nested HTML tags `<pre>` and `<code>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -6955,7 +6957,7 @@ A preformatted text block, corresponding to the nested HTML tags `<pre> and `<co
 
 #### InputRichBlockFooter
 
-A footer, corresponding to the HTML tag `<footer>.
+A footer, corresponding to the HTML tag `<footer>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -6964,7 +6966,7 @@ A footer, corresponding to the HTML tag `<footer>.
 
 #### InputRichBlockDivider
 
-A divider, corresponding to the HTML tag `<hr/>.
+A divider, corresponding to the HTML tag `<hr/>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -6972,7 +6974,7 @@ A divider, corresponding to the HTML tag `<hr/>.
 
 #### InputRichBlockMathematicalExpression
 
-A block with a mathematical expression in LaTeX format, corresponding to the custom HTML tag `<tg-math-block>.
+A block with a mathematical expression in LaTeX format, corresponding to the custom HTML tag `<tg-math-block>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -6981,7 +6983,7 @@ A block with a mathematical expression in LaTeX format, corresponding to the cus
 
 #### InputRichBlockAnchor
 
-A block with an anchor, corresponding to the HTML tag `<a> with the attribute `name.
+A block with an anchor, corresponding to the HTML tag `<a>` with the attribute `name`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -6990,7 +6992,7 @@ A block with an anchor, corresponding to the HTML tag `<a> with the attribute `n
 
 #### InputRichBlockList
 
-A list of blocks, corresponding to the HTML tag `<ul> or `<ol> with multiple nested tags `<li>.
+A list of blocks, corresponding to the HTML tag `<ul>` or `<ol>` with multiple nested tags `<li>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -6999,7 +7001,7 @@ A list of blocks, corresponding to the HTML tag `<ul> or `<ol> with multiple nes
 
 #### InputRichBlockBlockQuotation
 
-A block quotation, corresponding to the HTML tag `<blockquote>.
+A block quotation, corresponding to the HTML tag `<blockquote>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -7009,7 +7011,7 @@ A block quotation, corresponding to the HTML tag `<blockquote>.
 
 #### InputRichBlockExpandableBlockQuotation
 
-A block quotation, corresponding to the HTML tag `<blockquote> with custom attribute `"expandable".
+A block quotation, corresponding to the HTML tag `<blockquote>` with the custom attribute `"expandable"`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -7019,7 +7021,7 @@ A block quotation, corresponding to the HTML tag `<blockquote> with custom attri
 
 #### InputRichBlockPullQuotation
 
-A quotation with centered text, loosely corresponding to the HTML tag `<aside>.
+A quotation with centered text, loosely corresponding to the HTML tag `<aside>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -7029,7 +7031,7 @@ A quotation with centered text, loosely corresponding to the HTML tag `<aside>.
 
 #### InputRichBlockCollage
 
-A collage, corresponding to the custom HTML tag `<tg-collage>.
+A collage, corresponding to the custom HTML tag `<tg-collage>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -7039,7 +7041,7 @@ A collage, corresponding to the custom HTML tag `<tg-collage>.
 
 #### InputRichBlockSlideshow
 
-A slideshow, corresponding to the custom HTML tag `<tg-slideshow>.
+A slideshow, corresponding to the custom HTML tag `<tg-slideshow>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -7049,7 +7051,7 @@ A slideshow, corresponding to the custom HTML tag `<tg-slideshow>.
 
 #### InputRichBlockTable
 
-A table, corresponding to the HTML tag `<table>.
+A table, corresponding to the HTML tag `<table>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -7062,7 +7064,7 @@ A table, corresponding to the HTML tag `<table>.
 
 #### InputRichBlockDetails
 
-An expandable block for details disclosure, corresponding to the HTML tag `<details>.
+An expandable block for details disclosure, corresponding to the HTML tag `<details>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -7073,7 +7075,7 @@ An expandable block for details disclosure, corresponding to the HTML tag `<deta
 
 #### InputRichBlockMap
 
-A block with a map, corresponding to the custom HTML tag `<tg-map>. The map's width and height must not exceed 10000 in total. The width and height ratio must be at most 20.
+A block with a map, corresponding to the custom HTML tag `<tg-map>`. The map's width and height must not exceed 10000 in total. The width and height ratio must be at most 20.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -7086,7 +7088,7 @@ A block with a map, corresponding to the custom HTML tag `<tg-map>. The map's wi
 
 #### InputRichBlockButtons
 
-A block containing a list of buttons that are shown in one row, corresponding to the custom HTML tag `<tg-button-row>.
+A block containing a list of buttons that are shown in one row, corresponding to the custom HTML tag `<tg-button-row>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -7096,7 +7098,7 @@ A block containing a list of buttons that are shown in one row, corresponding to
 
 #### InputRichBlockAnimation
 
-A block with an animation, corresponding to the HTML tag `<video>.
+A block with an animation, corresponding to the HTML tag `<video>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -7106,7 +7108,7 @@ A block with an animation, corresponding to the HTML tag `<video>.
 
 #### InputRichBlockAudio
 
-A block with a music file, corresponding to the HTML tag `<audio>.
+A block with a music file, corresponding to the HTML tag `<audio>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -7116,7 +7118,7 @@ A block with a music file, corresponding to the HTML tag `<audio>.
 
 #### InputRichBlockDocument
 
-A block with a general file, corresponding to the custom HTML tag `<tg-document>.
+A block with a general file, corresponding to the custom HTML tag `<tg-document>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -7126,7 +7128,7 @@ A block with a general file, corresponding to the custom HTML tag `<tg-document>
 
 #### InputRichBlockPhoto
 
-A block with a photo, corresponding to the HTML tag `<img>.
+A block with a photo, corresponding to the HTML tag `<img>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -7136,7 +7138,7 @@ A block with a photo, corresponding to the HTML tag `<img>.
 
 #### InputRichBlockVideo
 
-A block with a video, corresponding to the HTML tag `<video>.
+A block with a video, corresponding to the HTML tag `<video>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -7146,7 +7148,7 @@ A block with a video, corresponding to the HTML tag `<video>.
 
 #### InputRichBlockVoiceNote
 
-A block with a voice note, corresponding to the HTML tag `<audio>.
+A block with a voice note, corresponding to the HTML tag `<audio>`.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -7156,7 +7158,7 @@ A block with a voice note, corresponding to the HTML tag `<audio>.
 
 #### InputRichBlockThinking
 
-A block with a “Thinking…” placeholder, corresponding to the custom HTML tag `<tg-thinking>. The block may be used only in [sendRichMessageDraft](https://core.telegram.org/bots/api#sendrichmessagedraft), therefore it can't be received in messages. See [<https://t.me/addemoji/AIActions>](https://t.me/addemoji/AIActions) for examples of custom emoji that are recommended for usage in the block.
+A block with a “Thinking…” placeholder, corresponding to the custom HTML tag `<tg-thinking>`. The block may be used only in [sendRichMessageDraft](https://core.telegram.org/bots/api#sendrichmessagedraft); therefore, it can't be received in messages. See [<https://t.me/addemoji/AIActions>](https://t.me/addemoji/AIActions) for examples of custom emoji that are recommended for usage in the block.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -7168,7 +7170,7 @@ A block with a “Thinking…” placeholder, corresponding to the custom HTML t
 The following methods and objects allow your bot to work in [inline mode](https://core.telegram.org/bots/inline).  
 Please see our [Introduction to Inline bots](https://core.telegram.org/bots/inline) for more details.
 
-To enable this option, send the `/setinline command to [@BotFather](https://t.me/botfather) and provide the placeholder text that the user will see in the input field after typing your bot's name, or use the parameters *supports_inline_queries* and *inline_query_placeholder* of the method [setMySettings](https://core.telegram.org/bots/api#setmysettings).
+To enable this option, send the `/setinline` command to [@BotFather](https://t.me/botfather) and provide the placeholder text that the user will see in the input field after typing your bot's name, or use the parameters *supports_inline_queries* and *inline_query_placeholder* of the method [setMySettings](https://core.telegram.org/bots/api#setmysettings).
 
 #### InlineQuery
 
@@ -7180,7 +7182,7 @@ This object represents an incoming inline query. When the user sends an empty qu
 | from | [User](https://core.telegram.org/bots/api#user) | Sender |
 | query | String | Text of the query (up to 256 characters) |
 | offset | String | Offset of the results to be returned, can be controlled by the bot |
-| chat_type | String | *Optional*. Type of the chat from which the inline query was sent. Can be either “sender” for a private chat with the inline query sender, “private”, “group”, “supergroup”, or “channel”. The chat type should be always known for requests sent from official clients and most third-party clients, unless the request was sent from a secret chat. |
+| chat_type | String | *Optional*. Type of the chat from which the inline query was sent. Can be either “sender” for a private chat with the inline query sender, “private”, “group”, “supergroup”, or “channel”. The chat type should always be known for requests sent from official clients and most third-party clients, unless the request was sent from a secret chat. |
 | location | [Location](https://core.telegram.org/bots/api#location) | *Optional*. Sender location, only for bots that enabled user location requests via [@BotFather](https://t.me/botfather) or using the parameter *needs_inline_query_location* of the method [setMySettings](https://core.telegram.org/bots/api#setmysettings) |
 
 #### answerInlineQuery
@@ -7205,7 +7207,7 @@ This object represents a button to be shown above inline query results. You **mu
 | --- | --- | --- |
 | text | String | Label text on the button |
 | web_app | [WebAppInfo](https://core.telegram.org/bots/api#webappinfo) | *Optional*. Description of the [Web App](https://core.telegram.org/bots/webapps) that will be launched when the user presses the button. The Web App will be able to switch back to the inline mode using the method [switchInlineQuery](https://core.telegram.org/bots/webapps#initializing-mini-apps) inside the Web App. |
-| start_parameter | String | *Optional*. [Deep-linking](https://core.telegram.org/bots/features#deep-linking) parameter for the /start message sent to the bot when a user presses the button. 1-64 characters, only `A-Z, `a-z, `0-9, `_ and `- are allowed.  *Example:* An inline bot that sends YouTube videos can ask the user to connect the bot to their YouTube account to adapt search results accordingly. To do this, it displays a 'Connect your YouTube account' button above the results, or even before showing any. The user presses the button, switches to a private chat with the bot and, in doing so, passes a start parameter that instructs the bot to return an OAuth link. Once done, the bot can offer a [*switch_inline*](https://core.telegram.org/bots/api#inlinekeyboardmarkup) button so that the user can easily return to the chat where they wanted to use the bot's inline capabilities. |
+| start_parameter | String | *Optional*. [Deep-linking](https://core.telegram.org/bots/features#deep-linking) parameter for the /start message sent to the bot when a user presses the button. 1-64 characters, only `A-Z`, `a-z`, `0-9`, `_` and `-` are allowed.  *Example:* An inline bot that sends YouTube videos can ask the user to connect the bot to their YouTube account to adapt search results accordingly. To do this, it displays a 'Connect your YouTube account' button above the results, or even before showing any. The user presses the button, switches to a private chat with the bot and, in doing so, passes a start parameter that instructs the bot to return an OAuth link. Once done, the bot can offer a [*switch_inline*](https://core.telegram.org/bots/api#inlinekeyboardmarkup) button so that the user can easily return to the chat where they wanted to use the bot's inline capabilities. |
 
 #### InlineQueryResult
 
@@ -7253,7 +7255,7 @@ Represents a link to an article or web page.
 
 #### InlineQueryResultPhoto
 
-Represents a link to a photo. By default, this photo will be sent by the user with optional caption. Alternatively, you can use *input_message_content* to send a message with the specified content instead of the photo.
+Represents a link to a photo. By default, this photo will be sent by the user with an optional caption. Alternatively, you can use *input_message_content* to send a message with the specified content instead of the photo.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -7274,7 +7276,7 @@ Represents a link to a photo. By default, this photo will be sent by the user wi
 
 #### InlineQueryResultGif
 
-Represents a link to an animated GIF file. By default, this animated GIF file will be sent by the user with optional caption. Alternatively, you can use *input_message_content* to send a message with the specified content instead of the animation.
+Represents a link to an animated GIF file. By default, this animated GIF file will be sent by the user with an optional caption. Alternatively, you can use *input_message_content* to send a message with the specified content instead of the animation.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -7296,7 +7298,7 @@ Represents a link to an animated GIF file. By default, this animated GIF file wi
 
 #### InlineQueryResultMpeg4Gif
 
-Represents a link to a video animation (H.264/MPEG-4 AVC video without sound). By default, this animated MPEG-4 file will be sent by the user with optional caption. Alternatively, you can use *input_message_content* to send a message with the specified content instead of the animation.
+Represents a link to a video animation (H.264/MPEG-4 AVC video without sound). By default, this animated MPEG-4 file will be sent by the user with an optional caption. Alternatively, you can use *input_message_content* to send a message with the specified content instead of the animation.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -7339,7 +7341,7 @@ Represents a link to a page containing an embedded video player or a video file.
 | video_duration | Integer | *Optional*. Video duration in seconds |
 | description | String | *Optional*. Short description of the result |
 | reply_markup | [InlineKeyboardMarkup](https://core.telegram.org/bots/api#inlinekeyboardmarkup) | *Optional*. [Inline keyboard](https://core.telegram.org/bots/features#inline-keyboards) attached to the message |
-| input_message_content | [InputMessageContent](https://core.telegram.org/bots/api#inputmessagecontent) | *Optional*. Content of the message to be sent instead of the video. This field is **required** if InlineQueryResultVideo is used to send an HTML-page as a result (e.g., a YouTube video). |
+| input_message_content | [InputMessageContent](https://core.telegram.org/bots/api#inputmessagecontent) | *Optional*. Content of the message to be sent instead of the video. This field is **required** if InlineQueryResultVideo is used to send an HTML page as a result (e.g., a YouTube video). |
 
 #### InlineQueryResultAudio
 
@@ -7361,7 +7363,7 @@ Represents a link to an MP3 audio file. By default, this audio file will be sent
 
 #### InlineQueryResultVoice
 
-Represents a link to a voice recording in an .OGG container encoded with OPUS. By default, this voice recording will be sent by the user. Alternatively, you can use *input_message_content* to send a message with the specified content instead of the the voice message.
+Represents a link to a voice recording in an .OGG container encoded with OPUS. By default, this voice recording will be sent by the user. Alternatively, you can use *input_message_content* to send a message with the specified content instead of the voice message.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -7489,7 +7491,7 @@ Represents a link to a photo stored on the Telegram servers. By default, this ph
 
 #### InlineQueryResultCachedGif
 
-Represents a link to an animated GIF file stored on the Telegram servers. By default, this animated GIF file will be sent by the user with an optional caption. Alternatively, you can use *input_message_content* to send a message with specified content instead of the animation.
+Represents a link to an animated GIF file stored on the Telegram servers. By default, this animated GIF file will be sent by the user with an optional caption. Alternatively, you can use *input_message_content* to send a message with the specified content instead of the animation.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -7678,12 +7680,12 @@ Represents the [content](https://core.telegram.org/bots/api#inputmessagecontent)
 | --- | --- | --- |
 | title | String | Product name, 1-32 characters |
 | description | String | Product description, 1-255 characters |
-| payload | String | Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user, use it for your internal processes. |
+| payload | String | Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user; use it for your internal processes. |
 | provider_token | String | *Optional*. Payment provider token, obtained via [@BotFather](https://t.me/botfather). Pass an empty string for payments in [Telegram Stars](https://t.me/BotNews/90). |
 | currency | String | Three-letter ISO 4217 currency code, see [more on currencies](https://core.telegram.org/bots/payments#supported-currencies). Pass “XTR” for payments in [Telegram Stars](https://t.me/BotNews/90). |
 | prices | Array of [LabeledPrice](https://core.telegram.org/bots/api#labeledprice) | Price breakdown, a JSON-serialized list of components (e.g. product price, tax, discount, delivery cost, delivery tax, bonus, etc.). Must contain exactly one item for payments in [Telegram Stars](https://t.me/BotNews/90). |
-| max_tip_amount | Integer | *Optional*. The maximum accepted amount for tips in the *smallest units* of the currency (integer, **not** float/double). For example, for a maximum tip of `US$ 1.45 pass `max_tip_amount = 145. See the *exp* parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json), it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in [Telegram Stars](https://t.me/BotNews/90). |
-| suggested_tip_amounts | Array of Integer | *Optional*. A JSON-serialized Array of suggested amounts of tip in the *smallest units* of the currency (integer, **not** float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increased order and must not exceed *max_tip_amount*. |
+| max_tip_amount | Integer | *Optional*. The maximum accepted amount for tips in the *smallest units* of the currency (integer, **not** float/double). For example, for a maximum tip of `US$ 1.45` pass `max_tip_amount = 145`. See the *exp* parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json); it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in [Telegram Stars](https://t.me/BotNews/90). |
+| suggested_tip_amounts | Array of Integer | *Optional*. A JSON-serialized Array of suggested amounts of tips in the *smallest units* of the currency (integer, **not** float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increasing order and must not exceed *max_tip_amount*. |
 | provider_data | String | *Optional*. A JSON-serialized object for data about the invoice, which will be shared with the payment provider. A detailed description of the required fields should be provided by the payment provider. |
 | photo_url | String | *Optional*. URL of the product photo for the invoice. Can be a photo of the goods or a marketing image for a service. |
 | photo_size | Integer | *Optional*. Photo size in bytes |
@@ -7737,7 +7739,7 @@ Represents a [result](https://core.telegram.org/bots/api#inlinequeryresult) of a
 | result_id | String | The unique identifier for the result that was chosen |
 | from | [User](https://core.telegram.org/bots/api#user) | The user that chose the result |
 | location | [Location](https://core.telegram.org/bots/api#location) | *Optional*. Sender location, only for bots that enabled user location requests via [@BotFather](https://t.me/botfather) or using the parameter *needs_inline_query_location* of the method [setMySettings](https://core.telegram.org/bots/api#setmysettings) |
-| inline_message_id | String | *Optional*. Identifier of the sent inline message. Available only if there is an [inline keyboard](https://core.telegram.org/bots/api#inlinekeyboardmarkup) attached to the message. Will be also received in [callback queries](https://core.telegram.org/bots/api#callbackquery) and can be used to [edit](https://core.telegram.org/bots/api#updating-messages) the message. |
+| inline_message_id | String | *Optional*. Identifier of the sent inline message. Available only if there is an [inline keyboard](https://core.telegram.org/bots/api#inlinekeyboardmarkup) attached to the message. Will also be received in [callback queries](https://core.telegram.org/bots/api#callbackquery) and can be used to [edit](https://core.telegram.org/bots/api#updating-messages) the message. |
 | query | String | The query that was used to obtain the result |
 
 **Note:** It is necessary to enable [inline feedback](https://core.telegram.org/bots/inline#collecting-feedback) via [@BotFather](https://t.me/botfather) or using the parameter *inline_feedback_share_denominator* of the method [setMySettings](https://core.telegram.org/bots/api#setmysettings) in order to receive these objects in updates.
@@ -7752,19 +7754,19 @@ Use this method to send invoices. On success, the sent [Message](https://core.te
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username` |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | direct_messages_topic_id | Integer | Optional | Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat |
 | title | String | Yes | Product name, 1-32 characters |
 | description | String | Yes | Product description, 1-255 characters |
-| payload | String | Yes | Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user, use it for your internal processes. |
+| payload | String | Yes | Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user; use it for your internal processes. |
 | provider_token | String | Optional | Payment provider token, obtained via [@BotFather](https://t.me/botfather). Pass an empty string for payments in [Telegram Stars](https://t.me/BotNews/90). |
 | currency | String | Yes | Three-letter ISO 4217 currency code, see [more on currencies](https://core.telegram.org/bots/payments#supported-currencies). Pass “XTR” for payments in [Telegram Stars](https://t.me/BotNews/90). |
 | prices | Array of [LabeledPrice](https://core.telegram.org/bots/api#labeledprice) | Yes | Price breakdown, a JSON-serialized list of components (e.g. product price, tax, discount, delivery cost, delivery tax, bonus, etc.). Must contain exactly one item for payments in [Telegram Stars](https://t.me/BotNews/90). |
-| max_tip_amount | Integer | Optional | The maximum accepted amount for tips in the *smallest units* of the currency (integer, **not** float/double). For example, for a maximum tip of `US$ 1.45 pass `max_tip_amount = 145. See the *exp* parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json), it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in [Telegram Stars](https://t.me/BotNews/90). |
-| suggested_tip_amounts | Array of Integer | Optional | A JSON-serialized Array of suggested amounts of tips in the *smallest units* of the currency (integer, **not** float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increased order and must not exceed *max_tip_amount*. |
+| max_tip_amount | Integer | Optional | The maximum accepted amount for tips in the *smallest units* of the currency (integer, **not** float/double). For example, for a maximum tip of `US$ 1.45` pass `max_tip_amount = 145`. See the *exp* parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json); it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in [Telegram Stars](https://t.me/BotNews/90). |
+| suggested_tip_amounts | Array of Integer | Optional | A JSON-serialized Array of suggested amounts of tips in the *smallest units* of the currency (integer, **not** float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increasing order and must not exceed *max_tip_amount*. |
 | start_parameter | String | Optional | Unique deep-linking parameter. If left empty, **forwarded copies** of the sent message will have a *Pay* button, allowing multiple users to pay directly from the forwarded message, using the same invoice. If non-empty, forwarded copies of the sent message will have a *URL* button with a deep link to the bot (instead of a *Pay* button), with the value used as the start parameter. |
-| provider_data | String | Optional | JSON-serialized data about the invoice, which will be shared with the payment provider. A detailed description of required fields should be provided by the payment provider. |
+| provider_data | String | Optional | JSON-serialized data about the invoice, which will be shared with the payment provider. A detailed description of the required fields should be provided by the payment provider. |
 | photo_url | String | Optional | URL of the product photo for the invoice. Can be a photo of the goods or a marketing image for a service. People like it better when they see what they are paying for. |
 | photo_size | Integer | Optional | Photo size in bytes |
 | photo_width | Integer | Optional | Photo width |
@@ -7782,7 +7784,7 @@ Use this method to send invoices. On success, the sent [Message](https://core.te
 | message_effect_id | String | Optional | Unique identifier of the message effect to be added to the message; for private chats only |
 | suggested_post_parameters | [SuggestedPostParameters](https://core.telegram.org/bots/api#suggestedpostparameters) | Optional | A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined. |
 | reply_parameters | [ReplyParameters](https://core.telegram.org/bots/api#replyparameters) | Optional | Description of the message to reply to |
-| reply_markup | [InlineKeyboardMarkup](https://core.telegram.org/bots/api#inlinekeyboardmarkup) | Optional | A JSON-serialized object for an [inline keyboard](https://core.telegram.org/bots/features#inline-keyboards). If empty, one 'Pay `total price' button will be shown. If not empty, the first button must be a Pay button. |
+| reply_markup | [InlineKeyboardMarkup](https://core.telegram.org/bots/api#inlinekeyboardmarkup) | Optional | A JSON-serialized object for an [inline keyboard](https://core.telegram.org/bots/features#inline-keyboards). If empty, one 'Pay `total price`' button will be shown. If not empty, the first button must be a Pay button. |
 
 #### createInvoiceLink
 
@@ -7793,14 +7795,14 @@ Use this method to create a link for an invoice. Returns the created invoice lin
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the link will be created. For payments in [Telegram Stars](https://t.me/BotNews/90) only. |
 | title | String | Yes | Product name, 1-32 characters |
 | description | String | Yes | Product description, 1-255 characters |
-| payload | String | Yes | Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user, use it for your internal processes. |
+| payload | String | Yes | Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user; use it for your internal processes. |
 | provider_token | String | Optional | Payment provider token, obtained via [@BotFather](https://t.me/botfather). Pass an empty string for payments in [Telegram Stars](https://t.me/BotNews/90). |
 | currency | String | Yes | Three-letter ISO 4217 currency code, see [more on currencies](https://core.telegram.org/bots/payments#supported-currencies). Pass “XTR” for payments in [Telegram Stars](https://t.me/BotNews/90). |
 | prices | Array of [LabeledPrice](https://core.telegram.org/bots/api#labeledprice) | Yes | Price breakdown, a JSON-serialized list of components (e.g. product price, tax, discount, delivery cost, delivery tax, bonus, etc.). Must contain exactly one item for payments in [Telegram Stars](https://t.me/BotNews/90). |
-| subscription_period | Integer | Optional | The number of seconds the subscription will be active for before the next payment. The currency must be set to “XTR” (Telegram Stars) if the parameter is used. Currently, it must always be 2592000 (30 days) if specified. Any number of subscriptions can be active for a given bot at the same time, including multiple concurrent subscriptions from the same user. Subscription price must no exceed 10000 Telegram Stars. |
-| max_tip_amount | Integer | Optional | The maximum accepted amount for tips in the *smallest units* of the currency (integer, **not** float/double). For example, for a maximum tip of `US$ 1.45 pass `max_tip_amount = 145. See the *exp* parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json), it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in [Telegram Stars](https://t.me/BotNews/90). |
-| suggested_tip_amounts | Array of Integer | Optional | A JSON-serialized Array of suggested amounts of tips in the *smallest units* of the currency (integer, **not** float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increased order and must not exceed *max_tip_amount*. |
-| provider_data | String | Optional | JSON-serialized data about the invoice, which will be shared with the payment provider. A detailed description of required fields should be provided by the payment provider. |
+| subscription_period | Integer | Optional | The number of seconds the subscription will be active for before the next payment. The currency must be set to “XTR” (Telegram Stars) if the parameter is used. Currently, it must always be 2592000 (30 days) if specified. Any number of subscriptions can be active for a given bot at the same time, including multiple concurrent subscriptions from the same user. Subscription price must not exceed 10000 Telegram Stars. |
+| max_tip_amount | Integer | Optional | The maximum accepted amount for tips in the *smallest units* of the currency (integer, **not** float/double). For example, for a maximum tip of `US$ 1.45` pass `max_tip_amount = 145`. See the *exp* parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json); it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in [Telegram Stars](https://t.me/BotNews/90). |
+| suggested_tip_amounts | Array of Integer | Optional | A JSON-serialized Array of suggested amounts of tips in the *smallest units* of the currency (integer, **not** float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increasing order and must not exceed *max_tip_amount*. |
+| provider_data | String | Optional | JSON-serialized data about the invoice, which will be shared with the payment provider. A detailed description of the required fields should be provided by the payment provider. |
 | photo_url | String | Optional | URL of the product photo for the invoice. Can be a photo of the goods or a marketing image for a service. |
 | photo_size | Integer | Optional | Photo size in bytes |
 | photo_width | Integer | Optional | Photo width |
@@ -7822,7 +7824,7 @@ If you sent an invoice requesting a shipping address and the parameter *is_flexi
 | shipping_query_id | String | Yes | Unique identifier for the query to be answered |
 | ok | Boolean | Yes | Pass *True* if delivery to the specified address is possible and *False* if there are any problems (for example, if delivery to the specified address is not possible) |
 | shipping_options | Array of [ShippingOption](https://core.telegram.org/bots/api#shippingoption) | Optional | Required if *ok* is *True*. A JSON-serialized Array of available shipping options. |
-| error_message | String | Optional | Required if *ok* is *False*. Error message in human readable form that explains why it is impossible to complete the order (e.g. “Sorry, delivery to your desired address is unavailable”). Telegram will display this message to the user. |
+| error_message | String | Optional | Required if *ok* is *False*. Error message in human-readable form that explains why it is impossible to complete the order (e.g. “Sorry, delivery to your desired address is unavailable”). Telegram will display this message to the user. |
 
 #### answerPreCheckoutQuery
 
@@ -7832,7 +7834,7 @@ Once the user has confirmed their payment and shipping details, the Bot API send
 | --- | --- | --- | --- |
 | pre_checkout_query_id | String | Yes | Unique identifier for the query to be answered |
 | ok | Boolean | Yes | Specify *True* if everything is alright (goods are available, etc.) and the bot is ready to proceed with the order. Use *False* if there are any problems. |
-| error_message | String | Optional | Required if *ok* is *False*. Error message in human readable form that explains the reason for failure to proceed with the checkout (e.g. "Sorry, somebody just bought the last of our amazing black T-shirts while you were busy filling out your payment details. Please choose a different color or garment!"). Telegram will display this message to the user. |
+| error_message | String | Optional | Required if *ok* is *False*. Error message in human-readable form that explains the reason for failure to proceed with the checkout (e.g. "Sorry, somebody just bought the last of our amazing black T-shirts while you were busy filling out your payment details. Please choose a different color or garment!"). Telegram will display this message to the user. |
 
 #### getMyStarBalance
 
@@ -7873,7 +7875,7 @@ This object represents a portion of the price for goods or services.
 | Field | Type | Description |
 | --- | --- | --- |
 | label | String | Portion label |
-| amount | Integer | Price of the product in the *smallest units* of the [currency](https://core.telegram.org/bots/payments#supported-currencies) (integer, **not** float/double). For example, for a price of `US$ 1.45 pass `amount = 145. See the *exp* parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json), it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). |
+| amount | Integer | Price of the product in the *smallest units* of the [currency](https://core.telegram.org/bots/payments#supported-currencies) (integer, **not** float/double). For example, for a price of `US$ 1.45` pass `amount = 145`. See the *exp* parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json); it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). |
 
 #### Invoice
 
@@ -7885,7 +7887,7 @@ This object contains basic information about an invoice.
 | description | String | Product description |
 | start_parameter | String | Unique bot deep-linking parameter that can be used to generate this invoice |
 | currency | String | Three-letter ISO 4217 [currency](https://core.telegram.org/bots/payments#supported-currencies) code, or “XTR” for payments in [Telegram Stars](https://t.me/BotNews/90) |
-| total_amount | Integer | Total price in the *smallest units* of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45 pass `amount = 145. See the *exp* parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json), it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). |
+| total_amount | Integer | Total price in the *smallest units* of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45`, `total_amount = 145`. See the *exp* parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json); it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). |
 
 #### ShippingAddress
 
@@ -7928,7 +7930,7 @@ This object contains basic information about a successful payment. Note that if 
 | Field | Type | Description |
 | --- | --- | --- |
 | currency | String | Three-letter ISO 4217 [currency](https://core.telegram.org/bots/payments#supported-currencies) code, or “XTR” for payments in [Telegram Stars](https://t.me/BotNews/90) |
-| total_amount | Integer | Total price in the *smallest units* of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45 pass `amount = 145. See the *exp* parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json), it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). |
+| total_amount | Integer | Total price in the *smallest units* of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45`, `total_amount = 145`. See the *exp* parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json); it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). |
 | invoice_payload | String | Bot-specified invoice payload |
 | subscription_expiration_date | Integer | *Optional*. Expiration date of the subscription, in Unix time; for recurring payments only |
 | is_recurring | True | *Optional*. *True*, if the payment is a recurring payment for a subscription |
@@ -7945,7 +7947,7 @@ This object contains basic information about a refunded payment.
 | Field | Type | Description |
 | --- | --- | --- |
 | currency | String | Three-letter ISO 4217 [currency](https://core.telegram.org/bots/payments#supported-currencies) code, or “XTR” for payments in [Telegram Stars](https://t.me/BotNews/90). Currently, always “XTR”. |
-| total_amount | Integer | Total refunded price in the *smallest units* of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45, `total_amount = 145. See the *exp* parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json), it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). |
+| total_amount | Integer | Total refunded price in the *smallest units* of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45`, `total_amount = 145`. See the *exp* parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json); it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). |
 | invoice_payload | String | Bot-specified invoice payload |
 | telegram_payment_charge_id | String | Telegram payment identifier |
 | provider_payment_charge_id | String | *Optional*. Provider payment identifier |
@@ -7959,7 +7961,7 @@ This object contains information about an incoming shipping query.
 | id | String | Unique query identifier |
 | from | [User](https://core.telegram.org/bots/api#user) | User who sent the query |
 | invoice_payload | String | Bot-specified invoice payload |
-| shipping_address | [ShippingAddress](https://core.telegram.org/bots/api#shippingaddress) | User specified shipping address |
+| shipping_address | [ShippingAddress](https://core.telegram.org/bots/api#shippingaddress) | User-specified shipping address |
 
 #### PreCheckoutQuery
 
@@ -7970,7 +7972,7 @@ This object contains information about an incoming pre-checkout query.
 | id | String | Unique query identifier |
 | from | [User](https://core.telegram.org/bots/api#user) | User who sent the query |
 | currency | String | Three-letter ISO 4217 [currency](https://core.telegram.org/bots/payments#supported-currencies) code, or “XTR” for payments in [Telegram Stars](https://t.me/BotNews/90) |
-| total_amount | Integer | Total price in the *smallest units* of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45 pass `amount = 145. See the *exp* parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json), it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). |
+| total_amount | Integer | Total price in the *smallest units* of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45`, `total_amount = 145`. See the *exp* parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json); it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). |
 | invoice_payload | String | Bot-specified invoice payload |
 | shipping_option_id | String | *Optional*. Identifier of the shipping option chosen by the user |
 | order_info | [OrderInfo](https://core.telegram.org/bots/api#orderinfo) | *Optional*. Order information provided by the user |
@@ -8144,7 +8146,7 @@ Describes Telegram Passport data shared with the bot by the user.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| data | Array of [EncryptedPassportElement](https://core.telegram.org/bots/api#encryptedpassportelement) | Array with information about documents and other Telegram Passport elements that was shared with the bot |
+| data | Array of [EncryptedPassportElement](https://core.telegram.org/bots/api#encryptedpassportelement) | Array with information shared with the bot about documents and other Telegram Passport elements |
 | credentials | [EncryptedCredentials](https://core.telegram.org/bots/api#encryptedcredentials) | Encrypted credentials required to decrypt the data |
 
 #### PassportFile
@@ -8187,7 +8189,7 @@ Describes data required for decrypting and authenticating [EncryptedPassportElem
 
 #### setPassportDataErrors
 
-Informs a user that some of the Telegram Passport elements they provided contains errors. The user will not be able to re-submit their Passport to you until the errors are fixed (the contents of the field for which you returned the error must change). Returns *True* on success.
+Informs a user that some of the Telegram Passport elements they provided contain errors. The user will not be able to re-submit their Passport to you until the errors are fixed (the contents of the field for which you returned the error must change). Returns *True* on success.
 
 Use this if the data submitted by the user doesn't satisfy the standards your service requires for any reason. For example, if a birthday date seems invalid, a submitted document is blurry, a scan shows evidence of tampering, etc. Supply some details in the error message to make sure the user knows how to correct the issues.
 
@@ -8235,7 +8237,7 @@ Represents an issue with the front side of a document. The error is considered r
 
 #### PassportElementErrorReverseSide
 
-Represents an issue with the reverse side of a document. The error is considered resolved when the file with reverse side of the document changes.
+Represents an issue with the reverse side of a document. The error is considered resolved when the file with the reverse side of the document changes.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -8290,7 +8292,7 @@ Represents an issue with one of the files that constitute the translation of a d
 
 #### PassportElementErrorTranslationFiles
 
-Represents an issue with the translated version of a document. The error is considered resolved when a file with the document translation change.
+Represents an issue with the translated version of a document. The error is considered resolved when a file with the document translation changes.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -8319,7 +8321,7 @@ Your bot can offer users **HTML5 games** to play solo or to compete against each
 - If you send the game message without any buttons, it will automatically have a 'Play *GameName*' button. When this button is pressed, your bot gets a [CallbackQuery](https://core.telegram.org/bots/api#callbackquery) with the *game_short_name* of the requested game. You provide the correct URL for this particular user and the app opens the game in the in-app browser.
 - You can manually add multiple buttons to your game message. Please note that the first button in the first row **must always** launch the game, using the field *callback_game* in [InlineKeyboardButton](https://core.telegram.org/bots/api#inlinekeyboardbutton). You can add extra buttons according to taste: e.g., for a description of the rules, or to open the game's official community.
 - To make your game more attractive, you can upload a GIF animation that demonstrates the game to the users via [BotFather](https://t.me/botfather) (see [Lumberjack](https://t.me/gamebot?game=lumberjack) for example).
-- A game message will also display high scores for the current chat. Use [setGameScore](https://core.telegram.org/bots/api#setgamescore) to post high scores to the chat with the game, add the *disable_edit_message* parameter to disable automatic update of the message with the current scoreboard.
+- A game message will also display high scores for the current chat. Use [setGameScore](https://core.telegram.org/bots/api#setgamescore) to post high scores to the chat with the game; add the *disable_edit_message* parameter to disable automatic update of the message with the current scoreboard.
 - Use [getGameHighScores](https://core.telegram.org/bots/api#getgamehighscores) to get data for in-game high score tables.
 - You can also add an extra [sharing button](https://core.telegram.org/bots/games#sharing-your-game-to-telegram-chats) for users to share their best score to different chats.
 - For examples of what can be done using this new stuff, check the [@gamebot](https://t.me/gamebot) and [@gamee](https://t.me/gamee) bots.
@@ -8331,7 +8333,7 @@ Use this method to send a game. On success, the sent [Message](https://core.tele
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the message will be sent |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot in the format `@username. Games can't be sent to channel direct messages chats and channel chats. |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot in the format `@username`. Games can't be sent to channel direct messages chats and channel chats. |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only |
 | game_short_name | String | Yes | Short name of the game, serves as the unique identifier for the game. Set up your games via [@BotFather](https://t.me/botfather). |
 | disable_notification | Boolean | Optional | Sends the message [silently](https://telegram.org/blog/channels-2-0#silent-messages). Users will receive a notification with no sound. |
@@ -8343,7 +8345,7 @@ Use this method to send a game. On success, the sent [Message](https://core.tele
 
 #### Game
 
-This object represents a game. Use BotFather to create and edit games, their short names will act as unique identifiers.
+This object represents a game. Use BotFather to create and edit games; their short names will act as unique identifiers.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -8360,7 +8362,7 @@ A placeholder, currently holds no information. Use [BotFather](https://t.me/botf
 
 #### setGameScore
 
-Use this method to set the score of the specified user in a game message. On success, if the message is not an inline message, the [Message](https://core.telegram.org/bots/api#message) is returned, otherwise *True* is returned. Returns an error, if the new score is not greater than the user's current score in the chat and *force* is *False*.
+Use this method to set the score of the specified user in a game message. On success, if the message is not an inline message, the [Message](https://core.telegram.org/bots/api#message) is returned; otherwise, *True* is returned. Returns an error if the new score is not greater than the user's current score in the chat and *force* is *False*.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |

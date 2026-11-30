@@ -8,7 +8,7 @@ Returns the gifts owned by a chat. Returns [OwnedGifts](ownedgifts.md) on succes
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target channel in the format `@username` |
 | exclude_unsaved | Boolean | Optional | Pass *True* to exclude gifts that aren't saved to the chat's profile page. Always *True*, unless the bot has the *can_post_messages* administrator right in the channel. |
 | exclude_saved | Boolean | Optional | Pass *True* to exclude gifts that are saved to the chat's profile page. Always *False*, unless the bot has the *can_post_messages* administrator right in the channel. |
 | exclude_unlimited | Boolean | Optional | Pass *True* to exclude gifts that can be purchased an unlimited number of times |

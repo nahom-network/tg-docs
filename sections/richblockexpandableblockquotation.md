@@ -4,7 +4,7 @@ Source: https://core.telegram.org/bots/api#richblockexpandableblockquotation
 
 [Documentation index](../llms.txt)
 
-A block quotation, corresponding to the HTML tag `<blockquote> with custom attribute `"expandable".
+A block quotation, corresponding to the HTML tag `<blockquote>` with the custom attribute `"expandable"`.
 
 | Field | Type | Description |
 | --- | --- | --- |

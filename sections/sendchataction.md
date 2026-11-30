@@ -13,6 +13,6 @@ We only recommend using this method when a response from the bot will take a **n
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
 | business_connection_id | String | Optional | Unique identifier of the business connection on behalf of which the action will be sent |
-| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot or supergroup in the format `@username. Channel chats and channel direct messages chats aren't supported. |
+| chat_id | Integer or String | Yes | Unique identifier for the target chat or username of the target bot or supergroup in the format `@username`. Channel chats and channel direct messages chats aren't supported. |
 | message_thread_id | Integer | Optional | Unique identifier for the target message thread or topic of a forum; for supergroups and private chats of bots with forum topic mode enabled only |
 | action | String | Yes | Type of action to broadcast. Choose one, depending on what the user is about to receive: *typing* for [text messages](sendmessage.md), *upload_photo* for [photos](sendphoto.md), *record_video* or *upload_video* for [videos](sendvideo.md), *record_voice* or *upload_voice* for [voice notes](sendvoice.md), *upload_document* for [general files](senddocument.md), *choose_sticker* for [stickers](sendsticker.md), *find_location* for [location data](sendlocation.md), *record_video_note* or *upload_video_note* for [video notes](sendvideonote.md). |
